@@ -24,6 +24,27 @@
 #start td:first-child { font-weight: 600; }
 #start .note { font-size: 0.875rem; color: var(--muted); margin: 0.8rem 0 0; }
 
+/* "Vilken väg passar dig?": three native radio groups; the checked ones pick which lines of the suggestion show. No script. */
+#start .pick { margin: 3rem 0 0; max-width: 46rem; }
+#start .pick h3 { margin: 0 0 0.5rem; }
+#start .pick-intro { color: var(--muted); margin: 0 0 1.2rem; }
+#start .pick-qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem 1.5rem; }
+#start .pick fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+#start .pick legend { padding: 0; font-weight: 600; margin-bottom: 0.2rem; }
+#start .pick label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; color: var(--muted); cursor: pointer; }
+#start .pick label:has(:checked) { color: var(--text); }
+#start .pick input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--star); }
+#start .pick-out { margin-top: 1.2rem; padding: 1.2rem; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); }
+#start .pick-out p { margin: 0 0 0.6rem; color: var(--muted); }
+#start .pick-out p:last-child { margin: 0; }
+#start .pick-out [class^="if-"] { display: none; }
+/* revert: back to the element's own display, block for the lines and inline for the extra sentences inside them */
+#start .pick:has(#pick-app:checked) .if-app,
+#start .pick:has(#pick-nodata:checked) .if-nodata,
+#start .pick:has(#pick-data:checked) .if-data,
+#start .pick:has(#pick-web:checked) .if-web,
+#start .pick:has(#pick-local:checked) .if-local { display: revert; }
+
 @media (max-width: 760px) {
   #start .path-steps { grid-template-columns: 1fr; gap: 1.4rem; }
   #start .path-steps::before { top: 1.25rem; bottom: 1.25rem; left: 1.25rem; right: auto; width: 1px; height: auto; }

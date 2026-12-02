@@ -374,7 +374,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 
 <div lang="sv"><!-- the sections are Swedish only: the English switch must not relabel them -->
 <!--sections:start-->
-<link rel="stylesheet" href="sections/start.css?v=302cc7c4">
+<link rel="stylesheet" href="sections/start.css?v=2b738ac1">
 <section id="start" class="sec" aria-labelledby="start-h">
   <h2 id="start-h">Kom igång i fyra steg</h2>
   <p class="lede">Vill du bara fråga saker räcker chatten: <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> eller <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>, gratis att börja med. Vill du bygga något, en webbsida eller en liten app, behöver du ett verktyg som skriver koden åt dig. Så här ser vägen ut.</p>
@@ -404,7 +404,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
     </article>
   </div>
 
-  <div class="cost">
+  <div class="cost" id="start-kostar">
     <h3>Vad kostar det?</h3>
     <p>Gratisnivåerna räcker för att prova, men tar slut fort när du bygger. Räkna med en betalplan på <b>ungefär 200 till 250 kr i månaden</b>. Priserna sätts i dollar, så kronbeloppet följer växelkursen (omräknat med 10 kr per dollar, moms kan tillkomma).</p>
     <table data-sortable>
@@ -418,6 +418,36 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
     </table>
     <p class="note">Claude Code ingår i Claude Pro och Codex i ChatGPT Plus, så du betalar för planen, inte för kodverktyget separat.</p>
     <p class="note">Priser per månad vid månadsbetalning, kontrollerade 27 oktober 2026. Årsbetalning är något billigare: Replit Core 18 dollar och Claude Pro 17 dollar i månaden.</p>
+  </div>
+
+  <!-- Three questions, one suggestion. No script: the radios drive start.css through :has(). No prices here, they live in the table above and in Hosting. -->
+  <div class="pick" role="group" aria-labelledby="pick-h">
+    <h3 id="pick-h">Vilken väg passar dig?</h3>
+    <p class="pick-intro">Svara på tre frågor, så ändras förslaget under dem. Inget sparas.</p>
+    <div class="pick-qs">
+      <fieldset>
+        <legend>Vad ska du bygga?</legend>
+        <label><input type="radio" name="pick-what" id="pick-page" checked> En sida att läsa</label>
+        <label><input type="radio" name="pick-what" id="pick-app"> En app eller ett spel</label>
+      </fieldset>
+      <fieldset>
+        <legend>Inloggning eller databas?</legend>
+        <label><input type="radio" name="pick-data" id="pick-nodata" checked> Nej</label>
+        <label><input type="radio" name="pick-data" id="pick-data"> Ja</label>
+      </fieldset>
+      <fieldset>
+        <legend>Installera något på datorn?</legend>
+        <label><input type="radio" name="pick-install" id="pick-web" checked> Nej, allt i webbläsaren</label>
+        <label><input type="radio" name="pick-install" id="pick-local"> Ja, det går bra</label>
+      </fieldset>
+    </div>
+    <div class="pick-out" role="status">
+      <p class="if-web"><b>Verktyg: Lovable eller Replit.</b> Du beskriver vad du vill bygga i en chatt och ser det växa fram, utan installation.<span class="if-app"> När projektet växer är Claude Code eller Codex nästa steg.</span></p>
+      <p class="if-local"><b>Verktyg: Claude Code eller Codex.</b> Kodagenter som arbetar i dina filer och ditt repo.</p>
+      <p class="if-nodata"><b>Hosting: GitHub Pages.</b> Det räcker när sidan bara är frontend.<span class="if-web"> Verktygets egen hosting ger också en länk du kan dela.</span></p>
+      <p class="if-data"><b>Hosting: Cloudflare, eller Vercel ihop med Supabase.</b> Då får sidan en backend, där databasen och inloggningen bor.</p>
+      <p class="note">Vad verktygen kostar står i <a href="#start-kostar">tabellen här ovanför</a>, och tjänsterna jämförs under <a href="#hosting">Hosting</a>.</p>
+    </div>
   </div>
 </section>
 <script src="sections/start.js?v=584e37f1" defer></script>

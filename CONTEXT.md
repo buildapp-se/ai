@@ -35,6 +35,8 @@ MCP, lär dig mer).
   `integritet.html` uppdateras i webbverkstad. Spelet `./terminal` sparar sina
   `term-*`-nycklar på samma ursprung men redovisar dem i sin egen
   `buildapp.se/terminal/integritet.html`.
+- **Adressen bär den öppna planeten.** `#<bolagets id>` (`#anthropic`, id ur webbverkstads `data.json`) öppnar planeten vid laddning och på `hashchange`; `app.js` skriver och rensar den med `history.replaceState`. Utan karta rullar adressen till `#lista-<id>`. Avsnittens id (`#start` till `#lar`) får därför aldrig krocka med ett bolags id.
+- Innehållsmenyn under kartan (`nav.toc`) fylls av bygget ur avsnittslistan; frågorna sist i `#start` (`.pick`) drivs av radioknappar och `:has()` i `sections/start.css`, utan skript.
 - `quiz-data.js` (`QUIZZES`) ligger kvar bara för att spelet `buildapp.se/terminal/`
   läser `/ai/quiz-data.js` till sin bossfråga. Den är inte del av sidan; ändra
   eller ta bort den bara tillsammans med spelet.

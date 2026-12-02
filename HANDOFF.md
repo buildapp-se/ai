@@ -4,10 +4,12 @@ status: active
 currentGoal: Hålla solsystemssidan på buildapp.se/ai aktuell
 nextAction: Ändra sidan i webbverkstad runs/ai-solsystem, bygg, kör contrast.test.js och csp.test.js, kopiera hit
 blockers: []
-reviewedAt: 2026-11-25
+reviewedAt: 2026-12-02
 ---
 
 # Handoff: AI-resurssidan
+
+**2026-12-02, tre godkända förslag (Claude, grenen `feat/2026-12-02`, webbverkstad `feat-ai/2026-12-02`: 5cc020e, d2948d7, 3263142; klart).** De tre förslagen med `ja` för buildapp-se/ai i elwyn-dash `docs/proposals.json`, byggda i källan och kopierade hit (`index.html`, `app.js`, `sections/start.css`), en commit var: direktlänk till planet (7ea0daf), innehållsmeny under kartan (02f504c), tre frågor i Kom igång (bbc475c). Förslaget med `nej` (hårdvarukoll, CanIRun.ai) och de sju obesvarade är inte byggda och finns inte i koden. Före push: `contrast.test.js`, `contrast-math.test.js` 8/8 och `csp.test.js` OK (inget inline-skript ändrat, samma hash), webbverkstads `npm test` 22 gröna och grinden PASS på `index.html`. Live efter bbc475c (läsande, Chromium mot https://buildapp.se/ai/): `deep-link`, `start-pick`, `map-keys`, `no-three`, `reflow` och `resize-flight` PASS, menyn och frågorna kontrollerade vid 1440 och 390 px utan konsolfel, de tre filerna live identiska med repot. Lokalt även WebKit (`deep-link`, `start-pick`) och Firefox (`start-pick`). Texten i frågorna och förslaget är skriven av Claude ur sidans egna formuleringar och väntar på Patriks läsning (BACKLOG). Skript i `%TEMP%/aifabriken-lanes/feat-ai/`.
 
 **2026-11-25, scenariojakt (Claude, grenen `wv-scen/2026-11-25`, webbverkstad 12470ac, 2d35676, b4846bd).** Bara `app.js` kopierad. Kartan landar nu rätt när fönstret byter storlek mitt i en flygning (start, tillbaka från planet), och en öppen planet får rätt brännvidd efter breddbyte (för stor efter bred till smal förut). MAI-Voice-källan i datan pekar på `mai-voice-2/`. `csp.test.js` och `contrast.test.js` OK, webbverkstads `resize-flight`, `no-three` och `map-keys` gröna mot den här kopian.
 

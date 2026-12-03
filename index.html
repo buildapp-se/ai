@@ -228,6 +228,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
     <li><a href="#andra">Andra sorters AI</a></li>
     <li><a href="#datorn">Datorns delar</a></li>
     <li><a href="#hosting">Hosting</a></li>
+    <li><a href="#strul">När det strular</a></li>
     <li><a href="#benchmarks">Benchmarks</a></li>
     <li><a href="#verktyg">Skills och MCP</a></li>
     <li><a href="#lar">Lär dig mer</a></li>
@@ -1215,6 +1216,56 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
       <p>Agenten får samma text som du ser och kan säga precis var du ska klicka. Det fungerar lika bra i Vercel, på GitHub eller på en felsida.</p>
       <p><strong>Titta först:</strong> allt som är markerat följer med. Visar sidan lösenord, API-nycklar eller kunduppgifter ska du inte klistra in den.</p>
     </div>
+  </div>
+</section>
+
+<section id="strul" class="sec" aria-labelledby="strul-h">
+  <p class="eyebrow">Felsökning</p>
+  <h2 id="strul-h">När det strular</h2>
+  <p class="lede">Första gången något går fel är det lätt att ge upp. De här fem felen möter nästan alla. Öppna det som stämmer, läs vad det brukar bero på och ge texten till din agent.</p>
+
+  <!-- .fold and .prompt are styled in start.css (shared with the ideas in start); copy buttons use grilla.js. -->
+  <div class="s-list">
+    <details class="fold" name="strul">
+      <summary id="strul-1-k">GitHub Pages visar 404</summary>
+      <p>Oftast saknas filen <code>index.html</code> i mappen som Pages läser från, eller så är Pages inte påslaget för rätt gren. Stora och små bokstäver i filnamn räknas också.</p>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in till din agent</p><button class="copybtn" type="button" data-copy="strul-1">Kopiera</button></div>
+        <pre id="strul-1" role="region" aria-labelledby="strul-1-k" tabindex="0">Min sida på GitHub Pages visar 404. Adressen är [adressen till sidan] och repot heter [reponamn]. Kontrollera att Pages är påslaget, vilken gren och mapp det läser från, att index.html ligger där och att filnamnen stämmer med stora och små bokstäver. Säg vad som var fel, rätta det och visa att adressen svarar efteråt.</pre>
+      </div>
+    </details>
+    <details class="fold" name="strul">
+      <summary id="strul-2-k">Sidan uppdateras inte</summary>
+      <p>Antingen visar webbläsaren en sparad kopia, eller så hamnade ändringen på en annan gren än den som publiceras. En publicering tar dessutom någon minut.</p>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in till din agent</p><button class="copybtn" type="button" data-copy="strul-2">Kopiera</button></div>
+        <pre id="strul-2" role="region" aria-labelledby="strul-2-k" tabindex="0">Jag har ändrat min sida men ser fortfarande den gamla versionen på [adressen till sidan]. Ta reda på om ändringen är sparad och pushad, om den ligger på grenen som publiceras och om den senaste publiceringen gick igenom. Jämför det som ligger på nätet med koden i repot. Säg vad som var fel och rätta det. Är allt rätt: säg hur jag laddar om sidan utan sparad kopia.</pre>
+      </div>
+    </details>
+    <details class="fold" name="strul">
+      <summary id="strul-3-k">Push nekas</summary>
+      <p>GitHub har ändringar som inte finns hos dig, till exempel något du ändrat direkt på GitHub, eller så saknar agenten behörighet till repot.</p>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in till din agent</p><button class="copybtn" type="button" data-copy="strul-3">Kopiera</button></div>
+        <pre id="strul-3" role="region" aria-labelledby="strul-3-k" tabindex="0">Git säger nej när du försöker pusha. Visa felmeddelandet och förklara det med vanliga ord. Finns det ändringar på GitHub som saknas här: hämta dem och lägg ihop dem med mina, utan att skriva över något och utan force push. Är det behörigheten: säg exakt vad jag ska klicka på för att ge dig tillgång.</pre>
+      </div>
+    </details>
+    <details class="fold" name="strul">
+      <summary id="strul-4-k">Gratiskvoten tar slut</summary>
+      <p>Gratisnivåerna räcker för att prova men tar slut fort när du bygger. Det du redan har byggt ligger kvar. Vad en betalplan kostar står i <a href="#start-kostar">pristabellen</a>.</p>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in till din agent</p><button class="copybtn" type="button" data-copy="strul-4">Kopiera</button></div>
+        <pre id="strul-4" role="region" aria-labelledby="strul-4-k" tabindex="0">Min gratiskvot är snart slut. Spara och pusha först allt som fungerar, så att inget går förlorat. Skriv sedan en kort sammanfattning som jag kan spara och klistra in nästa gång: vad vi bygger, vad som är klart, vad som återstår och vad nästa steg är.</pre>
+      </div>
+    </details>
+    <details class="fold" name="strul">
+      <summary id="strul-5-k">Agenten ändrar samma sak fram och tillbaka</summary>
+      <p>Agenten gissar på en lösning utan att veta vad som är fel, och varje gissning river upp den förra. Hjälper inte texten här: börja ett nytt samtal och beskriv felet från början.</p>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in till din agent</p><button class="copybtn" type="button" data-copy="strul-5">Kopiera</button></div>
+        <pre id="strul-5" role="region" aria-labelledby="strul-5-k" tabindex="0">Stanna. Du har ändrat samma sak flera gånger utan att det blivit löst. Ändra ingen kod nu. Beskriv först vad som händer och vad som borde hända, och visa felmeddelandet. Ge sedan tre möjliga orsaker och säg hur du kontrollerar var och en. Kontrollera dem i tur och ordning och rätta först när du vet vilken det är. Visa efteråt att det fungerar.</pre>
+      </div>
+    </details>
   </div>
 </section>
 

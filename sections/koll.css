@@ -1,4 +1,4 @@
-/* Koll: checklistan, sju grupper i spalter. Scoped under #koll. Copy button uses grilla.js. */
+/* Koll: checklistan, sju grupper i spalter. Scoped under #koll. Copy button uses grilla.js, the address field koll.js. */
 #koll .k-groups { columns: 3 20rem; column-gap: var(--gutter); }
 #koll .k-group { break-inside: avoid; margin-bottom: 2.5rem; }
 #koll .k-group h3 { margin: 0 0 0.2rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
@@ -20,3 +20,9 @@
 #koll .k-copybtn { flex: none; min-height: 44px; min-width: 6.5rem; padding: 0.4rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; font: 600 0.9rem/1 var(--body); transition: border-color 160ms var(--ease); }
 #koll .k-copybtn.is-done { border-color: var(--text); }
 @media (hover: hover) { #koll .k-copybtn:hover { border-color: var(--text); } }
+
+/* the address field (koll.js): one input, the note under it says which tests now open with the address */
+#koll .k-url { max-width: 42rem; margin: 0 0 2.5rem; }
+#koll .k-url label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+#koll .k-url input { width: 100%; min-height: 44px; padding: 0.5rem 0.8rem; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--sheet); color: var(--text); font: 400 1rem/1.3 var(--body); }
+#koll .k-url p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }

@@ -716,18 +716,25 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
   </div>
 </section>
 
-<link rel="stylesheet" href="sections/koll.css?v=37befac6">
+<link rel="stylesheet" href="sections/koll.css?v=6b2cb01d">
 <section id="koll" class="sec" aria-labelledby="koll-h">
   <p class="eyebrow">Innan du publicerar</p>
   <h2 id="koll-h">Det här ska din sida klara</h2>
   <p class="lede">En checklista i sju delar, från säkerhet till drift. Allt går att kolla gratis, och det mesta kan agenten göra åt dig. Kolla allt du kan klicka på själv, och ge resten till agenten med texten längst ner.</p>
 
+  <!-- koll.js shows this and points the links with data-u at the address. Nothing is stored or sent before a click. -->
+  <div class="k-url" hidden>
+    <label for="k-url">Adressen till din sida</label>
+    <input id="k-url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="minsida.se" aria-describedby="k-url-note">
+    <p id="k-url-note" role="status">Skriv adressen, så öppnas testen här nedanför med den ifylld. Inget sparas, och inget skickas förrän du klickar på ett test.</p>
+  </div>
+
   <div class="k-groups">
     <div class="k-group">
       <h3>Säkerhet</h3>
       <ul>
-        <li><h4>Krypterad anslutning</h4><p>Sidan ska bara gå att nå via https, och http ska skicka vidare dit. Annars kan andra på samma wifi läsa och ändra trafiken.</p><p class="k-how">Kolla: <a href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">SSL Labs</a>, sikta på betyget A</p></li>
-        <li><h4>Säkerhetshuvuden</h4><p>Små instruktioner servern skickar med varje sida, som talar om för webbläsaren vad som är tillåtet. De försvårar flera vanliga attacker.</p><p class="k-how">Kolla: <a href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener">Mozilla Observatory</a>, <a href="https://securityheaders.com/" target="_blank" rel="noopener">securityheaders.com</a></p></li>
+        <li><h4>Krypterad anslutning</h4><p>Sidan ska bara gå att nå via https, och http ska skicka vidare dit. Annars kan andra på samma wifi läsa och ändra trafiken.</p><p class="k-how">Kolla: <a href="https://www.ssllabs.com/ssltest/" data-u="https://www.ssllabs.com/ssltest/analyze.html?d={host}" target="_blank" rel="noopener">SSL Labs</a>, sikta på betyget A</p></li>
+        <li><h4>Säkerhetshuvuden</h4><p>Små instruktioner servern skickar med varje sida, som talar om för webbläsaren vad som är tillåtet. De försvårar flera vanliga attacker.</p><p class="k-how">Kolla: <a href="https://developer.mozilla.org/en-US/observatory" data-u="https://developer.mozilla.org/en-US/observatory/analyze?host={host}" target="_blank" rel="noopener">Mozilla Observatory</a>, <a href="https://securityheaders.com/" target="_blank" rel="noopener">securityheaders.com</a></p></li>
         <li><h4>Vanliga attacker</h4><p>De tio största riskkategorierna enligt OWASP, till exempel att se någon annans data genom att ändra ett nummer i adressen. Viktigast om sidan har inloggning.</p><p class="k-how">Kolla: <a href="https://owasp.org/Top10/" target="_blank" rel="noopener">OWASP Top 10</a> som lista till agenten, <a href="https://www.zaproxy.org/docs/docker/baseline-scan/" target="_blank" rel="noopener">ZAP:s passiva skanning (baseline)</a>, som bara tittar och inte attackerar</p></li>
         <li><h4>Skydd mot spam och överbelastning</h4><p>Formulär och knappar som sparar något behöver ett tak, annars kan ett skript fylla din databas på en natt.</p><p class="k-how">Gratis: <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a> mot robotar, plus en gräns per användare och dag</p></li>
       </ul>
@@ -747,7 +754,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
     <div class="k-group">
       <h3>Alla ska kunna använda den</h3>
       <ul>
-        <li><h4>Tillgänglighet</h4><p>Sidan ska fungera med skärmläsare och tangentbord, och texten ska synas tydligt mot bakgrunden. För offentlig sektor är det lag.</p><p class="k-how">Kolla: <a href="https://wave.webaim.org" target="_blank" rel="noopener">WAVE</a>, och gå igenom sidan med bara Tab-tangenten. Måttstock: <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG 2.2 AA</a></p></li>
+        <li><h4>Tillgänglighet</h4><p>Sidan ska fungera med skärmläsare och tangentbord, och texten ska synas tydligt mot bakgrunden. För offentlig sektor är det lag.</p><p class="k-how">Kolla: <a href="https://wave.webaim.org" data-u="https://wave.webaim.org/report#/{raw}" target="_blank" rel="noopener">WAVE</a>, och gå igenom sidan med bara Tab-tangenten. Måttstock: <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG 2.2 AA</a></p></li>
         <li><h4>Lätt att använda</h4><p>Knappar stora nog för en tumme (minst 44 pixlar), svar direkt på varje klick och få val åt gången.</p><p class="k-how">Läs: <a href="https://lawsofux.com" target="_blank" rel="noopener">Laws of UX</a></p></li>
         <li><h4>Mobil och flera webbläsare</h4><p>De flesta besökare kommer från mobilen, och Safari och Firefox visar ibland saker annorlunda än Chrome.</p><p class="k-how">Kolla: <a href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener">mobilläget i Chrome</a>, <a href="https://playwright.dev" target="_blank" rel="noopener">Playwright</a> för Firefox och Safari-motorn</p></li>
       </ul>
@@ -756,7 +763,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
     <div class="k-group">
       <h3>Fart</h3>
       <ul>
-        <li><h4>Snabb på en vanlig mobil</h4><p>Sidan ska visa sitt viktigaste innehåll inom 2,5 sekunder och inte hoppa runt medan den laddar. Långsamma sidor lämnas och rankas lägre.</p><p class="k-how">Kolla: <a href="https://pagespeed.web.dev" target="_blank" rel="noopener">PageSpeed Insights</a>, sikta på 90 eller mer</p></li>
+        <li><h4>Snabb på en vanlig mobil</h4><p>Sidan ska visa sitt viktigaste innehåll inom 2,5 sekunder och inte hoppa runt medan den laddar. Långsamma sidor lämnas och rankas lägre.</p><p class="k-how">Kolla: <a href="https://pagespeed.web.dev" data-u="https://pagespeed.web.dev/analysis?url={url}" target="_blank" rel="noopener">PageSpeed Insights</a>, sikta på 90 eller mer</p></li>
       </ul>
     </div>
 
@@ -766,8 +773,8 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
         <li><h4>Felfri kod och hela länkar</h4><p>Trasig HTML kan se rätt ut i en webbläsare och fel i en annan, och döda länkar får sidan att se övergiven ut.</p><p class="k-how">Kolla: <a href="https://validator.w3.org/nu/" target="_blank" rel="noopener">W3C-validatorn</a>, <a href="https://validator.w3.org/checklink" target="_blank" rel="noopener">W3C:s länkkontroll</a></p></li>
         <li><h4>En riktig 404-sida</h4><p>En adress som inte finns ska ge en hjälpsam sida med väg tillbaka, och svara ”404” så att Google inte sparar den.</p><p class="k-how">Kolla: skriv en påhittad adress på din sida och se vad som händer</p></li>
         <li><h4>Google hittar sidan</h4><p>Titel och beskrivning på varje sida, en sitemap (lista över alla sidor) och inget som av misstag säger åt Google att låta bli.</p><p class="k-how">Kolla: <a href="https://search.google.com/search-console/about" target="_blank" rel="noopener">Google Search Console</a></p></li>
-        <li><h4>Delningsbild</h4><p>När någon delar länken i Messenger eller på LinkedIn ska en bild och en rubrik synas, inte en grå ruta.</p><p class="k-how">Kolla: <a href="https://www.opengraph.xyz" target="_blank" rel="noopener">opengraph.xyz</a></p></li>
-        <li><h4>Ikon i fliken</h4><p>En favicon (den lilla ikonen i webbläsarfliken) gör sidan lätt att hitta bland tjugo öppna flikar och i bokmärken.</p><p class="k-how">Kolla: <a href="https://realfavicongenerator.net/favicon-checker" target="_blank" rel="noopener">Favicon checker</a></p></li>
+        <li><h4>Delningsbild</h4><p>När någon delar länken i Messenger eller på LinkedIn ska en bild och en rubrik synas, inte en grå ruta.</p><p class="k-how">Kolla: <a href="https://www.opengraph.xyz" data-u="https://www.opengraph.xyz/url/{url}" target="_blank" rel="noopener">opengraph.xyz</a></p></li>
+        <li><h4>Ikon i fliken</h4><p>En favicon (den lilla ikonen i webbläsarfliken) gör sidan lätt att hitta bland tjugo öppna flikar och i bokmärken.</p><p class="k-how">Kolla: <a href="https://realfavicongenerator.net/favicon-checker" data-u="https://realfavicongenerator.net/favicon-checker/{host}" target="_blank" rel="noopener">Favicon checker</a></p></li>
       </ul>
     </div>
 
@@ -776,7 +783,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
       <ul>
         <li><h4>Personuppgifter enligt GDPR</h4><p>Sparar sidan namn, mejl eller annat om människor ska du kunna säga varför, hur länge och hur man får det raderat.</p><p class="k-how">Läs: <a href="https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/" target="_blank" rel="noopener">IMY om GDPR</a></p></li>
         <li><h4>Kakor och samtycke</h4><p>Kakor och liknande lagring (även localStorage) som inte behövs för att sidan ska fungera, till exempel för statistik och reklam, kräver ett ja från besökaren innan de sätts.</p><p class="k-how">Läs: <a href="https://www.pts.se/internet-och-telefoni/kakor-cookies/" target="_blank" rel="noopener">PTS om kakor</a></p></li>
-        <li><h4>Inga oväntade spårare</h4><p>Typsnitt, kartor och videoklipp från andra kan skicka dina besökares adresser vidare utan att du vet om det.</p><p class="k-how">Kolla: <a href="https://themarkup.org/blacklight" target="_blank" rel="noopener">Blacklight</a></p></li>
+        <li><h4>Inga oväntade spårare</h4><p>Typsnitt, kartor och videoklipp från andra kan skicka dina besökares adresser vidare utan att du vet om det.</p><p class="k-how">Kolla: <a href="https://themarkup.org/blacklight" data-u="https://themarkup.org/blacklight?url={host}" target="_blank" rel="noopener">Blacklight</a></p></li>
         <li><h4>Rätt att använda bilder och typsnitt</h4><p>Allt du inte gjort själv har en licens. Kolla att den tillåter din användning, och skriv ut upphovspersonen där licensen kräver det.</p><p class="k-how">Kolla: licensen där du hämtade filen</p></li>
       </ul>
     </div>
@@ -788,7 +795,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
         <li><h4>Du får veta när den ligger nere</h4><p>En tjänst som besöker sidan med jämna mellanrum och mejlar dig när den inte svarar.</p><p class="k-how">Gratis: <a href="https://uptimerobot.com" target="_blank" rel="noopener">UptimeRobot</a></p></li>
         <li><h4>Du får veta när något går fel</h4><p>Fel som besökarna får ska hamna i en logg du ser, inte bara försvinna.</p><p class="k-how">Gratis att börja: <a href="https://sentry.io" target="_blank" rel="noopener">Sentry</a></p></li>
         <li><h4>Domänen förnyas</h4><p>Glömmer du att betala tar någon annan adressen. Slå på automatisk förnyelse och skriv upp när den går ut.</p><p class="k-how">Läs: <a href="https://internetstiftelsen.se/domaner/" target="_blank" rel="noopener">Internetstiftelsen om domäner</a></p></li>
-        <li><h4>Mejl som kommer fram</h4><p>Skickar sidan mejl behöver domänen SPF, DKIM och DMARC, tre inställningar som visar att mejlet verkligen kommer från dig. Annars hamnar det i skräpposten.</p><p class="k-how">Kolla: <a href="https://internet.nl" target="_blank" rel="noopener">internet.nl</a>, testet för e-post</p></li>
+        <li><h4>Mejl som kommer fram</h4><p>Skickar sidan mejl behöver domänen SPF, DKIM och DMARC, tre inställningar som visar att mejlet verkligen kommer från dig. Annars hamnar det i skräpposten.</p><p class="k-how">Kolla: <a href="https://internet.nl" data-u="https://internet.nl/mail/{domain}/" target="_blank" rel="noopener">internet.nl</a>, testet för e-post</p></li>
         <li><h4>Tak för kostnader</h4><p>AI-tjänster och molntjänster tar betalt per anrop. Sätt ett utgiftstak och en gräns per dag, så kostar en bugg inte tusentals kronor.</p><p class="k-how">Kolla: inställningarna för betalning och gränser hos varje tjänst du använder</p></li>
       </ul>
     </div>
@@ -804,6 +811,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
 Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt betyget klar, brister eller gäller inte, med en mening om varför. Rätta det du kan själv och visa att det fungerar efteråt. Det som kräver mitt beslut eller ett konto listar du sist, med en länk till var jag gör det.</pre>
   </div>
 </section>
+<script src="sections/koll.js?v=1dfca22e" defer></script>
 
 <link rel="stylesheet" href="sections/andra.css?v=9573b5d2">
 <section id="andra" class="sec" aria-labelledby="andra-h">

@@ -45,6 +45,26 @@
 #start .pick:has(#pick-web:checked) .if-web,
 #start .pick:has(#pick-local:checked) .if-local { display: revert; }
 
+/* Shared by the ideas here and by strul: a row that folds out (.fold) and a prompt to copy (.prompt, same shape as koll's; button: grilla.js). */
+#start .ideas { margin: 0 0 3rem; }
+#start .ideas h3 { margin: 0 0 0.5rem; }
+#start .ideas-intro { max-width: 46rem; margin: 0 0 1.2rem; color: var(--muted); }
+.sec .fold { max-width: 46rem; border-bottom: 1px solid var(--line); }
+.sec .fold:first-of-type { border-top: 1px solid var(--line); }
+.sec .fold summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: 0.5rem 0; font-weight: 600; cursor: pointer; list-style: none; }
+.sec .fold summary::-webkit-details-marker { display: none; }
+.sec .fold summary::after { content: "Visa ▾"; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+.sec .fold[open] summary::after { content: "Dölj ▴"; }
+@media (hover: hover) { .sec .fold summary:hover::after { color: var(--text); } }
+.sec .fold > p { margin: 0 0 1rem; color: var(--muted); }
+.sec .prompt { margin: 0.3rem 0 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); overflow: hidden; }
+.sec .prompt-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.6rem 0.55rem 1.1rem; border-bottom: 1px solid var(--line); }
+.sec .prompt-k { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.sec .prompt pre { margin: 0; padding: 1rem 1.1rem 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 1rem/1.55 var(--body); color: var(--text); }
+.sec .copybtn { flex: none; min-height: 44px; min-width: 6.5rem; padding: 0.4rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; font: 600 0.9rem/1 var(--body); transition: border-color 160ms var(--ease); }
+.sec .copybtn.is-done { border-color: var(--text); }
+@media (hover: hover) { .sec .copybtn:hover { border-color: var(--text); } }
+
 @media (max-width: 760px) {
   #start .path-steps { grid-template-columns: 1fr; gap: 1.4rem; }
   #start .path-steps::before { top: 1.25rem; bottom: 1.25rem; left: 1.25rem; right: auto; width: 1px; height: auto; }

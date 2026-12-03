@@ -374,20 +374,70 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 
 <div lang="sv"><!-- the sections are Swedish only: the English switch must not relabel them -->
 <!--sections:start-->
-<link rel="stylesheet" href="sections/start.css?v=2b738ac1">
+<link rel="stylesheet" href="sections/start.css?v=890b5d63">
 <section id="start" class="sec" aria-labelledby="start-h">
   <h2 id="start-h">Kom igång i fyra steg</h2>
   <p class="lede">Vill du bara fråga saker räcker chatten: <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> eller <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>, gratis att börja med. Vill du bygga något, en webbsida eller en liten app, behöver du ett verktyg som skriver koden åt dig. Så här ser vägen ut.</p>
 
   <figure class="path">
     <ol class="path-steps">
-      <li><span class="n">1</span><b>Idé</b><span>Beskriv med vanliga ord vad du vill bygga. Börja litet: en sida om dig själv, en lista, ett spel.</span></li>
+      <li><span class="n">1</span><b>Idé</b><span>Beskriv med vanliga ord vad du vill bygga. Börja litet: en sida om dig själv, en lista, en frågesport. <a href="#start-ideer">Fyra idéer med färdig text</a>.</span></li>
       <li><span class="n">2</span><b>Verktyg</b><span>Lovable eller Replit i webbläsaren. Claude Code eller Codex när projektet växer.</span></li>
       <li class="is-gh"><span class="n">3</span><b>GitHub</b><span>Ett gratis konto, där dina projekt bor. Koden sparas i ett repo, med historik över varje ändring.</span></li>
       <li><span class="n">4</span><b>Publicerad sida</b><span><a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> eller verktygets egen hosting ger en länk du kan dela.</span></li>
     </ol>
     <figcaption>Steg 3 är versionshantering: varje ändring sparas, så du kan alltid gå tillbaka.</figcaption>
   </figure>
+
+  <!-- Four ideas, each a first prompt that ends with the Grilla interview. Copy buttons: grilla.js. .fold and .prompt: start.css, shared with strul. -->
+  <div class="ideas" id="start-ideer">
+    <h3>Ingen idé än? Börja med en av de här</h3>
+    <p class="ideas-intro">Öppna en idé, kopiera texten och klistra in den i Lovable, Replit eller Claude Code. Byt ut det som står inom hakparenteser. Varje text slutar med att agenten frågar ut dig först, som i <a href="#grilla">Låt AI:n fråga ut dig</a>.</p>
+    <details class="fold" name="start-idea">
+      <summary id="idea-1-k">En sida om dig själv</summary>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in som första meddelande</p><button class="copybtn" type="button" data-copy="idea-1">Kopiera</button></div>
+        <pre id="idea-1" role="region" aria-labelledby="idea-1-k" tabindex="0">Jag vill bygga en enkel sida om mig själv: vem jag är, vad jag gör och hur man når mig. Jag heter [namn] och håller på med [arbete eller intresse]. Det ska vara en enda sida som fungerar bra i mobilen, utan inloggning och utan databas.
+  
+  Innan du skriver någon kod, intervjua mig. Ställ ungefär 20 frågor, några i taget och numrerade. Ge ditt eget förslag på svar till varje fråga, så att jag kan svara ja eller ändra. Jag är inte tekniker, så skriv enkelt.
+  
+  När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt ok innan du börjar.</pre>
+      </div>
+    </details>
+    <details class="fold" name="start-idea">
+      <summary id="idea-2-k">En inköpslista</summary>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in som första meddelande</p><button class="copybtn" type="button" data-copy="idea-2">Kopiera</button></div>
+        <pre id="idea-2" role="region" aria-labelledby="idea-2-k" tabindex="0">Jag vill bygga en inköpslista som jag öppnar i mobilen. Jag ska kunna lägga till varor, bocka av dem i butiken och rensa det som är avbockat. Listan ska finnas kvar när jag stänger sidan och öppnar den igen. Ingen inloggning.
+  
+  Innan du skriver någon kod, intervjua mig. Ställ ungefär 20 frågor, några i taget och numrerade. Ge ditt eget förslag på svar till varje fråga, så att jag kan svara ja eller ändra. Jag är inte tekniker, så skriv enkelt.
+  
+  När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt ok innan du börjar.</pre>
+      </div>
+    </details>
+    <details class="fold" name="start-idea">
+      <summary id="idea-3-k">En frågesport</summary>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in som första meddelande</p><button class="copybtn" type="button" data-copy="idea-3">Kopiera</button></div>
+        <pre id="idea-3" role="region" aria-labelledby="idea-3-k" tabindex="0">Jag vill bygga en frågesport om [ämne]. Tio frågor med fyra svarsalternativ var, en fråga i taget. Efter varje svar visas om det var rätt och en mening om varför. Sist visas resultatet och en knapp för att spela igen. Hitta på frågorna åt mig, så rättar jag dem.
+  
+  Innan du skriver någon kod, intervjua mig. Ställ ungefär 20 frågor, några i taget och numrerade. Ge ditt eget förslag på svar till varje fråga, så att jag kan svara ja eller ändra. Jag är inte tekniker, så skriv enkelt.
+  
+  När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt ok innan du börjar.</pre>
+      </div>
+    </details>
+    <details class="fold" name="start-idea">
+      <summary id="idea-4-k">En sida för en förening</summary>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k">Klistra in som första meddelande</p><button class="copybtn" type="button" data-copy="idea-4">Kopiera</button></div>
+        <pre id="idea-4" role="region" aria-labelledby="idea-4-k" tabindex="0">Jag vill bygga en sida för [föreningens namn], en förening som [vad föreningen gör]. Sidan ska visa vad vi gör, när och var vi träffas, hur man blir medlem och hur man når oss. Det ska vara en enda sida som fungerar bra i mobilen, utan inloggning. Nästa träff ska vara lätt för mig att ändra själv.
+  
+  Innan du skriver någon kod, intervjua mig. Ställ ungefär 20 frågor, några i taget och numrerade. Ge ditt eget förslag på svar till varje fråga, så att jag kan svara ja eller ändra. Jag är inte tekniker, så skriv enkelt.
+  
+  När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt ok innan du börjar.</pre>
+      </div>
+    </details>
+  </div>
 
   <div class="tiers">
     <article>

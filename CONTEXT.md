@@ -5,7 +5,7 @@
 "Från idé till publicerad sida": en karta över AI-bolagen och deras modeller som
 ett solsystem utan sol, och under den avsnitt som tar läsaren från första idé
 till en sida på nätet (kom igång, GitHub, grilla AI:n, verifiera, koll före
-publicering, andra sorters AI, datorns delar, hosting, benchmarks, skills och
+publicering, andra sorters AI, datorns delar, hosting, när det strular, benchmarks, skills och
 MCP, lär dig mer).
 
 ## Architecture
@@ -16,10 +16,10 @@ MCP, lär dig mer).
   byggda sidan. Ändra i webbverkstad, bygg, och driftsätt genom att kopiera
   runtime-filerna från `runs/ai-solsystem/directions/a/` hit:
   `index.html`, `app.js`, `three.js`, `favicon.svg`, `icon-32.png`,
-  `apple-touch-icon.png`, `og.png`, `og.source.html`, `integritet.html`,
+  `apple-touch-icon.png`, `og.png`, `og.source.html`, `integritet.html`, `koll.md`,
   `fonts/*.woff2`, och ur `sections/` bara det `index.html` refererar:
   `{andra,benchmarks,datorn,github,grilla,hosting,koll,lar,start,verifiera,verktyg}.css` och
-  `{benchmarks,datorn,grilla,start}.js`. Inga avsnittskällor (`*.html`,
+  `{benchmarks,datorn,grilla,koll,start}.js`. Inga avsnittskällor (`*.html`,
   `*.src.js`), tester, förhandsvisningar eller skärmbilder.
   Kontrollera listan mot `grep -oE '(src|href)="[^"#:]+"' index.html integritet.html`
   och `url(` i CSS innan kopiering (bortse från `?v=`).
@@ -37,6 +37,9 @@ MCP, lär dig mer).
   `buildapp.se/terminal/integritet.html`.
 - **Adressen bär den öppna planeten.** `#<bolagets id>` (`#anthropic`, id ur webbverkstads `data.json`) öppnar planeten vid laddning och på `hashchange`; `app.js` skriver och rensar den med `history.replaceState`. Utan karta rullar adressen till `#lista-<id>`. Avsnittens id (`#start` till `#lar`) får därför aldrig krocka med ett bolags id.
 - Innehållsmenyn under kartan (`nav.toc`) fylls av bygget ur avsnittslistan; frågorna sist i `#start` (`.pick`) drivs av radioknappar och `:has()` i `sections/start.css`, utan skript.
+- **`koll.md` är checklistan som fil** (`buildapp.se/ai/koll.md`, serveras som `text/markdown` eftersom repot har `.nojekyll`). Bygget skriver den ur `sections/koll.html` i webbverkstad, och prompten i `#koll` pekar agenten dit. Ändra aldrig filen här: ändra punkten i `koll.html` och bygg.
+- Adressfältet i `#koll` (`sections/koll.js`) byter bara `href` på länkarna som har `data-u` (mallar med `{url}`, `{raw}`, `{host}`, `{domain}`). Inget sparas och inget skickas förrän läsaren klickar. En ny testlänk får `data-u` först när formatet öppnats en gång och visat verktyget med adressen ifylld.
+- Utfällbara rader med en prompt att kopiera (`.fold`, `.prompt`, `.copybtn`) stilas en gång i `sections/start.css` och används av idéerna i `#start` och av `#strul`, som därför saknar egen CSS-fil. Kopieraknappen är `[data-copy]` i `sections/grilla.js`.
 - `quiz-data.js` (`QUIZZES`) ligger kvar bara för att spelet `buildapp.se/terminal/`
   läser `/ai/quiz-data.js` till sin bossfråga. Den är inte del av sidan; ändra
   eller ta bort den bara tillsammans med spelet.

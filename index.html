@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q4IqP/NZKxuzJTOVzwxce0uEGqX5ld3VDTQSCjpF3WE=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RO69uZZflZcHUuHMwIdi2vfuk90zpohS76EKCJItWG0=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Från idé till publicerad sida | AI-bolagen på en karta</title>
 <meta name="description" content="Först en karta över AI-bolagen, deras modeller och verktyg. Sedan vägen från idé till en publicerad sida: verktyg, GitHub, kontroller och var du lär dig mer.">
 <link rel="canonical" href="https://buildapp.se/ai/">
@@ -92,6 +92,15 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 
 /* ---------- the map ---------- */
 #space { display: none; }
+/* JS on: the map's place is held from the first paint, so nothing jumps when app.js starts (toc moved 100svh down after
+   about 9 s on Slow 4G, CLS 0,19 at 390 px). app.js sets .has-3d or .no-webgl; the script at the end of body sets .no-app
+   if neither came by load. No JS, or a browser without this query: the list is the page, as before. */
+@media (scripting: enabled) {
+  html:not(.has-3d, .no-webgl, .no-app) .intro { position: absolute; top: 0; left: 0; z-index: 3; }
+  html:not(.has-3d, .no-webgl, .no-app) #space { display: block; position: relative; height: 100svh; min-height: 560px; }
+  html:not(.has-3d, .no-webgl, .no-app) #space > * { visibility: hidden; } /* zoom, hint and arrow wait for the map */
+  html:not(.has-3d, .no-webgl, .no-app) #list { display: none; }
+}
 .has-3d #space { display: block; position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
 #space canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
@@ -1528,6 +1537,8 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 <script>
 // E-mail written by script, not in the HTML, so simple scrapers miss it (same as the old /ai).
 (function(){var u='kontakt',d='buildapp.se',el=document.getElementById('footer-email');if(!el)return;var a=document.createElement('a');a.href='mai'+'lto:'+u+'@'+d;a.textContent=u+'@'+d;el.appendChild(a);})();
+// app.js never ran (blocked, failed to load): drop the map's held place so the list shows (see @media (scripting) in the head).
+addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
 <script src="app.js?v=d4ac45b7" defer></script>

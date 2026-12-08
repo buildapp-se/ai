@@ -592,7 +592,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
   <p class="src">Stegen följer GitHubs egen guide: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Configuring a publishing source</a>. Sidan blir alltid offentlig på internet.</p>
 </section>
 
-<link rel="stylesheet" href="sections/grilla.css?v=4a9984d8">
+<link rel="stylesheet" href="sections/grilla.css?v=b6b4faeb">
 <section id="grilla" class="sec" aria-labelledby="grilla-h">
   <div class="g-grid">
     <div class="g-copy">
@@ -623,7 +623,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
     <figure class="g-chat" aria-labelledby="g-chat-cap">
       <div class="g-chat-top">
         <span class="g-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <figcaption id="g-chat-cap">Exempel: en förälder i fotbollslaget</figcaption>
+        <p class="g-cap" id="g-chat-cap">Exempel: en förälder i fotbollslaget</p><!-- not figcaption: it sits in the bar, and figure aria-labelledby names the chat -->
         <button class="g-replay" type="button" hidden>Spela upp</button>
       </div>
       <div class="g-progress" aria-hidden="true"><span></span></div>
@@ -718,7 +718,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
     <div class="v-card v-ts">
       <p class="v-card-k">Därför TypeScript</p>
       <p>TypeScript passar agenter just för att det säger ifrån direkt. Skriver agenten fel ger typkontrollen ett felmeddelande med fil och rad, och agenten rättar innan något körs. Samma sak gäller allt som <strong>kompileras</strong> (översätts till ett körbart program innan det körs), som Rust, Swift och Kotlin: bygget går inte igenom, och agenten märker själv att något är fel.</p>
-      <pre class="v-term" aria-label="Exempel på ett fel från typkontrollen"><span class="v-dim">$ npx tsc</span>
+      <pre class="v-term" role="figure" aria-label="Exempel på ett fel från typkontrollen"><span class="v-dim">$ npx tsc</span>
 <span class="v-err">src/bil.ts:12:5</span> Property 'platser' is missing.
 <span class="v-dim">Agenten:</span> Jag rättar fältet och kör igen.
 <span class="v-ok">Inga fel.</span></pre>

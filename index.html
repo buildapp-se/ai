@@ -101,6 +101,9 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
   html:not(.has-3d, .no-webgl, .no-app) #space > * { visibility: hidden; } /* zoom, hint and arrow wait for the map */
   html:not(.has-3d, .no-webgl, .no-app) #list { display: none; }
 }
+/* No JS: the twelve Kopiera buttons (grilla.js) would do nothing, so they go; the prompt text stays selectable.
+   ponytail: a blocked grilla.js with JS on still shows them, a class set by grilla.js would cover that at the cost of a shift */
+@media (scripting: none) { [data-copy] { display: none; } }
 .has-3d #space { display: block; position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
 #space canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }

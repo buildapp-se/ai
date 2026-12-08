@@ -88,3 +88,7 @@ Skript i `%TEMP%/aifabriken-lanes/p3-ai/` (Playwright, Chromium), mot en lokal k
 ## Nattpass 2026-12-08
 
 - [x] `[P3]` Ogiltig HTML (webbverkstads BACKLOG, html-validate 11.24.0 `standard`, 2 fel): `<figcaption>` i grilla-chattens rubrikrad, inuti en `<div>` och `aria-label` på `<pre class="v-term">` utan roll. Rättat 2026-12-08 (webbverkstad 99f2b37, här fdac756): rubriken är en `<p class="g-cap">` som figuren pekar på med `aria-labelledby`, terminalen har `role="figure"`. html-validate 0 fel på `index.html` och `integritet.html`, båda figurerna har namn i tillgänglighetsträdet, rutorna identiska vid 390 och 1440 px.
+
+## Nattpass 6 2026-12-08
+
+- [x] `[P3]` Utan JavaScript visade sidan tolv knappar "Kopiera" (grilla, verifiera, koll och de nio utfällbara promptarna i `#start` och `#strul`) som inte gjorde något: kopieringen sitter i `sections/grilla.js`. Funnet headless vid 390 px med `javaScriptEnabled: false`: 12 synliga `[data-copy]`. Rättat 2026-12-08 (webbverkstad b07ba54): `@media (scripting: none) { [data-copy] { display: none; } }` i `index.html`, prompttexten står kvar att markera. Med JS på är sidan oförändrad (regeln gäller bara utan skript). `first-paint.test.mjs` (webbverkstad, run-mappen) föll före med "JS off: 12 Kopiera buttons shown that cannot copy" och ger PASS efter. Kvar medvetet: blockeras bara `grilla.js` med JS på syns knapparna fortfarande.

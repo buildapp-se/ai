@@ -102,8 +102,10 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
   html:not(.has-3d, .no-webgl, .no-app) #list { display: none; }
 }
 /* No JS: the twelve Kopiera buttons (grilla.js) would do nothing, so they go; the prompt text stays selectable.
-   ponytail: a blocked grilla.js with JS on still shows them, a class set by grilla.js would cover that at the cost of a shift */
+   JS on: they keep their place but stay invisible until grilla.js sets .has-copy, so a grilla.js that never
+   arrives (offline mid-load, blocked) leaves no dead buttons and a working one moves nothing. */
 @media (scripting: none) { [data-copy] { display: none; } }
+@media (scripting: enabled) { html:not(.has-copy) [data-copy] { visibility: hidden; } }
 .has-3d #space { display: block; position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
 #space canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
@@ -657,7 +659,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
     </figure>
   </div>
 </section>
-<script src="sections/grilla.js?v=8135d826" defer></script>
+<script src="sections/grilla.js?v=cabcbb87" defer></script>
 
 <link rel="stylesheet" href="sections/verifiera.css?v=310c36b8">
 <section id="verifiera" class="sec" aria-labelledby="verifiera-h">
@@ -875,7 +877,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
 Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt betyget klar, brister eller gäller inte, med en mening om varför. Rätta det du kan själv och visa att det fungerar efteråt. Det som kräver mitt beslut eller ett konto listar du sist, med en länk till var jag gör det.</pre>
   </div>
 </section>
-<script src="sections/koll.js?v=1dfca22e" defer></script>
+<script src="sections/koll.js?v=cfb2ce76" defer></script>
 
 <link rel="stylesheet" href="sections/andra.css?v=9573b5d2">
 <section id="andra" class="sec" aria-labelledby="andra-h">

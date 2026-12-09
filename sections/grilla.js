@@ -1,5 +1,6 @@
 // Grilla: copy buttons and the chat demo.
 // ponytail: one copy handler for every [data-copy] button on the page (verifiera uses it too).
+document.documentElement.classList.add('has-copy'); // the Kopiera buttons show only once this file runs (index.html head)
 document.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-copy]');
   if (!btn) return;

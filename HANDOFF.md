@@ -4,10 +4,12 @@ status: active
 currentGoal: Hålla solsystemssidan på buildapp.se/ai aktuell
 nextAction: Ändra sidan i webbverkstad runs/ai-solsystem, bygg, kör contrast.test.js och csp.test.js, kopiera hit
 blockers: []
-reviewedAt: 2026-12-08
+reviewedAt: 2026-12-09
 ---
 
 # Handoff: AI-resurssidan
+
+**2026-12-09, nattpass 8 (Claude, grenen `natt8/2026-12-09`, webbverkstad `natt8-ai/2026-12-09`: 3d3980c).** BACKLOG hade inga agentpunkter (alla öppna är `ready-for-human` eller `needs-info`). Genomgång headless i Chromium och WebKit vid 360, 390 och 1440 px: hela sidan utan skriptfel eller sidledsscroll, alla tio planeter stegade med pil i båda motorerna, English med listan öppen och med reducerad rörelse, benchmarks-filter, val och sortering i WebKit. Webbverkstads sidtester körda i WebKit: `deep-link`, `koll-url`, `map-keys`, `no-three`, `reflow`, `resize-flight`, `start-pick` PASS (`first-paint` och `fold-prompts` kräver Chromium: CDP och urklippsbehörighet; `datorn` utan WebGL behöver Chromiums flaggor). Fynd: verktygslänkarna i panelen och listan hade 20 px tryckyta, rättat i källan och kopierat `index.html` (BACKLOG). Kört: `csp.test.js`, `contrast.test.js`, `contrast-math.test.js` 8/8, webbverkstads `npm test` 29 gröna, grinden PASS, `tools-tap` (föll före), `deep-link`, `map-keys`, `no-three`, `reflow`, `first-paint` PASS mot en lokal kopia under `/ai/`. Skript i `%TEMP%/aifabriken-lanes/natt8-ai/`.
 
 **2026-12-08, nattpass 6 (Claude, grenen `natt6/2026-12-08`, webbverkstad `natt6-ai/2026-12-08`: b07ba54).** BACKLOG hade inga agentpunkter (alla öppna är `ready-for-human` eller `needs-info`). Genomgång headless: alla 15 ankarlänkar landar på avsnittet vid 390 och 1440 px (efter mjuk scroll), 249 externa länkar (inga döda: 400, 403 och 429 är robotskydd, sju kontrollerade i Chrome), siffror och tankstreck i synlig text enligt svensk standard. Fynd: utan JS tolv döda Kopiera-knappar, rättat i källan och kopierat `index.html` (BACKLOG). Kört: `csp.test.js`, `contrast.test.js`, `contrast-math.test.js` 8/8, webbverkstads `npm test` 29 gröna, grinden PASS, `first-paint` (föll före), `fold-prompts`, `koll-md`, `deep-link`, `no-three`, `reflow`, `map-keys` PASS mot en lokal kopia under `/ai/`. Live efter 32d72b1 (GitHub Pages byggd, läsande): `index.html` identisk med repot, `first-paint` och `fold-prompts` PASS mot https://buildapp.se/ai/. Klart. Skript i `%TEMP%/aifabriken-lanes/natt6-ai/`.
 

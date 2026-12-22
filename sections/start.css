@@ -7,28 +7,29 @@
 #start .path-steps .n { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--space); border: 1px solid var(--line); font: 700 1rem/1 var(--display); margin-bottom: 0.5rem; }
 #start .path-steps b { font: 700 1rem/1.2 var(--display); }
 #start .path-steps span:not(.n) { color: var(--muted); font-size: 0.95rem; }
-#start .path-steps .is-gh .n { border-color: var(--text); }
-#start .path figcaption { margin-top: 1.4rem; font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--line); padding-left: 0.8rem; }
 
 #start .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin: 0 0 3rem; }
 #start .tiers article { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; }
 #start .tiers p { margin: 0; color: var(--muted); }
 #start .tiers b { color: var(--text); }
 
-#start .cost { margin: 0; max-width: 46rem; }
+/* the price and the way in, side by side where there is room */
+#start .start-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: start; }
+#start .cost { margin: 0; }
+#start .cost h3 { margin-top: 0; }
 #start .cost > p { color: var(--muted); margin: 0 0 1rem; }
 #start .cost b { color: var(--text); }
 #start table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 #start th, #start td { text-align: left; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 #start th { color: var(--muted); font-weight: 600; font-size: 0.875rem; padding-block: 0; vertical-align: bottom; }
 #start td:first-child { font-weight: 600; }
-#start .note { font-size: 0.875rem; color: var(--muted); margin: 0.8rem 0 0; }
+#start .note, #start .cost > .note { font-size: 0.875rem; color: var(--muted); margin: 0.8rem 0 0; }
 
 /* "Vilken väg passar dig?": three native radio groups; the checked ones pick which lines of the suggestion show. No script. */
-#start .pick { margin: 3rem 0 0; max-width: 46rem; }
+#start .pick { margin: 0; }
 #start .pick h3 { margin: 0 0 0.5rem; }
 #start .pick-intro { color: var(--muted); margin: 0 0 1.2rem; }
-#start .pick-qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem 1.5rem; }
+#start .pick-qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 1rem 1.5rem; }
 #start .pick fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 #start .pick legend { padding: 0; font-weight: 600; margin-bottom: 0.2rem; }
 #start .pick label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; color: var(--muted); cursor: pointer; }
@@ -70,6 +71,7 @@
   #start .path-steps::before { top: 1.25rem; bottom: 1.25rem; left: 1.25rem; right: auto; width: 1px; height: auto; }
   #start .path-steps li { grid-template-columns: 2.5rem 1fr; column-gap: 1rem; padding: 0; }
   #start .path-steps .n { grid-row: span 2; margin: 0; }
+  #start .pick-qs { grid-template-columns: 1fr; }
   #start th:nth-child(2), #start td:nth-child(2) { display: none; }
 }
 

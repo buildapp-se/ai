@@ -14,6 +14,18 @@
 #andra .an-what { margin: 0.2rem 0 0; }
 #andra .an-also, #andra .an-price { margin: 0; color: var(--muted); font-size: 0.92rem; }
 #andra .an-also span, #andra .an-price b { display: block; color: var(--text); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.1rem; }
+/* the last card has far more to say: it takes the whole row, facts left and small print right */
+@media (min-width: 1100px) {
+  #andra .an-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #andra .an-card { grid-column: span 2; }
+  #andra .an-card:nth-child(4), #andra .an-card:nth-child(5) { grid-column: span 3; }
+  #andra .an-card.an-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 3.4rem minmax(0, 5fr) minmax(0, 6fr); column-gap: 1.6rem; align-items: start; }
+  #andra .an-wide > * { grid-column: 2; }
+  #andra .an-wide > .an-go { justify-self: start; }
+  #andra .an-wide > .an-glyph { grid-column: 1; grid-row: 1 / span 3; }
+  #andra .an-wide > .an-also { grid-column: 3; grid-row: 1 / span 3; }
+  #andra .an-wide > .an-price { grid-column: 3; grid-row: 4; margin-top: 0; }
+}
 #andra .an-price { padding-top: 0.6rem; border-top: 1px solid var(--line); margin-top: auto; }
 #andra .an-go {
   display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; align-self: flex-start; margin-top: 0.3rem;

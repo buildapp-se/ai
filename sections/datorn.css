@@ -4,7 +4,6 @@
   /* part colours match COLORS in datorn.src.js; tokens in index.html :root */
   --d-front: var(--star); --d-back: var(--cool); --d-db: var(--ok); --d-cloud: var(--text); --d-dns: var(--star);
 }
-#datorn .d-head { max-width: 42rem; }
 #datorn .d-note strong { color: var(--text); font-weight: 600; }
 
 /* ---------- the scene ---------- */
@@ -118,6 +117,7 @@
   #datorn .d-panel { position: relative; left: auto; bottom: auto; width: auto; max-width: 36rem; margin: -1.5rem var(--gutter) 0; }
 }
 @media (max-width: 760px) {
+  #datorn .d-part small { display: none; } /* no room above the tower; the word stands in the list below */
   #datorn .d-scene { height: auto; }
   #datorn .d-canvas { flex: none; height: min(140vw, 600px);
     -webkit-mask-image: linear-gradient(transparent, var(--space) 3%, var(--space) 90%, transparent);

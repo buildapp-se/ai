@@ -197,10 +197,14 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .tools a::after { content: ""; position: absolute; inset: -12px 0; } /* tap area up to 44 px (shared where rows sit close); rows and focus ring stay put */
 
 /* ---------- contents menu under the map: plain anchor links to every section (filled by build.mjs) ---------- */
-.toc { max-width: var(--wrap); margin: 0 auto; padding: 1rem var(--gutter); }
-.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
-.toc a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-weight: 600; }
-.toc a:hover { color: var(--text); }
+/* It follows down the page and marks where you are (src/nav.js); too narrow for all twelve, the bar scrolls sideways. */
+.toc { position: sticky; top: 0; z-index: 6; background: var(--space); border-block: 1px solid var(--line); }
+.toc ul { position: relative; list-style: none; margin: 0; padding: 0 var(--edge); display: flex; column-gap: 1.35rem; overflow-x: auto; scrollbar-width: none; }
+.toc a { position: relative; display: inline-flex; align-items: center; min-height: 48px; color: var(--muted); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: color 160ms var(--ease); }
+.toc a:hover, .toc a[aria-current] { color: var(--text); }
+.toc a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--star); }
+.toc a:focus-visible { outline-offset: -4px; }
+html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up under the bar */
 
 /* ---------- the list (no JavaScript, or by choice) ---------- */
 .list, .sec { max-width: var(--wrap); margin: 0 auto; padding: var(--sec-pad) var(--gutter); }
@@ -216,6 +220,18 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .site-foot p { flex-basis: 100%; margin: 0 0 0.6rem; max-width: 42rem; }
 .site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-foot a:hover { color: var(--text); }
+/* heading to the left, what the section is about to the right */
+.sec-head { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.sec-head h2 { text-wrap: balance; }
+.sec .sec-head .lede:last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .sec-head, .side { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+}
+/* phones: the group headings of the two long lists are buttons (src/nav.js) */
+.group-fold { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; font: inherit; letter-spacing: inherit; text-align: left; overflow-wrap: anywhere; hyphens: auto; }
+.group-fold span { font: 600 0.9rem/1 var(--body); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+.group-fold span::after { content: " ▾"; }
+.group-fold[aria-expanded="true"] span::after { content: " ▴"; }
 .sec h2 { font: 700 clamp(1.6rem, 1.1rem + 2vw, 2.8rem)/1.05 var(--display); letter-spacing: -0.03em; margin: 0 0 1rem; }
 .sec h3 { font: 700 clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem)/1.2 var(--display); letter-spacing: -0.02em; margin: 2.5rem 0 0.8rem; }
 .sec .lede { color: var(--muted); font-size: 1.08rem; max-width: 42rem; margin: 0 0 2.5rem; }
@@ -446,25 +462,31 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 
 <div lang="sv"><!-- the sections are Swedish only: the English switch must not relabel them -->
 <!--sections:start-->
-<link rel="stylesheet" href="sections/start.css?v=890b5d63">
+<link rel="stylesheet" href="sections/start.css?v=e2033071">
 <section id="start" class="sec" aria-labelledby="start-h">
-  <h2 id="start-h">Kom igång i fyra steg</h2>
+  <header class="sec-head">
+    <div><h2 id="start-h">Kom igång i fyra steg</h2></div>
+    <div>
   <p class="lede">Vill du bara fråga saker räcker chatten: <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> eller <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>, gratis att börja med. Vill du bygga något, en webbsida eller en liten app, behöver du ett verktyg som skriver koden åt dig. Så här ser vägen ut.</p>
+    </div>
+  </header>
 
   <figure class="path">
     <ol class="path-steps">
       <li><span class="n">1</span><b>Idé</b><span>Beskriv med vanliga ord vad du vill bygga. Börja litet: en sida om dig själv, en lista, en frågesport. <a href="#start-ideer">Fyra idéer med färdig text</a>.</span></li>
       <li><span class="n">2</span><b>Verktyg</b><span>Lovable eller Replit i webbläsaren. Claude Code eller Codex när projektet växer.</span></li>
-      <li class="is-gh"><span class="n">3</span><b>GitHub</b><span>Ett gratis konto, där dina projekt bor. Koden sparas i ett repo, med historik över varje ändring.</span></li>
+      <li><span class="n">3</span><b>GitHub</b><span>Ett gratis konto, där dina projekt bor. Koden sparas i ett repo, med historik över varje ändring, så du kan alltid gå tillbaka.</span></li>
       <li><span class="n">4</span><b>Publicerad sida</b><span><a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> eller verktygets egen hosting ger en länk du kan dela.</span></li>
     </ol>
-    <figcaption>Steg 3 är versionshantering: varje ändring sparas, så du kan alltid gå tillbaka.</figcaption>
   </figure>
 
   <!-- Four ideas, each a first prompt that ends with the Grilla interview. Copy buttons: grilla.js. .fold and .prompt: start.css, shared with strul. -->
-  <div class="ideas" id="start-ideer">
+  <div class="ideas side" id="start-ideer">
+    <div>
     <h3>Ingen idé än? Börja med en av de här</h3>
     <p class="ideas-intro">Öppna en idé, kopiera texten och klistra in den i Lovable, Replit eller Claude Code. Byt ut det som står inom hakparenteser. Varje text slutar med att agenten frågar ut dig först, som i <a href="#grilla">Låt AI:n fråga ut dig</a>.</p>
+    </div>
+    <div>
     <details class="fold" name="start-idea">
       <summary id="idea-1-k">En sida om dig själv</summary>
       <div class="prompt">
@@ -509,6 +531,7 @@ Innan du skriver någon kod, intervjua mig. Ställ ungefär 20 frågor, några i
 När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt ok innan du börjar.</pre>
       </div>
     </details>
+    </div>
   </div>
 
   <div class="tiers">
@@ -520,12 +543,9 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
       <h3>Vanligast för att bygga på riktigt</h3>
       <p><b><a href="https://www.claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a></b> (Anthropic) och <b><a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a></b> (OpenAI) är kodagenter som arbetar i dina filer och ditt repo.</p>
     </article>
-    <article>
-      <h3>Bara frågor?</h3>
-      <p>Då räcker chatten. Du behöver inget av ovanstående för att fråga, sammanfatta eller skriva text.</p>
-    </article>
   </div>
 
+  <div class="start-duo">
   <div class="cost" id="start-kostar">
     <h3>Vad kostar det?</h3>
     <p>Gratisnivåerna räcker för att prova, men tar slut fort när du bygger. Räkna med en betalplan på <b>ungefär 200 till 250 kr i månaden</b>. Priserna sätts i dollar, så kronbeloppet följer växelkursen (omräknat med 10 kr per dollar, moms kan tillkomma).</p>
@@ -568,20 +588,22 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
       <p class="if-local"><b>Verktyg: Claude Code eller Codex.</b> Kodagenter som arbetar i dina filer och ditt repo.</p>
       <p class="if-nodata"><b>Hosting: GitHub Pages.</b> Det räcker när sidan bara är frontend.<span class="if-web"> Verktygets egen hosting ger också en länk du kan dela.</span></p>
       <p class="if-data"><b>Hosting: Cloudflare, eller Vercel ihop med Supabase.</b> Då får sidan en backend, där databasen och inloggningen bor.</p>
-      <p class="note">Vad verktygen kostar står i <a href="#start-kostar">tabellen här ovanför</a>, och tjänsterna jämförs under <a href="#hosting">Hosting</a>.</p>
+      <p class="note">Vad verktygen kostar står under <a href="#start-kostar">Vad kostar det?</a>, och tjänsterna jämförs under <a href="#hosting">Hosting</a>.</p>
     </div>
+  </div>
   </div>
 </section>
 <script src="sections/start.js?v=584e37f1" defer></script>
 
-<link rel="stylesheet" href="sections/github.css?v=725ed2b5">
+<link rel="stylesheet" href="sections/github.css?v=a15531fb">
 <section id="github" class="sec" aria-labelledby="github-h">
-  <h2 id="github-h">Ett repo per projekt</h2>
-  <div class="intro-cols">
-    <p>Ett konto på <a href="https://github.com/signup">GitHub</a> kan vem som helst skaffa, gratis. Varje projekt får ett eget <b>repo</b> (repository): en mapp med all kod och hela historiken över vad som ändrats.</p>
-    <p>Du kopplar din AI-agent till GitHub och pekar den mot ett repo. Agenten läser koden, gör ändringar och sparar dem där. Lovable, Replit, Claude Code och Codex kan alla arbeta så. I Lovable
- och Replit sköter verktyget själv publiceringen och synkar koden till GitHub. Med Claude Code eller Codex ”pushar” agenten, det vill säga skickar upp ändringarna, till ditt repo.</p>
-  </div>
+  <header class="sec-head">
+    <div><h2 id="github-h">Ett repo per projekt</h2></div>
+    <div>
+    <p class="lede">Ett konto på <a href="https://github.com/signup">GitHub</a> kan vem som helst skaffa, gratis. Varje projekt får ett eget <b>repo</b> (repository): en mapp med all kod och hela historiken över vad som ändrats.</p>
+    <p class="lede">Du kopplar din AI-agent till GitHub och pekar den mot ett repo. Agenten läser koden, gör ändringar och sparar dem där. Lovable, Replit, Claude Code och Codex kan alla arbeta så. I Lovable och Replit sköter verktyget själv publiceringen och synkar koden till GitHub. Med Claude Code eller Codex ”pushar” agenten, det vill säga skickar upp ändringarna, till ditt repo.</p>
+    </div>
+  </header>
 
   <h3 class="steps-h">Publicera en sida på GitHub Pages, bild för bild</h3>
   <p class="steps-sub">Schematiska skisser, inte skärmdumpar. Knapparna heter samma sak som på GitHub, som är på engelska.</p>
@@ -654,7 +676,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
   <p class="src">Stegen följer GitHubs egen guide: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Configuring a publishing source</a>. Sidan blir alltid offentlig på internet.</p>
 </section>
 
-<link rel="stylesheet" href="sections/grilla.css?v=b6b4faeb">
+<link rel="stylesheet" href="sections/grilla.css?v=df0c71a0">
 <section id="grilla" class="sec" aria-labelledby="grilla-h">
   <div class="g-grid">
     <div class="g-copy">
@@ -717,12 +739,16 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
 </section>
 <script src="sections/grilla.js?v=cabcbb87" defer></script>
 
-<link rel="stylesheet" href="sections/verifiera.css?v=310c36b8">
+<link rel="stylesheet" href="sections/verifiera.css?v=530f8fae">
 <section id="verifiera" class="sec" aria-labelledby="verifiera-h">
   <div class="v-head">
-    <p class="eyebrow">Arbetssätt</p>
-    <h2 id="verifiera-h">Låt AI:n granska sitt eget arbete</h2>
+    <header class="sec-head">
+      <div><p class="eyebrow">Arbetssätt</p>
+    <h2 id="verifiera-h">Låt AI:n granska sitt eget arbete</h2></div>
+      <div>
     <p class="lede">En agent som inte kan se resultatet gissar, och säger ”klart” ändå. Ge den ett sätt att kontrollera, så hittar och rättar den sina egna fel innan du ens ser dem. Det finns flera sätt, från blixtsnabba till nästan mänskliga. Bäst är att använda flera. Bygger du i Lovable eller Replit: be den testa i förhandsvisningen och visa en skärmbild av resultatet.</p>
+      </div>
+    </header>
   </div>
 
   <h3 class="v-sub">Stegen, från snabbast till mest verklig</h3>
@@ -759,7 +785,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
         <p class="v-time">Tiotals sekunder</p>
         <h4>Kör appen och ta skärmbilder</h4>
         <p>Agenten öppnar sidan i mobil- och datorstorlek och tittar. Fångar trasig layout och felmeddelanden i konsolen (webbläsarens logg över fel).</p>
-        <p class="v-tools"><a href="https://playwright.dev" target="_blank" rel="noopener">Playwright</a>, <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">Chrome DevTools MCP</a><a class="v-star" href="#v-mcp" aria-label="Vad är MCP?">*</a></p>
+        <p class="v-tools"><a href="https://playwright.dev" target="_blank" rel="noopener">Playwright</a>, <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">Chrome DevTools MCP</a>&#8288;<a class="v-star" href="#v-mcp" aria-label="Vad är MCP?">*</a></p>
       </div>
       <div class="v-riser" aria-hidden="true"><span>4</span></div>
     </li>
@@ -838,11 +864,15 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
   </div>
 </section>
 
-<link rel="stylesheet" href="sections/koll.css?v=6b2cb01d">
+<link rel="stylesheet" href="sections/koll.css?v=79156a30">
 <section id="koll" class="sec" aria-labelledby="koll-h">
-  <p class="eyebrow">Innan du publicerar</p>
-  <h2 id="koll-h">Det här ska din sida klara</h2>
+  <header class="sec-head">
+    <div><p class="eyebrow">Innan du publicerar</p>
+  <h2 id="koll-h">Det här ska din sida klara</h2></div>
+    <div>
   <p class="lede">En checklista i sju delar, från säkerhet till drift. Allt går att kolla gratis, och det mesta kan agenten göra åt dig. Kolla allt du kan klicka på själv, och ge resten till agenten med texten längst ner.</p>
+    </div>
+  </header>
 
   <!-- koll.js shows this and points the links with data-u at the address. Nothing is stored or sent before a click. -->
   <div class="k-url" hidden>
@@ -935,10 +965,14 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 </section>
 <script src="sections/koll.js?v=cfb2ce76" defer></script>
 
-<link rel="stylesheet" href="sections/andra.css?v=9573b5d2">
+<link rel="stylesheet" href="sections/andra.css?v=0a3fa29f">
 <section id="andra" class="sec" aria-labelledby="andra-h">
-  <h2 id="andra-h">Andra sorters AI</h2>
+  <header class="sec-head">
+    <div><h2 id="andra-h">Andra sorters AI</h2></div>
+    <div>
   <p class="lede">Språkmodellerna på kartan skriver text. Men det finns modeller som pratar, gör musik, filmar och lyssnar, och där är det ofta andra företag som leder. Så här ser toppen ut i oktober 2026, mätt i blindtester där folk röstar på det bästa resultatet utan att veta vilken modell som gjorde vad.</p>
+    </div>
+  </header>
 
   <ul class="an-grid" role="list">
     <li class="an-card">
@@ -948,7 +982,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
       <p class="an-rank">Etta i talarenan: Eleven v4</p>
       <p class="an-what">Läser upp text med naturlig, känslosam röst och kan klona din egen röst.</p>
       <p class="an-also"><span>På svenska</span> Svenska står på <a href="https://elevenlabs.io/docs/overview/models">den officiella språklistan</a> för Eleven v4. Topplistan mäter bara engelska (amerikansk och brittisk accent), och vi hittade ingen oberoende jämförelse av svenska.</p>
-      <p class="an-price"><b>Gratis</b> 10 000 krediter i månaden, ungefär 10 minuter tal. Betalt från 6 dollar.</p>
+      <p class="an-price"><b>Gratis</b> 10 000 krediter i månaden, ungefär 10 minuter tal. Betalt från 6 dollar.</p>
       <a class="an-go" href="https://elevenlabs.io/">Prova ElevenLabs</a>
     </li>
 
@@ -996,7 +1030,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
       <a class="an-go" href="https://chatgpt.com/">Prova i ChatGPT</a>
     </li>
 
-    <li class="an-card">
+    <li class="an-card an-wide">
       <svg class="an-glyph" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M14 22v8M19 18v16M24 23v6"/><path d="M32 26h6M34 20l6 6-6 6"/><path d="M44 20h8M44 26h8M44 32h5"/><path d="M16 42h32M16 48h22"/></svg>
       <p class="an-cat">Tal till text, på svenska</p>
       <h3>KB-Whisper <small>Kungliga biblioteket</small></h3>
@@ -1010,8 +1044,12 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
   <p class="an-note">Ettor på <a href="https://artificialanalysis.ai/text-to-image/arena">arenorna hos Artificial Analysis</a>, hämtade 27 oktober 2026. Där röstar folk mest på engelska. Tal till text bygger på vårt eget test. Den internationella listan, mest på engelska, toppas av <a href="https://github.com/FunAudioLLM/Fun-ASR">Fun-ASR</a> från Alibaba. Topplistorna byts ut på veckor, och skillnaden mellan plats 1 och 5 är ofta liten. Dollarpriser per månad, 1 dollar är ungefär 10 kr.</p>
 
   <div class="an-local">
-    <h2 id="andra-lokal">AI på din egen dator</h2>
+    <header class="sec-head">
+      <div><h2 id="andra-lokal">AI på din egen dator</h2></div>
+      <div>
     <p class="lede">Lokalt betyder att modellen körs på din dator. Inget du skriver lämnar den, det kostar inget per fråga och det funkar utan internet. Priset: modellerna är mindre och svagare än de stora i molnet, och du behöver mycket minne.</p>
+      </div>
+    </header>
 
     <div class="an-how">
       <article>
@@ -1036,7 +1074,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
           <div class="an-step">
             <h3>Vanlig dator</h3>
             <p class="an-hw">Laptop med 16 GB RAM (arbetsminne), eller Mac mini med 16 GB delat minne. Inget grafikkort behövs.</p>
-            <p class="an-cost">från ungefär 12 000 kr</p>
+            <p class="an-cost">från ungefär 12 000 kr</p>
             <p class="an-runs"><span>Gemma 4 E4B</span><span>små Qwen</span></p>
             <p class="an-feel">Bra för att prova. Windows eller macOS tar själva en del av minnet (det randiga fältet), så bara små modeller.</p>
           </div>
@@ -1046,7 +1084,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
           <div class="an-step">
             <h3>Speldator</h3>
             <p class="an-hw">Pc med grafikkort som har 16 GB grafikminne (VRAM), till exempel RTX 5060 Ti. Här avgör grafikminnet, inte datorns RAM.</p>
-            <p class="an-cost">ungefär 7 500 till 11 000 kr för kortet</p>
+            <p class="an-cost">ungefär 7 500 till 11 000 kr för kortet</p>
             <p class="an-runs"><span>gpt-oss-20b</span><span>Gemma 4 12B</span></p>
             <p class="an-feel">Snabbt. Här börjar det kännas som en riktig chatt.</p>
           </div>
@@ -1056,7 +1094,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
           <div class="an-step">
             <h3>Mac med mycket minne</h3>
             <p class="an-hw">Mac Studio M5 Max med 64 GB delat minne. Processor och grafik delar på samma minne, så det är det som avgör.</p>
-            <p class="an-cost">ungefär 41 000 kr</p>
+            <p class="an-cost">ungefär 41 000 kr</p>
             <p class="an-runs"><span>Gemma 4 31B</span><span>Qwen 27B</span><span>Muse Glimmer</span></p>
             <p class="an-feel">Mellanstora modeller, bra nog för det mesta vardagliga.</p>
           </div>
@@ -1066,7 +1104,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
           <div class="an-step">
             <h3>Kraftfull dator</h3>
             <p class="an-hw">Mac Studio M5 Ultra med 96 GB delat minne. Eller pc med RTX 5090, som har 32 GB grafikminne (VRAM).</p>
-            <p class="an-cost">Mac: ungefär 73 000 kr<br>RTX 5090: ungefär 55 000 till 85 000 kr för kortet</p>
+            <p class="an-cost">Mac: ungefär 73 000 kr<br>RTX 5090: ungefär 55 000 till 85 000 kr för kortet</p>
             <p class="an-runs"><span>gpt-oss-120b</span><span>allt ovan</span></p>
             <p class="an-feel">De största öppna modellerna. Ändå en bit efter molnets bästa. gpt-oss-120b (65 GB) ryms inte i RTX 5090:s 32 GB, så där lånar den vanligt RAM och går långsammare.</p>
           </div>
@@ -1077,12 +1115,16 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
   </div>
 </section>
 
-<link rel="stylesheet" href="sections/datorn.css?v=2f3ffbbc">
+<link rel="stylesheet" href="sections/datorn.css?v=ecdefdfc">
 <section id="datorn" class="sec" aria-labelledby="datorn-h">
   <div class="d-head">
-    <h2 id="datorn-h">Datorn: skärmen, lådan och molnet</h2>
+    <header class="sec-head">
+      <div><h2 id="datorn-h">Datorn: skärmen, lådan och molnet</h2></div>
+      <div>
     <p class="lede">En webbplats har två halvor. <strong>Frontend</strong> är det du ser på skärmen. <strong>Backend</strong> är koden som körs i lådan under skrivbordet, utom synhåll: den sparar, räknar och svarar när sidan ber om något. Det backend sparar hamnar i en <strong>databas</strong> (här ritad som ett serverskåp).</p>
     <p class="lede">Lådan och databasen behöver inte stå hemma hos dig. Oftast hyr man plats i någon annans serverrum, det som kallas <strong>molnet</strong>. <span class="d-only3d">Välj en del med knapparna eller tryck på den i bilden.</span><span class="d-only-list">Här nedanför står vad varje del gör och vilka språk och tjänster som hör till den.</span></p>
+      </div>
+    </header>
   </div>
 
   <div class="d-scene" hidden>
@@ -1211,19 +1253,23 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 
   <p class="d-note"><strong>Den här sidan är ren frontend.</strong> Servern skickar bara över filerna, sedan ritar din egen dator hela solsystemet med HTML, CSS, JavaScript och three.js.</p>
 </section>
-<script src="sections/datorn.js?v=0230f866" defer></script>
+<script src="sections/datorn.js?v=0211c63e" defer></script>
 
 <link rel="stylesheet" href="sections/hosting.css?v=75ab1666">
 <section id="hosting" class="sec" aria-labelledby="hosting-h">
-  <h2 id="hosting-h">Hosting: här bor din sida</h2>
+  <header class="sec-head">
+    <div><h2 id="hosting-h">Hosting: här bor din sida</h2></div>
+    <div>
   <p class="lede">Hosting är att hyra plats i molnet, så att sidan är uppe dygnet runt utan att din egen dator är på. Du kopplar ditt GitHub-repo till tjänsten, och varje gång koden skickas upp publiceras den nya versionen. Två av de vanligaste valen är <strong>Cloudflare</strong> och <strong>Vercel</strong>. <strong>Supabase</strong> sköter databasen och inloggningen bakom sidan, och GitHub Pages står med som jämförelse.</p>
+    </div>
+  </header>
 
   <div class="h-cards">
     <article class="h-card">
       <h3>Cloudflare</h3>
       <dl>
         <div><dt>Passar för</dt><dd>Sidor och appar med egen backend och databas.</dd></div>
-        <div><dt>Gratis</dt><dd>Besök till vanliga filer kostar inget och har inget tak. Din egen kod får 100 000 anrop per dygn.</dd></div>
+        <div><dt>Gratis</dt><dd>Besök till vanliga filer kostar inget och har inget tak. Din egen kod får 100 000 anrop per dygn.</dd></div>
         <div><dt>Databas</dt><dd>D1 ingår, med 5 GB gratis.</dd></div>
         <div><dt>Betalt</dt><dd>Från 5 dollar ≈ 50 kr.</dd></div>
       </dl>
@@ -1241,7 +1287,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
       <h3>Supabase</h3>
       <dl>
         <div><dt>Passar för</dt><dd>Databas, inloggning och filer till en sida som ligger någon annanstans, till exempel på Vercel.</dd></div>
-        <div><dt>Gratis</dt><dd>2 projekt och 50 000 användare i månaden. <a href="https://supabase.com/docs/guides/platform/project-pausing" target="_blank" rel="noopener">Gratisprojekt pausas</a> efter ungefär en vecka med för lite aktivitet. Du får mejl innan och kan starta dem igen.</dd></div>
+        <div><dt>Gratis</dt><dd>2 projekt och 50 000 användare i månaden. <a href="https://supabase.com/docs/guides/platform/project-pausing" target="_blank" rel="noopener">Gratisprojekt pausas</a> efter ungefär en vecka med för lite aktivitet. Du får mejl innan och kan starta dem igen.</dd></div>
         <div><dt>Databas</dt><dd>PostgreSQL ingår, med 500 MB gratis.</dd></div>
         <div><dt>Betalt</dt><dd>Pro, från 25 dollar ≈ 250 kr. Pausas inte.</dd></div>
       </dl>
@@ -1291,9 +1337,12 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 </section>
 
 <section id="strul" class="sec" aria-labelledby="strul-h">
+  <div class="side">
+  <div>
   <p class="eyebrow">Felsökning</p>
   <h2 id="strul-h">När det strular</h2>
   <p class="lede">Första gången något går fel är det lätt att ge upp. De här fem felen möter nästan alla. Öppna det som stämmer, läs vad det brukar bero på och ge texten till din agent.</p>
+  </div>
 
   <!-- .fold and .prompt are styled in start.css (shared with the ideas in start); copy buttons use grilla.js. -->
   <div class="s-list">
@@ -1338,13 +1387,19 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
       </div>
     </details>
   </div>
+  </div>
 </section>
 
-<link rel="stylesheet" href="sections/benchmarks.css?v=f4255d34">
+<link rel="stylesheet" href="sections/benchmarks.css?v=45a62c6f">
 <section id="benchmarks" class="sec" aria-labelledby="bm-title">
-  <h2 id="bm-title">Benchmarks</h2>
+  <header class="sec-head">
+    <div><h2 id="bm-title">Benchmarks</h2></div>
+    <div>
   <p class="lede">Ett benchmark är ett prov för AI-modeller: samma uppgifter till alla, sedan jämförs poängen. Det gör det möjligt att säga att en modell är bättre än en annan, i alla fall på just de uppgifterna.</p>
+    </div>
+  </header>
 
+  <div class="bm-reads">
   <details class="bm-salt">
     <summary>Ta dem med en nypa salt</summary>
     <ul>
@@ -1354,15 +1409,28 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
       <li>Det som räknas i slutändan är hur bra den är på din uppgift. För en vanlig webbsida behöver du sällan den dyraste modellen: GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Astra, Claude Sonnet 5.5 och DeepSeek-V4.1-Flash når alla minst 45 poäng för under 1 USD per uppgift.</li>
     </ul>
   </details>
+  <details class="bm-salt">
+    <summary>Så är diagrammet gjort</summary>
+    <ul>
+      <li>Höjd: poäng i Artificial Analysis Intelligence Index, ett samlat betyg från tio olika prov (kod, forskning, kontorsuppgifter och kunskap).</li>
+      <li>Sidled: vad det i genomsnitt kostar i USD när modellen löser en av provets uppgifter (en fråga eller ett uppdrag).</li>
+      <li>Linjerna går från snabbast och billigast till mest tankearbete. Streckad linje går från äldre till nyare version.</li>
+      <li>Kimi visas med fyrkant och Grok med romb, eftersom deras färger liknar OpenAI:s.</li>
+      <li>Gränserna för rutorna (45 poäng och 1 USD) har vi satt själva.</li>
+    </ul>
+  </details>
+  </div>
 
   <h3>Bra, billig eller båda?</h3>
-  <p class="bm-how">Höjd: poäng i Artificial Analysis Intelligence Index, ett samlat betyg från tio olika prov (kod, forskning, kontorsuppgifter och kunskap). Sidled: vad det i genomsnitt kostar i USD när modellen löser en av provets uppgifter (en fråga eller ett uppdrag), billigare åt vänster. Linjerna binder ihop samma modell med olika lång betänketid, från snabbast och billigast till mest tankearbete. Streckad linje: från äldre till nyare version. Kimi visas med fyrkant och Grok med romb, eftersom deras färger liknar OpenAI:s. Gränserna för rutorna (45 poäng och 1 USD) har vi satt själva.</p>
+  <p class="bm-how">Högre upp är bättre, längre till vänster är billigare. En linje är samma modell med olika lång betänketid.</p>
 
   <figure class="bm-fig">
     <div id="bm-chart" class="bm-chart"><p class="bm-nojs">Diagrammet kräver JavaScript. Samma siffror finns i tabellen nedan.</p></div>
-    <figcaption>Källa: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis, modelltopplistan</a>. Kontrollerad 27 oktober 2026.</figcaption>
+    <figcaption>Källa: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis, modelltopplistan</a>. Kontrollerad 27 oktober 2026. Nyare modeller, till exempel Claude Opus 5.6, är inte med.</figcaption>
   </figure>
 
+  <div class="bm-duo">
+  <div>
   <div class="bm-table-wrap">
     <table class="bm-table">
       <caption>Modellerna i diagrammet, sorterade efter högsta poäng. Ett intervall betyder att modellen testats med olika lång betänketid.</caption>
@@ -1394,6 +1462,8 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
   <p class="bm-note">Streckade linjer i diagrammet:
  Gemini 3.1 Pro Preview (30 poäng, 1,44 USD) till Gemini 4 Argon, och DeepSeek-V4-Pro 0813 (36 poäng, 0,67 USD) till DeepSeek-V4.1-Flash. Muse Wonder Full ligger på 56 poäng men saknar kostnadsuppgift och är därför inte med.</p>
 
+  </div>
+  <div>
   <h3>Här hittar du listorna</h3>
   <ul class="bm-links">
     <li><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a><span>Samlat index från tio prov, plus pris och hastighet för nästan alla modeller.</span></li>
@@ -1401,18 +1471,24 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
     <li><a href="https://epoch.ai/benchmarks">Epoch AI Benchmarking Hub</a><span>Forskningsinstitut som kör egna och andras prov och följer utvecklingen över tid.</span></li>
     <li><a href="https://www.swebench.com/">SWE-bench</a><span>Riktiga buggar från öppen källkod: kan modellen laga dem?</span></li>
     <li><a href="https://livebench.ai/">LiveBench</a><span>Svåra, långa uppgifter som byggs så att modellerna inte kan ha sett svaren i förväg.</span></li>
-    <li><a href="https://lastexam.ai/">Humanity's Last Exam</a><span>2 500 mycket svåra frågor i över hundra ämnen, skrivna av experter.</span></li>
+    <li><a href="https://lastexam.ai/">Humanity's Last Exam</a><span>2 500 mycket svåra frågor i över hundra ämnen, skrivna av experter.</span></li>
     <li><a href="https://arcprize.org/leaderboard">ARC Prize</a><span>Logiska bildpussel som är lätta för människor men svåra för AI.</span></li>
     <li><a href="https://metr.org/time-horizons/">METR</a><span>Hur svåra uppgifter en AI-agent klarar, mätt i hur lång tid en mänsklig expert behöver för dem.</span></li>
   </ul>
+  </div>
+  </div>
 </section>
 <script src="sections/benchmarks.js?v=67938721" defer></script>
 
-<link rel="stylesheet" href="sections/verktyg.css?v=b76cb8e1">
+<link rel="stylesheet" href="sections/verktyg.css?v=b5bdff5c">
 <section id="verktyg" class="sec" aria-labelledby="verktyg-h">
-  <h2 id="verktyg-h">Skills, plugins och MCP vi kör själva</h2>
+  <header class="sec-head">
+    <div><h2 id="verktyg-h">Skills, plugins och MCP vi kör själva</h2></div>
+    <div>
   <p class="lede">Rätt tillägg gör agenten mycket bättre. En <strong>skill</strong> är en färdig instruktion. Ett <strong>plugin</strong> är ett paket med skills och kopplingar. En <strong>MCP</strong> kopplar agenten till en annan tjänst.</p>
   <p class="lede">Hur du installerar står i varje länk. Du kan också klistra in länken i agenten och be den ordna det. Allt här är andras kod som körs med dina behörigheter och tar plats i agentens minne, så läs beskrivningen först och installera bara det du behöver.</p>
+    </div>
+  </header>
 
   <div class="groups">
     <div class="group">
@@ -1474,29 +1550,33 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
   </div>
 </section>
 
-<link rel="stylesheet" href="sections/lar.css?v=6ebdf357">
+<link rel="stylesheet" href="sections/lar.css?v=a1529bf6">
 <section id="lar" class="sec" aria-labelledby="lar-h">
-  <h2 id="lar-h">Det som är värt din tid</h2>
+  <header class="sec-head">
+    <div><h2 id="lar-h">Det som är värt din tid</h2></div>
+    <div>
   <p class="lede">Två svenska grupper där du kan fråga folk, 18 forum på Reddit, 7 Youtubekanaler och 20 andra länkar, granskade i oktober och november 2026. Medlemsantalen är ungefärliga. Allt är gratis att läsa, lyssna på och titta på. Det mesta är på engelska, och det svenska är märkt. Verktygen själva (till exempel Claude Code) kräver oftast ett betalt abonnemang.</p>
+    </div>
+  </header>
 
   <div class="groups">
     <div class="group">
       <h3>Börja här</h3>
       <ol>
-        <li><a href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener">Claude 101</a><p>Anthropics startkurs i att använda Claude i vardagen: första samtalet, bättre svar, projekt och kopplingar till dina verktyg. 13 lektioner i fyra delar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations" target="_blank" rel="noopener">AI Fluency: framework &amp; foundations</a><p>När du ska lämna över till AI:n, hur du beskriver uppgiften och när du ska granska svaret. 14 lektioner, cirka 4 timmar, gjord tillsammans med två professorer.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://docs.lovable.dev/introduction/getting-started" target="_blank" rel="noopener">Lovable: kom igång</a><p>Bygg och publicera din första app på ungefär tio minuter, utan att installera något. Gratisnivån räcker för att prova.</p><span class="tags">På engelska, gratis att börja</span></li>
-        <li><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code: dokumentationen</a><p>Källan till allt om Claude Code. Installera härifrån och gå sedan vidare till Quickstart, där du gör din första riktiga uppgift.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener">Claude 101</a><p>Anthropics startkurs i att använda Claude i vardagen: första samtalet, bättre svar, projekt och kopplingar till dina verktyg. 13 lektioner i fyra delar.</p></li>
+        <li><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations" target="_blank" rel="noopener">AI Fluency: framework &amp; foundations</a><p>När du ska lämna över till AI:n, hur du beskriver uppgiften och när du ska granska svaret. 14 lektioner, cirka 4 timmar, gjord tillsammans med två professorer.</p></li>
+        <li><a href="https://docs.lovable.dev/introduction/getting-started" target="_blank" rel="noopener">Lovable: kom igång</a><p>Bygg och publicera din första app på ungefär tio minuter, utan att installera något. Gratisnivån räcker för att prova.</p><span class="tags">Gratis att börja</span></li>
+        <li><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code: dokumentationen</a><p>Källan till allt om Claude Code. Installera härifrån och gå sedan vidare till Quickstart, där du gör din första riktiga uppgift.</p></li>
       </ol>
     </div>
 
     <div class="group">
       <h3>Anthropics kurser</h3>
       <ol>
-        <li><a href="https://academy.claude.com/courses/claude-code-101" target="_blank" rel="noopener">Claude Code 101</a><p>Den bästa starten om du vill koda: vad en agent är, installation, arbetsgången utforska, planera, koda, spara. 12 lektioner, cirka 1,5 timme.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" rel="noopener">Claude Code in action</a><p>Nästa steg när du använt Claude Code några veckor: längre pass utan tillsyn, CLAUDE.md, hooks och hur du kontrollerar resultatet. 9 lektioner.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://anthropic.skilljar.com/introduction-to-agent-skills" target="_blank" rel="noopener">Introduction to agent skills</a><p>Lär agenten ditt sätt att jobba en gång, i stället för att förklara det i varje chatt. 6 korta lektioner, från första skill till felsökning.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://academy.claude.com/" target="_blank" rel="noopener">Claude Academy</a><p>Hela kurskatalogen. Nya kurser dyker upp här först.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://academy.claude.com/courses/claude-code-101" target="_blank" rel="noopener">Claude Code 101</a><p>Den bästa starten om du vill koda: vad en agent är, installation, arbetsgången utforska, planera, koda, spara. 12 lektioner, cirka 1,5 timme.</p></li>
+        <li><a href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" rel="noopener">Claude Code in action</a><p>Nästa steg när du använt Claude Code några veckor: längre pass utan tillsyn, CLAUDE.md, hooks och hur du kontrollerar resultatet. 9 lektioner.</p></li>
+        <li><a href="https://anthropic.skilljar.com/introduction-to-agent-skills" target="_blank" rel="noopener">Introduction to agent skills</a><p>Lär agenten ditt sätt att jobba en gång, i stället för att förklara det i varje chatt. 6 korta lektioner, från första skill till felsökning.</p></li>
+        <li><a href="https://academy.claude.com/" target="_blank" rel="noopener">Claude Academy</a><p>Hela kurskatalogen. Nya kurser dyker upp här först.</p></li>
       </ol>
     </div>
 
@@ -1511,77 +1591,77 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
     <div class="group">
       <h3>Reddit: bygga med AI</h3>
       <ol>
-        <li><a href="https://www.reddit.com/r/vibecoding/" target="_blank" rel="noopener">r/vibecoding</a><p>Närmast dig som nybörjare: folk som bygger med AI utan att vara programmerare visar upp, frågar och varnar för fällor. Ungefär 390 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/ClaudeAI/" target="_blank" rel="noopener">r/ClaudeAI</a><p>Största forumet om Claude: tips, nyheter och svar när något krånglar. Ungefär 1,2 miljoner medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/ClaudeCode/" target="_blank" rel="noopener">r/ClaudeCode</a><p>Bara Claude Code: arbetssätt, CLAUDE.md-filer och hur andra lägger upp sina projekt. Ungefär 470 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/lovable/" target="_blank" rel="noopener">r/lovable</a><p>Användarnas eget forum om Lovable. Sök här först när din app beter sig konstigt. Ungefär 57 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/ChatGPTCoding/" target="_blank" rel="noopener">r/ChatGPTCoding</a><p>Trots namnet om alla kodverktyg med AI: jämförelser, arbetsflöden och vad som håller i praktiken. Ungefär 410 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/SideProject/" target="_blank" rel="noopener">r/SideProject</a><p>Folk visar sina sidoprojekt och får ärlig respons. Bra för att se vad andra bygger och få kommentarer på ditt eget. Ungefär 880 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/cursor/" target="_blank" rel="noopener">r/cursor</a><p>För dig som kodar i <a href="https://cursor.com" target="_blank" rel="noopener">Cursor</a>, kodredigeraren med inbyggd AI. Ungefär 160 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/AI_Agents/" target="_blank" rel="noopener">r/AI_Agents</a><p>Nästa steg: agenter som utför uppgifter på egen hand. Mer tekniskt, och en del inlägg är reklam för egna tjänster. Ungefär 470 000 medlemmar.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://www.reddit.com/r/vibecoding/" target="_blank" rel="noopener">r/vibecoding</a><p>Närmast dig som nybörjare: folk som bygger med AI utan att vara programmerare visar upp, frågar och varnar för fällor. Ungefär 390 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/ClaudeAI/" target="_blank" rel="noopener">r/ClaudeAI</a><p>Största forumet om Claude: tips, nyheter och svar när något krånglar. Ungefär 1,2 miljoner medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/ClaudeCode/" target="_blank" rel="noopener">r/ClaudeCode</a><p>Bara Claude Code: arbetssätt, CLAUDE.md-filer och hur andra lägger upp sina projekt. Ungefär 470 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/lovable/" target="_blank" rel="noopener">r/lovable</a><p>Användarnas eget forum om Lovable. Sök här först när din app beter sig konstigt. Ungefär 57 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/ChatGPTCoding/" target="_blank" rel="noopener">r/ChatGPTCoding</a><p>Trots namnet om alla kodverktyg med AI: jämförelser, arbetsflöden och vad som håller i praktiken. Ungefär 410 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/SideProject/" target="_blank" rel="noopener">r/SideProject</a><p>Folk visar sina sidoprojekt och får ärlig respons. Bra för att se vad andra bygger och få kommentarer på ditt eget. Ungefär 880 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/cursor/" target="_blank" rel="noopener">r/cursor</a><p>För dig som kodar i <a href="https://cursor.com" target="_blank" rel="noopener">Cursor</a>, kodredigeraren med inbyggd AI. Ungefär 160 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/AI_Agents/" target="_blank" rel="noopener">r/AI_Agents</a><p>Nästa steg: agenter som utför uppgifter på egen hand. Mer tekniskt, och en del inlägg är reklam för egna tjänster. Ungefär 470 000 medlemmar.</p></li>
       </ol>
     </div>
 
     <div class="group">
       <h3>Reddit: modeller och nyheter</h3>
       <ol>
-        <li><a href="https://www.reddit.com/r/OpenAI/" target="_blank" rel="noopener">r/OpenAI</a><p>Nyheter och diskussion om OpenAI och deras modeller. Ungefär 2,9 miljoner medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/ChatGPT/" target="_blank" rel="noopener">r/ChatGPT</a><p>Det största AI-forumet av alla. Mycket skämt och skärmdumpar, men här märks nya funktioner först. Ungefär 11,7 miljoner medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/GeminiAI/" target="_blank" rel="noopener">r/GeminiAI</a><p>Googles Gemini: nyheter, tips och jämförelser med andra modeller. Ungefär 400 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/artificial/" target="_blank" rel="noopener">r/artificial</a><p>Brett nyhetsflöde om AI med lugnare ton än de största forumen. Ungefär 1,4 miljoner medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/LocalLLaMA/" target="_blank" rel="noopener">r/LocalLLaMA</a><p>Modeller som körs på din egen dator. Tekniskt, men den bästa källan om lokala och öppna modeller. Ungefär 860 000 medlemmar.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://www.reddit.com/r/OpenAI/" target="_blank" rel="noopener">r/OpenAI</a><p>Nyheter och diskussion om OpenAI och deras modeller. Ungefär 2,9 miljoner medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/ChatGPT/" target="_blank" rel="noopener">r/ChatGPT</a><p>Det största AI-forumet av alla. Mycket skämt och skärmdumpar, men här märks nya funktioner först. Ungefär 11,7 miljoner medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/GeminiAI/" target="_blank" rel="noopener">r/GeminiAI</a><p>Googles Gemini: nyheter, tips och jämförelser med andra modeller. Ungefär 400 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/artificial/" target="_blank" rel="noopener">r/artificial</a><p>Brett nyhetsflöde om AI med lugnare ton än de största forumen. Ungefär 1,4 miljoner medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/LocalLLaMA/" target="_blank" rel="noopener">r/LocalLLaMA</a><p>Modeller som körs på din egen dator. Tekniskt, men den bästa källan om lokala och öppna modeller. Ungefär 860 000 medlemmar.</p></li>
       </ol>
     </div>
 
     <div class="group">
       <h3>Reddit: bild, video och spel</h3>
       <ol>
-        <li><a href="https://www.reddit.com/r/aivideo/" target="_blank" rel="noopener">r/aivideo</a><p>Filmer gjorda med AI, ofta med beskrivning av vilka verktyg som använts. Ungefär 410 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/StableDiffusion/" target="_blank" rel="noopener">r/StableDiffusion</a><p>Bilder och video med öppna modeller som du kan köra själv. Massor av guider. Ungefär 1 miljon medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/generativeAI/" target="_blank" rel="noopener">r/generativeAI</a><p>Bild, video, ljud och text med AI blandat. Bra för att se vad som går att göra just nu. Ungefär 170 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/aigamedev/" target="_blank" rel="noopener">r/aigamedev</a><p>Spel byggda med hjälp av AI: kod, grafik och ljud. Ungefär 92 000 medlemmar.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.reddit.com/r/threejs/" target="_blank" rel="noopener">r/threejs</a><p>3D på webben med biblioteket three.js. Här ser du vad andra gör med det och får hjälp när något inte syns. Ungefär 59 000 medlemmar.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://www.reddit.com/r/aivideo/" target="_blank" rel="noopener">r/aivideo</a><p>Filmer gjorda med AI, ofta med beskrivning av vilka verktyg som använts. Ungefär 410 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/StableDiffusion/" target="_blank" rel="noopener">r/StableDiffusion</a><p>Bilder och video med öppna modeller som du kan köra själv. Massor av guider. Ungefär 1 miljon medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/generativeAI/" target="_blank" rel="noopener">r/generativeAI</a><p>Bild, video, ljud och text med AI blandat. Bra för att se vad som går att göra just nu. Ungefär 170 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/aigamedev/" target="_blank" rel="noopener">r/aigamedev</a><p>Spel byggda med hjälp av AI: kod, grafik och ljud. Ungefär 92 000 medlemmar.</p></li>
+        <li><a href="https://www.reddit.com/r/threejs/" target="_blank" rel="noopener">r/threejs</a><p>3D på webben med biblioteket three.js. Här ser du vad andra gör med det och får hjälp när något inte syns. Ungefär 59 000 medlemmar.</p></li>
       </ol>
     </div>
 
     <div class="group">
       <h3>Bygga med agenter</h3>
       <ol>
-        <li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Så jobbar du bäst med Claude Code</a><p>Anthropics egen genomgång: berätta det agenten inte kan se, ge den något att kontrollera mot, sätt reglerna som aldrig får brytas. Cirka 30 minuters läsning.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a><p>Vad MCP är, förklarat som en USB-C-port för AI. Första sidan tar fem minuter och räcker för att förstå kopplingarna; resten är för den som bygger egna.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN: Learn web development</a><p>HTML, CSS och JavaScript från början, med övningar. Du behöver förstå vad AI:n skriver åt dig. Börja med modulerna under Getting started.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://github.com/skills/introduction-to-github" target="_blank" rel="noopener">GitHub: Introduction to GitHub</a><p>GitHubs egen övning: gren, commit, pull request och merge, gjort på riktigt i ditt eget konto. Under en timme.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><p>Anthropics egna skills som exempel att läsa och låna från, plus en mall att börja din egen med.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://github.com/hesreallyhim/awesome-claude-code" target="_blank" rel="noopener">awesome-claude-code</a><p>Den stora handplockade listan över allt runt Claude Code. Börja i avsnittet Start Here. Det mesta är andras kod: läs innan du installerar.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Så jobbar du bäst med Claude Code</a><p>Anthropics egen genomgång: berätta det agenten inte kan se, ge den något att kontrollera mot, sätt reglerna som aldrig får brytas. Cirka 30 minuters läsning.</p></li>
+        <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a><p>Vad MCP är, förklarat som en USB-C-port för AI. Första sidan tar fem minuter och räcker för att förstå kopplingarna; resten är för den som bygger egna.</p></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN: Learn web development</a><p>HTML, CSS och JavaScript från början, med övningar. Du behöver förstå vad AI:n skriver åt dig. Börja med modulerna under Getting started.</p></li>
+        <li><a href="https://github.com/skills/introduction-to-github" target="_blank" rel="noopener">GitHub: Introduction to GitHub</a><p>GitHubs egen övning: gren, commit, pull request och merge, gjort på riktigt i ditt eget konto. Under en timme.</p></li>
+        <li><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><p>Anthropics egna skills som exempel att läsa och låna från, plus en mall att börja din egen med.</p></li>
+        <li><a href="https://github.com/hesreallyhim/awesome-claude-code" target="_blank" rel="noopener">awesome-claude-code</a><p>Den stora handplockade listan över allt runt Claude Code. Börja i avsnittet Start Here. Det mesta är andras kod: läs innan du installerar.</p></li>
       </ol>
     </div>
 
     <div class="group">
       <h3>Titta</h3>
       <ol>
-        <li><a href="https://www.youtube.com/@claude" target="_blank" rel="noopener">Claude på YouTube</a><p>Anthropics kanal för produkten: korta kom-igång-videor och en månadsvis sammanfattning av nyheterna, direkt från dem som bygger verktygen.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.youtube.com/watch?v=LPZh9BOjkQs" target="_blank" rel="noopener">3Blue1Brown: Large language models explained briefly</a><p>Hur en språkmodell fungerar inuti, med animationer och utan matte. 8 minuter.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://www.youtube.com/@claude" target="_blank" rel="noopener">Claude på YouTube</a><p>Anthropics kanal för produkten: korta kom-igång-videor och en månadsvis sammanfattning av nyheterna, direkt från dem som bygger verktygen.</p></li>
+        <li><a href="https://www.youtube.com/watch?v=LPZh9BOjkQs" target="_blank" rel="noopener">3Blue1Brown: Large language models explained briefly</a><p>Hur en språkmodell fungerar inuti, med animationer och utan matte. 8 minuter.</p></li>
       </ol>
     </div>
 
     <div class="group">
       <h3>Youtubekanaler att följa</h3>
       <ol>
-        <li><a href="https://www.youtube.com/@Fireship" target="_blank" rel="noopener">Fireship</a><p>Kod och teknik på hundra sekunder, snabbt och roligt. Bäst för att förstå vad ett nytt verktyg är innan du lägger tid på det. Ungefär 4,3 miljoner prenumeranter.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.youtube.com/@matthew_berman" target="_blank" rel="noopener">Matthew Berman</a><p>Testar nya AI-modeller och verktyg i stort sett samma dag de släpps. Här hänger du med i vad som händer. Ungefär 640 000 prenumeranter.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.youtube.com/@mattpocockuk" target="_blank" rel="noopener">Matt Pocock</a><p>Mannen bakom ”grill me”. Tydliga genomgångar av hur man jobbar med kodagenter och TypeScript, ofta lite mer avancerat. Ungefär 420 000 prenumeranter.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.youtube.com/@AZisk" target="_blank" rel="noopener">Alex Ziskind</a><p>Kör AI-modeller lokalt på riktig hårdvara och mäter vad som fungerar: Mac, grafikkort och små datorer. Bra innan du köper något. Ungefär 580 000 prenumeranter.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.youtube.com/@KevinStratvert" target="_blank" rel="noopener">Kevin Stratvert</a><p>Lugna steg-för-steg-guider till vanliga program, ibland om AI-verktyg. Passar dig som är helt ny. Ungefär 4,5 miljoner prenumeranter.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.youtube.com/@RyanLPeterman" target="_blank" rel="noopener">Ryan Peterman</a><p>Intervjuer med erfarna utvecklare om hur AI förändrar jobbet och karriären. Mer utzoomat än handfast. Ungefär 110 000 prenumeranter.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://www.youtube.com/@shanselman" target="_blank" rel="noopener">Scott Hanselman</a><p>Microsoft-veteran som pratar kod, verktyg och AI med eftertanke. Bra för perspektiv. Ungefär 190 000 prenumeranter.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://www.youtube.com/@Fireship" target="_blank" rel="noopener">Fireship</a><p>Kod och teknik på hundra sekunder, snabbt och roligt. Bäst för att förstå vad ett nytt verktyg är innan du lägger tid på det. Ungefär 4,3 miljoner prenumeranter.</p></li>
+        <li><a href="https://www.youtube.com/@matthew_berman" target="_blank" rel="noopener">Matthew Berman</a><p>Testar nya AI-modeller och verktyg i stort sett samma dag de släpps. Här hänger du med i vad som händer. Ungefär 640 000 prenumeranter.</p></li>
+        <li><a href="https://www.youtube.com/@mattpocockuk" target="_blank" rel="noopener">Matt Pocock</a><p>Mannen bakom ”grill me”. Tydliga genomgångar av hur man jobbar med kodagenter och TypeScript, ofta lite mer avancerat. Ungefär 420 000 prenumeranter.</p></li>
+        <li><a href="https://www.youtube.com/@AZisk" target="_blank" rel="noopener">Alex Ziskind</a><p>Kör AI-modeller lokalt på riktig hårdvara och mäter vad som fungerar: Mac, grafikkort och små datorer. Bra innan du köper något. Ungefär 580 000 prenumeranter.</p></li>
+        <li><a href="https://www.youtube.com/@KevinStratvert" target="_blank" rel="noopener">Kevin Stratvert</a><p>Lugna steg-för-steg-guider till vanliga program, ibland om AI-verktyg. Passar dig som är helt ny. Ungefär 4,5 miljoner prenumeranter.</p></li>
+        <li><a href="https://www.youtube.com/@RyanLPeterman" target="_blank" rel="noopener">Ryan Peterman</a><p>Intervjuer med erfarna utvecklare om hur AI förändrar jobbet och karriären. Mer utzoomat än handfast. Ungefär 110 000 prenumeranter.</p></li>
+        <li><a href="https://www.youtube.com/@shanselman" target="_blank" rel="noopener">Scott Hanselman</a><p>Microsoft-veteran som pratar kod, verktyg och AI med eftertanke. Bra för perspektiv. Ungefär 190 000 prenumeranter.</p></li>
       </ol>
     </div>
 
     <div class="group">
       <h3>Hålla sig uppdaterad</h3>
       <ol>
-        <li><a href="https://simonwillison.net/" target="_blank" rel="noopener">Simon Willison</a><p>Den bästa oberoende bloggen om AI-verktyg. Testar allt nytt och skriver ärligt om vad som håller. Flera inlägg om dagen, så skumma rubrikerna.</p><span class="tags">På engelska</span></li>
-        <li><a href="https://code.claude.com/docs/en/whats-new" target="_blank" rel="noopener">Claude Code: what's new</a><p>En sammanfattning av nyheterna i Claude Code, uppdateras oregelbundet. Lättare att följa än den fullständiga ändringsloggen.</p><span class="tags">På engelska</span></li>
+        <li><a href="https://simonwillison.net/" target="_blank" rel="noopener">Simon Willison</a><p>Den bästa oberoende bloggen om AI-verktyg. Testar allt nytt och skriver ärligt om vad som håller. Flera inlägg om dagen, så skumma rubrikerna.</p></li>
+        <li><a href="https://code.claude.com/docs/en/whats-new" target="_blank" rel="noopener">Claude Code: what's new</a><p>En sammanfattning av nyheterna i Claude Code, uppdateras oregelbundet. Lättare att följa än den fullständiga ändringsloggen.</p></li>
         <li><a href="https://www.linkedin.com/in/andersbjarby/" target="_blank" rel="noopener">Anders Bjarby</a><p>Bygger mycket med AI-agenter och skriver om det han lär sig. Driver också podden Generativet.</p><span class="tags">På LinkedIn</span></li>
         <li><a href="https://veckans.ai" target="_blank" rel="noopener">Veckans AI</a><p>Fredrik Hanefalk och Magnus Paues går igenom veckans AI-nyheter och testar två AI-tjänster i varje avsnitt. Kommer ungefär en gång i veckan.</p><span class="tags">På svenska</span></li>
       </ol>
@@ -1604,6 +1684,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=66ed2983" defer></script>
+<script src="app.js?v=15cedbcb" defer></script>
 </body>
 </html>

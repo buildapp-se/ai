@@ -4,7 +4,10 @@
 #lar ol { list-style: none; margin: 0; padding: 0; }
 #lar li { padding: 0.4rem 0 0.9rem; border-bottom: 1px solid var(--line); }
 #lar li > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-underline-offset: 0.2em; font-weight: 600; overflow-wrap: anywhere; }
-#lar li p { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.95rem; }
+#lar li p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 #lar li p a { color: var(--text); }
-#lar .tags { font-size: 0.875rem; color: var(--muted); }
+#lar .tags { display: block; margin-top: 0.35rem; font-size: 0.875rem; color: var(--muted); }
 @media (hover: hover) { #lar li > a:hover { text-decoration-thickness: 2px; } }
+/* phones: the headings are fold buttons (src/nav.js), one tight row each */
+#lar .group:has(> h3 > .group-fold) { margin-bottom: 0; }
+#lar .group > h3:has(> .group-fold) { margin: 0; padding-block: 0.4rem; }

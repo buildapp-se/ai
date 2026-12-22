@@ -9,7 +9,7 @@ reviewedAt: 2026-12-22
 
 # Handoff: AI-resurssidan
 
-**2026-12-22, faktagranskning (Claude, main, webbverkstad `ai-fakta/2026-12-22`).** En agent granskade hela sidan mot förstahandskällor (182 länkar, inga döda). Rättat: alla nivåer i benchmarks plus Mistral 5 Nano och Large 4, ChatGPT Plus 249 kr, Mistrals API (EU mot tillägg), DeepSeeks ägare, Replit och GitHub, Add README, `.env`, grill me, r/SideProject. Nytt `main` runt innehållet. Inte kontrollerat: knappnamn i inloggade lägen.
+**2026-12-22, faktagranskning (Claude, main, webbverkstad `ai-fakta/2026-12-22`).** En agent granskade hela sidan mot förstahandskällor (182 länkar, inga döda). Rättat: alla nivåer i benchmarks plus Mistral 5 Nano och Large 4, ChatGPT Plus 249 kr, Mistrals API (EU mot tillägg), DeepSeeks ägare, Replit och GitHub, Add README, `.env`, grill me, r/SideProject. Nytt `main` runt innehållet. Ny `og.png`. Live-sidan provad i WebKit 1280 px och iPhone 14-storlek utan fel. Inte kontrollerat: knappnamn i inloggade lägen, riktig telefon.
 
 **2026-12-22, Datorn och siffrorna (Claude, main, webbverkstad `ai-dator/2026-12-22`: d632847).** Patrik: gör skärmen, lådan och molnet mycket snyggare och uppdatera alla siffror. Kopierat hit: `index.html`, `app.js`, `three.js`, `koll.md`, `sections/datorn.*`, `sections/benchmarks.*`. Ny 3D-scen där en vald del öppnar sig, benchmarks från Artificial Analysis v5.1, modeller, priser och länkar för alla bolag kontrollerade 2026-12-22. Alla sidtester, `csp.test.js` och `contrast.test.js` gröna, axe 0 fel vid 390 och 1280 px. Inte provat: riktig telefon, Safari.
 

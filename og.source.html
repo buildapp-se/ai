@@ -1,8 +1,7 @@
 <!doctype html>
 <!-- Source for /ai/og.png (1200x630), same method as buildapp.se and the old /ai.
      Rendera om med:  npx playwright screenshot --viewport-size=1200,630 og.source.html og.png
-     Sidans egna tokens och typsnitt (DESIGN.md). Banan har ingen sol i mitten, som kartan.
-     Planeternas färger är --bm-* ur index.html. -->
+     Sidans egna tokens och typsnitt (DESIGN.md). og.map.jpg är en skärmbild av kartan (1200x630, bara canvas). -->
 <html lang="sv"><head><meta charset="utf-8">
 <style>
 @font-face { font-family: "Unbounded"; src: url(fonts/unbounded-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
@@ -11,26 +10,14 @@
 :root{--space:#05070d;--text:#e9edf5;--muted:rgb(233 237 245 / .68);--line:rgb(233 237 245 / .16)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:var(--space);color:var(--text);font-family:"Familjen Grotesk",sans-serif;
-  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 84px}
-.orbit{position:absolute;right:-470px;top:-45px;width:900px;height:720px}
-.brand{display:flex;align-items:center;gap:18px;margin-bottom:40px;font-weight:600;font-size:28px;color:var(--muted)}
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 72px}
+.map{position:absolute;left:150px;top:0;width:1200px;height:630px;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 25%,#000 42%)}
+.brand{display:flex;align-items:center;gap:18px;margin-bottom:40px;position:relative;font-weight:600;font-size:28px;color:var(--muted)}
 .brand svg{width:56px;height:56px}
-h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:76px;line-height:1.05;letter-spacing:-.01em;max-width:780px;position:relative}
-p{font-size:32px;line-height:1.35;color:var(--muted);margin-top:30px;max-width:640px;position:relative}
+h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:58px;line-height:1.08;letter-spacing:-.01em;max-width:600px;position:relative}
+p{font-size:29px;line-height:1.35;color:var(--muted);margin-top:28px;max-width:480px;position:relative}
 </style></head><body>
-<svg class="orbit" viewBox="0 0 900 720" aria-hidden="true">
-  <g transform="rotate(-24 450 360)">
-    <ellipse cx="450" cy="360" rx="400" ry="210" fill="none" stroke="rgb(233 237 245 / .16)" stroke-width="2"/>
-    <ellipse cx="450" cy="360" rx="290" ry="150" fill="none" stroke="rgb(233 237 245 / .10)" stroke-width="2"/>
-    <circle cx="74" cy="288" r="30" fill="#d97757"/>
-    <circle cx="313" cy="163" r="14" fill="#4d6bfe"/>
-    <circle cx="167" cy="508" r="20" fill="#08b962"/>
-    <circle cx="212" cy="274" r="12" fill="#ff8205"/>
-    <circle cx="177" cy="411" r="16" fill="#0082fb"/>
-    <circle cx="650" cy="178" r="11" fill="#f4f4f2"/>
-    <circle cx="351" cy="501" r="10" fill="#a59ffb"/>
-  </g>
-</svg>
+<img class="map" src="og.map.jpg" alt="">
 <div class="brand">
   <svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#0B1020"/><g transform="translate(40.96 40.96) scale(0.68)"><path fill="#E9EDF5" d="M227.86 95.55 A105 105 0 1 1 149.83 25.29 L146.09 42.9 A87 87 0 1 0 210.74 101.12 Z M70.29 140.27 A59 59 0 1 1 109.77 184.11 L115.33 166.99 A41 41 0 1 0 87.9 136.52 Z"/><path fill="#F2C46D" d="M158.43 50.33 A26 26 0 1 1 210.43 50.33 A26 26 0 1 1 158.43 50.33 Z"/><path fill="#8AB8FF" d="M74.84 161.46 A16 16 0 1 1 106.84 161.46 A16 16 0 1 1 74.84 161.46 Z"/></g></svg>
   buildapp.se/ai

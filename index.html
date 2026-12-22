@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Från idé till publicerad sida">
 <meta name="twitter:description" content="En karta över AI-bolagen, och sedan vägen från idé till en publicerad sida, steg för steg.">
 <meta name="twitter:image" content="https://buildapp.se/ai/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Från idé till publicerad sida","description":"Först en karta över AI-bolagen, deras modeller och verktyg. Sedan vägen från idé till en publicerad sida: verktyg, GitHub, kontroller och var du lär dig mer.","url":"https://buildapp.se/ai/","inLanguage":"sv","image":"https://buildapp.se/ai/og.png","dateModified":"2026-12-02","isPartOf":{"@type":"WebSite","name":"buildapp.se","url":"https://buildapp.se/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Från idé till publicerad sida","description":"Först en karta över AI-bolagen, deras modeller och verktyg. Sedan vägen från idé till en publicerad sida: verktyg, GitHub, kontroller och var du lär dig mer.","url":"https://buildapp.se/ai/","inLanguage":"sv","image":"https://buildapp.se/ai/og.png","dateModified":"2026-12-22","isPartOf":{"@type":"WebSite","name":"buildapp.se","url":"https://buildapp.se/"}}</script>
 <style>
 @font-face { font-family: "Unbounded"; src: url(fonts/unbounded-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Unbounded"; src: url(fonts/unbounded-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -65,6 +65,7 @@ body { margin: 0; background: var(--space); color: var(--text); font: 400 1rem/1
 a { color: inherit; text-decoration-color: var(--planet); text-underline-offset: 0.2em; }
 :focus-visible { outline: 2px solid var(--star); outline-offset: 3px; border-radius: var(--radius); }
 button { font: inherit; color: inherit; cursor: pointer; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .btn { min-height: 44px; padding: 0.55rem 1rem; background: transparent; border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; transition: border-color 160ms var(--ease); }
 @media (hover: hover) { .btn:hover { border-color: var(--text); } }
 
@@ -120,7 +121,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 }
 .p-name::after { content: ""; display: block; height: 2px; margin-top: 0.4rem; background: var(--planet); transform: scaleX(0.25); transition: transform 200ms var(--ease); }
 .p-name.is-lit::after { transform: scaleX(1); }
-.p-models { list-style: none; margin: 0; padding: 0.3rem 0.55rem; border-radius: var(--radius); background: rgb(5 7 13 / 0.94); text-align: center; font-size: 0.8rem; line-height: 1.4; color: var(--muted); text-shadow: 0 1px 10px var(--space); transition: opacity 400ms var(--ease), filter 400ms var(--ease); }
+.p-models { list-style: none; margin: 0; padding: 0.3rem 0.55rem; border-radius: var(--radius); background: rgb(5 7 13 / 0.84); text-align: center; font-size: 0.8rem; line-height: 1.4; color: var(--muted); text-shadow: 0 1px 10px var(--space); transition: opacity 400ms var(--ease), filter 400ms var(--ease); }
 .p-models li:first-child { color: var(--text); font-weight: 600; }
 .p-models { overflow: hidden; } /* layoutLabels() trims a crowded card from the bottom */
 /* a label with no free spot on screen (layoutLabels() in src/main.js): gone, but a name stays reachable by keyboard */
@@ -144,6 +145,34 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .zoom { position: absolute; z-index: 5; left: var(--edge); bottom: calc(var(--gutter) + 2.2rem); display: flex; gap: 0.4rem; }
 .zoom .btn { min-width: 44px; padding: 0.4rem; font: 700 1.2rem/1 var(--display); background: var(--sheet); }
 .is-narrow.is-focused .zoom { bottom: calc(56svh + 0.6rem); } /* phones: just above the sheet, clear of the heading */
+
+/* ---------- the dive: the map stays put (sticky) while four texts scroll over it (travel() in src/main.js) ---------- */
+/* Without the map, or with reduced motion, the same four texts are a plain row of steps. */
+.beats { list-style: none; margin: 0 auto; max-width: var(--wrap); padding: var(--sec-pad) var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.5rem var(--gutter); }
+.beats h2 { text-wrap: balance; font: 700 min(clamp(1.15rem, 1rem + 0.6vw, 1.4rem), 9vw)/1.15 var(--display); letter-spacing: -0.02em; margin: 0 0 0.7rem; }
+.beats p { margin: 0 0 0.4rem; color: var(--muted); }
+.beats a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: var(--star); }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not(.no-webgl, .no-app) #space { position: sticky; top: 0; }
+  html:not(.no-webgl, .no-app) .beats { display: block; position: relative; z-index: 5; pointer-events: none; padding-block: 0; }
+  html:not(.no-webgl, .no-app) .beats li { height: 130svh; display: grid; align-items: center; }
+  html:not(.no-webgl, .no-app) .beats li > div { max-width: 27rem; pointer-events: auto; }
+  html:not(.no-webgl, .no-app) .beats h2 { font-size: min(clamp(1.7rem, 1rem + 2.4vw, 3rem), 9vw); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  html:not(.no-webgl, .no-app) .beats p { color: var(--text); font-size: 1.125rem; }
+  @media (max-width: 719px), (max-aspect-ratio: 9/10) {
+    html:not(.no-webgl, .no-app) .beats li { align-items: end; padding-bottom: 38svh; }
+    html:not(.no-webgl, .no-app) .beats li > div { padding: var(--gutter); margin-inline: calc(var(--gutter) * -1); border-radius: var(--radius); background: rgb(5 7 13 / 0.72); }
+  }
+}
+.is-travelling :is(.labels, .foot, .zoom, .cue, .panel) { opacity: 0; pointer-events: none; }
+.labels, .foot, .zoom, .cue { transition: opacity 300ms var(--ease); }
+
+/* ---------- the idea field ---------- */
+.idea { display: none; margin-top: 1.6rem; max-width: 22rem; }
+.has-3d .idea { display: block; pointer-events: auto; }
+.idea label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+.idea input { width: 100%; min-height: 48px; padding: 0.5rem 0.1rem; font: 600 1.15rem/1.3 var(--body); color: var(--text); background: transparent; border: 0; border-bottom: 2px solid var(--star); border-radius: 0; caret-color: var(--star); }
+.idea input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
 
 /* ---------- the panel ---------- */
 .panel.is-leaving::after { content: attr(data-leave); position: sticky; bottom: 0; display: block; margin: 1rem calc(var(--gutter) * -1) calc(var(--gutter) * -1); padding: 0.8rem var(--gutter); background: var(--text); color: var(--space); font-weight: 600; text-align: center; }
@@ -191,6 +220,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 /* footer: the buildapp.se family line (home, e-mail, privacy), outside the build-filled sections. Gaps, no separators. */
 .site-foot { max-width: var(--wrap); margin: 0 auto; padding: 1.5rem var(--gutter) 3rem; border-top: 1px solid var(--line); color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; }
 #footer-email:empty { display: none; } /* no JS: no address, and no empty gap */
+.site-foot p { flex-basis: 100%; margin: 0 0 0.6rem; max-width: 42rem; }
 .site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-foot a:hover { color: var(--text); }
 .sec h2 { font: 700 clamp(1.6rem, 1.1rem + 2vw, 2.8rem)/1.05 var(--display); letter-spacing: -0.03em; margin: 0 0 1rem; }
@@ -205,7 +235,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
   .cue { animation: none; }
 }
 </style>
-<script src="three.js?v=b5ab565a" defer></script>
+<script src="three.js?v=8ed29ed0" defer></script>
 </head>
 <body>
 <header class="intro">
@@ -214,9 +244,15 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
   <div class="controls">
     <button class="btn" id="lang" type="button" lang="en">English</button>
     <button class="btn" id="toggle-list" type="button" aria-controls="list">Visa som lista</button>
+    <a class="btn" href="#innehall" data-i18n="skip">Innehåll</a>
+  </div>
+  <div class="idea">
+    <label for="ide" data-i18n="ideaLabel">Vad vill du bygga?</label>
+    <input id="ide" type="text" placeholder="En sida för bokcirkeln" maxlength="60" autocomplete="off" enterkeyhint="done">
   </div>
 </header>
 
+<section id="resa" aria-label="Från idé till sida">
 <section id="space" aria-label="Karta">
   <aside id="panel" class="panel" hidden aria-labelledby="panel-title">
     <div class="panel-top"><button class="btn" id="back" type="button" data-i18n="back">Tillbaka till kartan</button></div>
@@ -228,11 +264,42 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
     </nav>
   </aside>
   <div class="zoom"><button class="btn" id="zoom-in" type="button" aria-label="Zooma in">+</button><button class="btn" id="zoom-out" type="button" aria-label="Zooma ut">&minus;</button></div>
-  <div class="foot"><span data-i18n="hint">Dra för att vrida, klicka på en planet</span><span><span data-i18n="checked">Uppgifterna kontrollerade</span> <span id="checked-date">27 oktober 2026</span></span></div>
-  <a class="cue" href="#start" aria-label="Scrolla ner till innehållet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="foot"><span data-i18n="hint">Dra för att vrida, klicka på en planet</span><span><span data-i18n="madeBy">Byggd av Claude Opus 5.6.</span> <span data-i18n="checked">Uppgifterna kontrollerade</span> <span id="checked-date">27 oktober 2026</span></span></div>
+  <a class="cue" href="#steg" aria-label="Scrolla vidare"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
+  <ol class="beats" id="steg">
+    <li>
+      <div>
+        <h2 data-i18n="b1h">Det börjar med en mening</h2>
+        <p data-i18n="b1p">AI-bolagen kretsar runt om. I mitten finns inget av dem, bara det du vill göra. Skriv det med vanliga ord, så har du kommit igång.</p>
+        <a href="#start" data-i18n="b1a">Kom igång</a>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h2 data-i18n="b2h">Agenten skriver koden</h2>
+        <p data-i18n="b2p">Meningen blir HTML, CSS och JavaScript. Du behöver inte kunna läsa det, men du behöver be agenten testa det den har skrivit.</p>
+        <a href="#verifiera" data-i18n="b2a">Låt AI:n granska sig själv</a>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h2 data-i18n="b3h">Webbläsaren ritar sidan</h2>
+        <p data-i18n="b3p">Titta på den i både mobilen och datorn. Säg vad som ser fel ut och låt agenten rätta, tills du är nöjd.</p>
+        <a href="#koll" data-i18n="b3a">Kolla innan du publicerar</a>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h2 data-i18n="b4h">Alla kan öppna den</h2>
+        <p data-i18n="b4p">När koden ligger på ett webbhotell får sidan en adress. Skicka länken, så fungerar den i Umeå lika bra som i Tokyo.</p>
+        <a href="#hosting" data-i18n="b4a">Välj var sidan ska bo</a>
+      </div>
+    </li>
+  </ol>
 </section>
 
-<nav class="toc" aria-label="Innehåll" lang="sv">
+<nav class="toc" id="innehall" aria-label="Innehåll" lang="sv">
   <ul>
     <!--toc:start-->
     <li><a href="#start">Kom igång</a></li>
@@ -262,8 +329,8 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
   <div><dt>Går att ladda ner</dt><dd>Nej</dd></div>
 </dl>
 <p class="blurb">Amerikanskt AI-företag som grundades 2021 och utvecklar språkmodellerna i Claude-familjen. Det är känt för sitt fokus på AI-säkerhet och för starka modeller inom programmering och agentarbete.</p>
-<h3>Modeller, bäst först (efter testpoäng)</h3>
-<ol class="models"><li><span class="m-name">Claude Opus 5.5</span> <span class="m-note">flaggskepp för kod och kunskapsarbete</span></li><li><span class="m-name">Claude Sonnet 5.5</span> <span class="m-note">balans mellan fart och förmåga</span></li><li><span class="m-name">Claude Fable 5.1</span> <span class="m-note">för krävande resonemang och långa agentuppdrag</span></li><li><span class="m-name">Claude Haiku 5.5</span> <span class="m-note">snabbast och billigast</span></li></ol>
+<h3>Modeller</h3>
+<ol class="models"><li><span class="m-name">Claude Opus 5.6</span> <span class="m-note">flaggskepp för kod och kunskapsarbete</span></li><li><span class="m-name">Claude Sonnet 5.6</span> <span class="m-note">balans mellan fart och förmåga</span></li><li><span class="m-name">Claude Fable 5.2</span> <span class="m-note">för krävande resonemang och långa agentuppdrag</span></li><li><span class="m-name">Claude Haiku 5.5</span> <span class="m-note">snabbast och billigast</span></li></ol>
 <h3>Verktyg</h3>
 <ul class="tools"><li><a href="https://claude.ai" rel="noopener">Claude</a> <span>Chattassistent på webben, i datorn och i mobilen</span></li><li><a href="https://claude.com/product/claude-code" rel="noopener">Claude Code</a> <span>Kodagent i terminalen, editorn och appen</span></li><li><a href="https://claude.com/product/cowork" rel="noopener">Claude Cowork</a> <span>Agent som utför kontorsuppgifter med dina filer</span></li><li><a href="https://claude.com/platform/api" rel="noopener">Claude Platform</a> <span>API för utvecklare som bygger med Claude</span></li></ul>
 </article>
@@ -1536,6 +1603,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 </div>
 
 <footer class="site-foot">
+  <p data-i18n="about">Den här versionen är byggd av Claude Opus 5.6. Planeterna, partiklarna och jordklotet är kod som din webbläsare räknar fram medan du tittar, utan foton eller film.</p>
   <a href="https://buildapp.se/">Buildapp.se</a>
   <span id="footer-email"></span>
   <a href="integritet.html" data-i18n="privacy">Integritetspolicy</a>
@@ -1547,6 +1615,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=d4ac45b7" defer></script>
+<script src="app.js?v=77eecce5" defer></script>
 </body>
 </html>

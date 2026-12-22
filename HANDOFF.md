@@ -4,10 +4,12 @@ status: active
 currentGoal: Hålla solsystemssidan på buildapp.se/ai aktuell
 nextAction: Ändra sidan i webbverkstad runs/ai-solsystem, bygg, kör contrast.test.js och csp.test.js, kopiera hit
 blockers: []
-reviewedAt: 2026-12-09
+reviewedAt: 2026-12-22
 ---
 
 # Handoff: AI-resurssidan
+
+**2026-12-22, resan genom mitten (Claude, main, webbverkstad `epic-ai/2026-12-22`).** Patrik bad om en sida som visar vad en ny modell kan göra. Byggt i källan och kopierat hit (`index.html`, `app.js`, `three.js`, `integritet.html`): besökarens idé som punktmoln i kartans mitt, fältet "Vad vill du bygga?", resan genom idé, kod, sida och jordklot när man scrollar, nya planetytor och ringar, raden "Byggd av Claude Opus 5.6". Anthropics modeller uppdaterade till Opus 5.6, Sonnet 5.6 och Fable 5.2 (platform.claude.com, 2026-12-22); listan kallas inte längre "bäst först" eftersom de nya saknar kontrollerad testpoäng. Övriga bolag är fortfarande kontrollerade 2026-10-27. Tangentbord, djuplänkar, CLS, reflow, textzoom, minne och axe (0 fel vid 390 och 1280 px) kontrollerade lokalt. Webbverkstads grind ger X9 (överlappande etiketter i 188 px) både på den här och på förra versionen, se BACKLOG.
 
 **2026-12-09, nattpass 14 (Claude, grenen `natt14/2026-12-09`, worktree `C:/dev/_wt/ai-1209h`, webbverkstad `natt14-ai/2026-12-09` i `C:/dev/_wt/webbverkstad-ai-1209h`: a734a52).** BACKLOG hade inga agentpunkter (alla öppna är `ready-for-human` eller `needs-info`). Tomma lägen och fellägen headless i Chromium vid 390 och 1440 px: offline efter laddningen, varje skript avbrutet som vid nätfel, ogiltig och extrem inmatning i `#koll`, konstiga adresser efter `#`. Två fynd rättade i källan och kopierade hit (`index.html`, `sections/grilla.js`, `sections/koll.js`): adressfältet fyllde i testen med sådant som inte är adresser och sa inget om fel inmatning, och döda Kopiera-knappar när `grilla.js` inte kom fram (BACKLOG). Kört: `csp.test.js`, `contrast.test.js`, `contrast-math.test.js` 8/8, webbverkstads `npm test` 29 gröna, grinden PASS på `index.html` och `integritet.html`, `koll-url` och `first-paint` (båda föll före), `fold-prompts`, `deep-link`, `no-three`, `reflow`, `map-keys`, `koll-md`, `start-pick`, `tools-tap` PASS mot en lokal kopia under `/ai/`. Ledtrådens text väntar på Patriks läsning (BACKLOG). Live efter 31ead67 (GitHub Pages byggd, läsande): `index.html`, `sections/grilla.js` och `sections/koll.js` identiska med repot, `koll-url`, `first-paint` och `fold-prompts` PASS mot https://buildapp.se/ai/. Klart. Skript i `%TEMP%/aifabriken-lanes/natt14-ai/`.
 

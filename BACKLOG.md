@@ -110,3 +110,10 @@ Tomma lägen och fellägen, headless Chromium mot en lokal kopia under `/ai/` vi
 - [x] `[P3]` Kom `grilla.js` aldrig fram (nätet försvann mitt i laddningen, blockerad) stod Kopiera-knapparna kvar och gjorde ingenting. Rättat 2026-12-09 (webbverkstad a734a52): med JS på är knapparna osynliga, med platsen kvar, tills `grilla.js` sätter `has-copy` på `<html>`, så inget flyttar sig när den kör. `first-paint.test.mjs` har fallet `grilla.js blocked`, föll före och ger PASS efter.
 - [ ] `[P3]` `[ready-for-human]` Ledtråden i adressfältet ovan är skriven av Claude. Patrik läser och justerar i webbverkstad `sections/koll.js`.
 - Provat utan fel: offline efter laddningen (scrolla hela sidan, planet med pil, adressfältet, benchmarks-filtret: inga skriptfel), varje skript avbrutet som vid nätfel (`app.js` och `three.js` ger listan, `benchmarks.js` lämnar texten "Diagrammet kräver JavaScript. Samma siffror finns i tabellen nedan.", `start.js` vanliga tabeller utan sortering, `koll.js` håller fältet dolt), adresser som `#finnsinte`, `#lista-finnsinte`, `#%E0%A4%A` och 5 000 tecken (kartan står kvar, inga fel), och 4 000 tecken i adressfältet (ingen sidledsscroll). Tom `localStorage` är inget läge här: sidan sparar ingenting.
+
+## Resan genom mitten 2026-12-22
+
+- [ ] `[P3]` `[ready-for-human]` Texterna i de fyra stegen, fältet "Vad vill du bygga?", sidfoten och integritet 3.1 är skrivna av Claude. Patrik läser och justerar i webbverkstad `shared/render.js` och `directions/a/integritet.html`.
+- [ ] `[P3]` `og.png` visar den gamla kartan utan stjärnan i mitten.
+- [ ] `[P3]` Benchmarks och de nio andra bolagens modeller är från 2026-10-27; bara Anthropic uppdaterades 2026-12-22.
+- [ ] `[P3]` Webbverkstads grind faller på X9 i 188 px även på versionen före 2026-12-22: den räknar kartans dolda etiketter (`opacity: 0`) som synliga. Rätta i `gates/check.mjs`.

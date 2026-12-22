@@ -167,13 +167,6 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .is-travelling :is(.labels, .foot, .zoom, .cue, .panel) { opacity: 0; pointer-events: none; }
 .labels, .foot, .zoom, .cue { transition: opacity 300ms var(--ease); }
 
-/* ---------- the idea field ---------- */
-.idea { display: none; margin-top: 1.6rem; max-width: 22rem; }
-.has-3d .idea { display: block; pointer-events: auto; }
-.idea label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
-.idea input { width: 100%; min-height: 48px; padding: 0.5rem 0.1rem; font: 600 1.15rem/1.3 var(--body); color: var(--text); background: transparent; border: 0; border-bottom: 2px solid var(--star); border-radius: 0; caret-color: var(--star); }
-.idea input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
-
 /* ---------- the panel ---------- */
 .panel.is-leaving::after { content: attr(data-leave); position: sticky; bottom: 0; display: block; margin: 1rem calc(var(--gutter) * -1) calc(var(--gutter) * -1); padding: 0.8rem var(--gutter); background: var(--text); color: var(--space); font-weight: 600; text-align: center; }
 .panel {
@@ -246,10 +239,6 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
     <button class="btn" id="toggle-list" type="button" aria-controls="list">Visa som lista</button>
     <a class="btn" href="#innehall" data-i18n="skip">Innehåll</a>
   </div>
-  <div class="idea">
-    <label for="ide" data-i18n="ideaLabel">Vad vill du bygga?</label>
-    <input id="ide" type="text" placeholder="En sida för bokcirkeln" maxlength="60" autocomplete="off" enterkeyhint="done">
-  </div>
 </header>
 
 <section id="resa" aria-label="Från idé till sida">
@@ -271,7 +260,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
     <li>
       <div>
         <h2 data-i18n="b1h">Det börjar med en mening</h2>
-        <p data-i18n="b1p">AI-bolagen kretsar runt om. I mitten finns inget av dem, bara det du vill göra. Skriv det med vanliga ord, så har du kommit igång.</p>
+        <p data-i18n="b1p">AI-bolagen kretsar runt om. I mitten finns inget av dem, bara det du vill göra. Beskriv det för AI:n med vanliga ord, så har du kommit igång.</p>
         <a href="#start" data-i18n="b1a">Kom igång</a>
       </div>
     </li>
@@ -1615,6 +1604,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=77eecce5" defer></script>
+<script src="app.js?v=66ed2983" defer></script>
 </body>
 </html>

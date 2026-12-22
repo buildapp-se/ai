@@ -1,25 +1,25 @@
-// Benchmarks quadrant chart. Data: Artificial Analysis leaderboard, fetched 2026-10-27 (see benchmarks.sources.md).
+// Benchmarks quadrant chart. Data: Artificial Analysis leaderboard, fetched 2026-12-22, index v5.1 (see benchmarks.sources.md).
 // Each point: [setting, Intelligence Index, cost per index task in USD]. Points of one model are joined low -> max.
 const BENCH = [
-  { m: 'Claude Opus 5.5', c: 'anthropic', p: [['low', 42, 0.55], ['medium', 51, 1.34], ['high', 54, 1.82], ['xhigh', 56, 3.46], ['max', 58, 5.98]] },
-  { m: 'Claude Sonnet 5.5', c: 'anthropic', p: [['low', 36, 0.35], ['medium', 41, 0.48], ['high', 47, 0.88], ['xhigh', 52, 2.01], ['max', 56, 5.46]] },
-  { m: 'Kimi K3.1 Pro', c: 'moonshot', p: [['standard', 55, 2.11]] },
-  { m: 'Claude Fable 5.1', c: 'anthropic', p: [['low', 47, 2.37], ['medium', 49, 2.98], ['high', 51, 3.91], ['xhigh', 53, 5.98], ['max', 53, 7.63]] },
-  { m: 'GPT-6 Astra', c: 'openai', l: 'bl', dy: 30, p: [['low', 46, 0.82], ['medium', 50, 1.54], ['high', 51, 1.73], ['xhigh', 52, 2.31], ['max', 53, 3.26]] },
-  { m: 'Gemini 4 Argon', c: 'google', p: [['high', 53, 1.62]], from: ['Gemini 3.1 Pro Preview', 30, 1.44] },
-  { m: 'GPT-6.1 Sol', c: 'openai', p: [['low', 42, 0.13], ['medium', 48, 0.21], ['high', 50, 0.32], ['xhigh', 51, 0.39], ['max', 52, 0.72]] },
-  { m: 'Muse Wonder', c: 'meta', l: 'br', p: [['max', 52, 3.27]] },
-  { m: 'GPT-6.1 Terra', c: 'openai', p: [['low', 36, 0.05], ['medium', 41, 0.10], ['high', 44, 0.13], ['xhigh', 45, 0.19], ['max', 48, 0.40]] },
-  { m: 'Grok 4.7', c: 'xai', p: [['low', 42, 1.03], ['high', 46, 2.36], ['xhigh', 46, 3.24]] },
-  { m: 'Qwen3.8-Max', c: 'qwen', p: [['0902', 45, 5.41]] },
-  { m: 'DeepSeek-V4.1-Flash', c: 'deepseek', p: [['max', 45, 0.26]], from: ['DeepSeek-V4-Pro (0813)', 36, 0.67] },
-  { m: 'Claude Haiku 5.5', c: 'anthropic', p: [['low', 29, 0.02], ['medium', 34, 0.05], ['high', 38, 0.08], ['xhigh', 41, 0.12], ['max', 43, 0.21]] },
-  { m: 'Gemini 3.8 Flash', c: 'google', p: [['medium', 40, 2.59], ['high', 41, 3.49]] },
-  { m: 'Muse Spark Open', c: 'meta', p: [['xhigh', 39, 0.84]] },
-  { m: 'Mistral Large 4 (förhandsversion)',
- c: 'mistral', p: [['standard', 38, 1.61]] },
-  { m: 'GPT-6 Luna', c: 'openai', p: [['medium', 30, 0.02], ['high', 33, 0.03], ['xhigh', 35, 0.04], ['max', 38, 0.07]] },
-  { m: 'Qwen3.8-27B', c: 'qwen', p: [['medium', 28, 1.27], ['xhigh', 34, 1.15]] },
+  { m: 'Claude Opus 5.6', c: 'anthropic', p: [['low', 59, 1.44], ['medium', 59, 1.62], ['high', 61, 2.2], ['xhigh', 62, 3.48], ['max', 65, 11.56]] },
+  { m: 'Claude Fable 5.2', c: 'anthropic', p: [['low', 51, 3.74], ['medium', 54, 4.61], ['high', 58, 11.0], ['xhigh', 59, 18.26], ['max', 62, 32.63]] },
+  { m: 'GPT-6.3 Astra', c: 'openai', p: [['low', 39, 0.41], ['medium', 54, 1.2], ['high', 58, 2.39], ['xhigh', 59, 3.37], ['max', 61, 8.06]] },
+  { m: 'Claude Sonnet 5.6', c: 'anthropic', l: 'br', p: [['low', 46, 0.56], ['medium', 49, 0.74], ['high', 54, 1.42], ['xhigh', 57, 2.83], ['max', 59, 7.89]] },
+  { m: 'Gemini Neon', c: 'google', l: 'bl', p: [['low', 39, 1.02], ['medium', 51, 2.18], ['high', 57, 4.39], ['xhigh', 59, 7.52]] },
+  { m: 'Gemini Carbon', c: 'google', l: 'r', dy: 5, p: [['low', 50, 8.01], ['medium', 53, 7.53], ['high', 55, 8.8]] },
+  { m: 'Gemini Helium', c: 'google', l: 'l', dy: 4, p: [['xhigh', 55, 3.8]] },
+  { m: 'GPT-6.2 Sol', c: 'openai', l: 'l', dy: -8, p: [['low', 36, 0.22], ['medium', 48, 0.47], ['high', 51, 0.65], ['xhigh', 52, 0.73], ['max', 54, 1.14]] },
+  { m: 'GPT-6.1 Terra', c: 'openai', p: [['low', 25, 0.08], ['medium', 34, 0.2], ['high', 38, 0.31], ['xhigh', 41, 0.46], ['max', 47, 1.08]] },
+  { m: 'Kimi K3.1 Pro', c: 'moonshot', p: [['max', 43, 4.59]] },
+  { m: 'Muse Wonder', c: 'meta', l: 'r', dy: 5, p: [['max', 40, 7.83]] },
+  { m: 'Qwen4-Max', c: 'qwen', p: [['standard', 39, 3.72]] },
+  { m: 'DeepSeek-V4.1-Flash', c: 'deepseek', l: 'l', dy: 0, p: [['max', 38, 0.97]] },
+  { m: 'Muse Ember 1.1', c: 'meta', p: [['max', 37, 0.09]] },
+  { m: 'Mistral 5 Flash', c: 'mistral', l: 'br', p: [['max', 37, 0.99]] },
+  { m: 'Claude Haiku 5.5', c: 'anthropic', p: [['low', 17, 0.18], ['medium', 22, 0.46], ['high', 26, 0.84], ['xhigh', 31, 1.33], ['max', 34, 2.28]] },
+  { m: 'Grok 4.7', c: 'xai', p: [['low', 28, 4.28], ['high', 33, 11.31], ['xhigh', 34, 14.89]] },
+  { m: 'GPT-6 Luna', c: 'openai', p: [['medium', 16, 0.05], ['high', 19, 0.11], ['xhigh', 21, 0.16], ['max', 24, 0.27]] },
+  { m: 'Qwen4-35B-A3B', c: 'qwen', l: 'br', p: [['xhigh', 24, 0.71]] },
 ];
 // company colours: --bm-<id> in benchmarks.css (planet colours from src/main.js LOOKS)
 // OpenAI, xAI and Moonshot all have near-white colours, so two of them get their own marker shape.
@@ -51,8 +51,8 @@ if (typeof document !== 'undefined') (() => {
     const narrow = W < 560;
     const H = narrow ? 600 : 560;
     const pad = { l: 36, r: narrow ? 10 : 24, t: 16, b: 44 };
-    const lx = Math.log10(0.015), hx = Math.log10(10); // x: log scale, 0,015 to 10 USD
-    const ly = 25, hy = 60;
+    const lx = Math.log10(0.04), hx = Math.log10(40); // x: log scale, 0,04 to 40 USD
+    const ly = 12, hy = 68;
     const X = (usd) => pad.l + ((Math.log10(usd) - lx) / (hx - lx)) * (W - pad.l - pad.r);
     const Y = (i) => pad.t + (1 - (i - ly) / (hy - ly)) * (H - pad.t - pad.b);
 
@@ -77,11 +77,11 @@ if (typeof document !== 'undefined') (() => {
     for (const [t, x, y, a] of ql) svg.append(el('text', { x, y, 'text-anchor': a, class: 'bm-q' }, t));
 
     // grid + axes
-    for (const v of [0.02, 0.1, 1, 10]) {
+    for (const v of [0.1, 1, 10]) {
       svg.append(el('line', { x1: X(v), x2: X(v), y1: pad.t, y2: H - pad.b, class: v === SPLIT.usd ? 'bm-split' : 'bm-grid' }));
-      svg.append(el('text', { x: X(v), y: H - pad.b + 16, 'text-anchor': v === 10 ? 'end' : 'middle', class: 'bm-tick' }, sv(v)));
+      svg.append(el('text', { x: X(v), y: H - pad.b + 16, 'text-anchor': 'middle', class: 'bm-tick' }, sv(v)));
     }
-    for (const v of [30, 40, 50, 60]) {
+    for (const v of [20, 30, 40, 50, 60]) {
       svg.append(el('line', { x1: pad.l, x2: W - pad.r, y1: Y(v), y2: Y(v), class: 'bm-grid' }));
       svg.append(el('text', { x: pad.l - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'bm-tick' }, v));
     }
@@ -94,12 +94,6 @@ if (typeof document !== 'undefined') (() => {
       g.addEventListener('click', () => toggle(rank));
       g.addEventListener('pointerenter', () => rows[rank]?.classList.add('is-hover'));
       g.addEventListener('pointerleave', () => rows[rank]?.classList.remove('is-hover'));
-      if (s.from) {
-        const [fn, fi, fu] = s.from, [, ti, tu] = s.p[0];
-        g.append(el('line', { x1: X(fu), y1: Y(fi), x2: X(tu), y2: Y(ti), class: 'bm-gen' }));
-        g.append(mark(SHAPE[s.c], X(fu), Y(fi), 3.5, 'bm-old'));
-        g.lastChild.append(el('title', {}, `${fn}: index ${fi}, ${fu.toFixed(2).replace('.', ',')} USD per uppgift`));
-      }
       if (s.p.length > 1) g.append(el('polyline', { points: s.p.map(([, i, u]) => `${X(u)},${Y(i)}`).join(' '), class: 'bm-trail' }));
       s.p.forEach(([set, i, u], k) => {
         const last = k === s.p.length - 1;

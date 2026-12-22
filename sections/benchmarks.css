@@ -30,9 +30,7 @@
 #benchmarks .bm-split { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
 #benchmarks .bm-tick, #benchmarks .bm-axis { fill: var(--muted); font-size: 14px; }
 #benchmarks .bm-trail { fill: none; stroke: var(--c); stroke-width: 1.6; opacity: 0.75; }
-#benchmarks .bm-gen { stroke: var(--c); stroke-width: 1.4; stroke-dasharray: 3 4; opacity: 0.8; }
 #benchmarks .bm-dot { fill: var(--c); stroke: var(--space); stroke-width: 1.5; }
-#benchmarks .bm-old { fill: var(--space); stroke: var(--c); stroke-width: 1.5; }
 #benchmarks .bm-label { fill: var(--text); font-size: 14px; font-weight: 600; paint-order: stroke; stroke: var(--space); stroke-width: 4px; stroke-linejoin: round; }
 #benchmarks figcaption, #benchmarks .bm-key { font-size: 0.875rem; margin-top: 0.6rem; color: var(--muted); }
 #benchmarks .bm-key { margin-bottom: 0; }

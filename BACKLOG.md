@@ -115,5 +115,6 @@ Tomma lägen och fellägen, headless Chromium mot en lokal kopia under `/ai/` vi
 
 - [ ] `[P3]` `[ready-for-human]` Texterna i de fyra stegen och sidfoten är skrivna av Claude. Patrik läser och justerar i webbverkstad `shared/render.js`.
 - [ ] `[P3]` `og.png` visar den gamla kartan utan stjärnan i mitten.
-- [ ] `[P3]` Benchmarks och de nio andra bolagens modeller är från 2026-10-27; bara Anthropic uppdaterades 2026-12-22.
+- [x] Benchmarks och alla tio bolagens modeller, priser och länkar uppdaterade 2026-12-22.
+- [ ] `[P3]` Obekräftat, stå kvar vid försiktig text: om Muse Video 2 fungerar i Sverige, och om gratisnivåerna i Dreamina, ChatGPT och Gemini kör de nyaste video- och bildmodellerna. Kräver inloggning.
 - [ ] `[P3]` Webbverkstads grind faller på X9 i 188 px även på versionen före 2026-12-22: den räknar kartans dolda etiketter (`opacity: 0`) som synliga. Rätta i `gates/check.mjs`.

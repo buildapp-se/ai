@@ -1,0 +1,45 @@
+# Varje vecka: jämför sidans modeller med models.dev och håller ett ärende om något är nytt eller bytt pris.
+# Sidan ändras aldrig härifrån. Se "Modellkollen" i CONTEXT.md.
+name: Modellkoll
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # måndag 06.17 UTC, 07.17 svensk vintertid
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: model-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node --test model-check.test.mjs
+      - run: node model-check.mjs > "$RUNNER_TEMP/report.md"
+      - name: Öppna, uppdatera eller stäng ärendet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Modeller och priser att uppdatera på sidan
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          open=$(gh issue list --state open --author 'app/github-actions' --limit 100 --json number,title --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
+          if [ -s "$report" ]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$open" ]; then
+              gh issue edit "$open" --body-file "$report"
+            else
+              gh issue create --title "$TITLE" --body-file "$report" --assignee Elwyndaz
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment 'Inget skiljer längre.'
+          fi

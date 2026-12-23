@@ -42,6 +42,7 @@ MCP, lär dig mer).
 - **`koll.md` är checklistan som fil** (`buildapp.se/ai/koll.md`, serveras som `text/markdown` eftersom repot har `.nojekyll`). Bygget skriver den ur `sections/koll.html` i webbverkstad, och prompten i `#koll` pekar agenten dit. Ändra aldrig filen här: ändra punkten i `koll.html` och bygg.
 - Adressfältet i `#koll` (`sections/koll.js`) byter bara `href` på länkarna som har `data-u` (mallar med `{url}`, `{raw}`, `{host}`, `{domain}`). Inget sparas och inget skickas förrän läsaren klickar. En ny testlänk får `data-u` först när formatet öppnats en gång och visat verktyget med adressen ifylld. Bara ett punktat namn med en toppdomän av bokstäver räknas som adress (inte IP-adresser eller `localhost`); raden under fältet visar namnet som det skrevs.
 - Utfällbara rader med en prompt att kopiera (`.fold`, `.prompt`, `.copybtn`) stilas en gång i `sections/start.css` och används av idéerna i `#start` och av `#strul`, som därför saknar egen CSS-fil. Kopieraknappen är `[data-copy]` i `sections/grilla.js`; med JS på är knapparna osynliga tills `grilla.js` satt `has-copy` på `<html>`, utan JS finns de inte.
+- **Modellkollen.** `.github/workflows/model-check.yml` kör `model-check.mjs` varje måndag: modellnamnen i `index.html` och `sections/benchmarks.js` jämförs med models.dev, och läget från senaste genomgången ligger i `model-check.json`. Nya modeller och ändrade priser hamnar i ett ärende i repot; sidan ändras aldrig av kollen. När sidans modeller uppdaterats: `node model-check.mjs --save` och pusha filen, annars ligger ärendet kvar. Test: `node --test model-check.test.mjs`.
 - `quiz-data.js` (`QUIZZES`) ligger kvar bara för att spelet `buildapp.se/terminal/`
   läser `/ai/quiz-data.js` till sin bossfråga. Den är inte del av sidan; ändra
   eller ta bort den bara tillsammans med spelet.
@@ -134,15 +135,15 @@ Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; con
 - Markup: 2026-09-16, pass, W3C 0 errors, 0 broken links
 - npm audit: 2026-09-24, n/a, no package.json
 - Secrets: 2026-09-24, pass, gitleaks 0 findings in 37 commits
-- Actions: 2026-09-24, n/a, no GitHub Actions workflows
+- Actions: 2026-12-23, pass, zizmor 0 findings on model-check.yml (contents read, issues write, no secrets)
 - WCAG 2.2 AA: 2026-11-25, warn, axe 4.14.0 0 violations on index.html and integritet.html live (390 px with 4x CPU and Slow 4G, 1440 px, after scrolling and 8 s of animations); integritet reflow fixed at 320 and 188 px (99ab412); keyboard pass 2026-11-24, screen reader not tested (before: 2026-11-04, warn, axe 4.10.3 0 violations, local)
-- UX: 2026-11-24, warn, 6 of 7 script checks pass (Zeigarnik skipped: no text fields) on a local copy of buildapp.se/ai, index and integritet, --interact; Fitts warn left after fixing 11 narrow targets (7 sort buttons and list links under 44 px wide, 4 hosting guide links just under 44 px high): MCP asterisk 28 px wide (deliberate, WCAG pass) and inline text links (WCAG inline exception); screenshot review 390 and 1440 px ok (before: 2026-09-24, warn, 5 of 6)
+- UX: 2026-12-23, warn, 5 of 8 script checks pass on a local copy (index, integritet, --interact), none fail; open: 12 choices in the contents menu, address field in Koll not kept after reload (nothing is stored, by design), "Qwen" and "Llama" 39 and 42 px wide; no new screenshot review (before: 2026-11-24, warn, 6 of 7 script checks pass (Zeigarnik skipped: no text fields) on a local copy of buildapp.se/ai, index and integritet, --interact; Fitts warn left after fixing 11 narrow targets (7 sort buttons and list links under 44 px wide, 4 hosting guide links just under 44 px high): MCP asterisk 28 px wide (deliberate, WCAG pass) and inline text links (WCAG inline exception); screenshot review 390 and 1440 px ok (before: 2026-09-24, warn, 5 of 6)
 - Headers (automated): 2026-10-27, pass, 6 of 6 on buildapp.se/ai, Observatory B+ on buildapp.se
 - npm audit (automated): 2026-10-06, n/a, No package.json in repository; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a/ai.json
-- Secrets (automated): 2026-10-06, pass, 2 targets; 0 failed, 0 blocked; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a/ai.json
-- Actions (automated): 2026-10-06, n/a, no GitHub Actions workflows; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a/ai.json
-- Markup (automated): 2026-10-27, blocked, 1 targets; 0 failed, 1 blocked; evidence C:/dev/aifabriken/.runs/audits/2026-10-27-markup-w/ai.json
-- WCAG 2.2 AA (automated): 2026-10-06, blocked, 1 targets; 0 failed, 1 blocked; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a2/ai.json
+- Secrets (automated): 2026-12-23, pass, 2 targets (git, dir); 0 findings
+- Actions (automated): 2026-12-23, pass, zizmor 0 high, 0 medium, 0 low
+- Markup (automated): 2026-12-23, pass, https://buildapp.se/ai/: 0 HTML findings, 0 broken links; 178 external links not checked
+- WCAG 2.2 AA (automated): 2026-12-23, needs-review, axe 4.14.0 live: 0 violations, contrast over the map and 3 label names left for manual review
 - OG image: 2026-10-27, pass, 1200x630 PNG, https://buildapp.se/ai/og.png (new page)
 - Database: 2026-10-27, none, no storage (no cookies, no localStorage since the new page)
 - ZAP baseline: 2026-10-27, n/a, static site on GitHub Pages with no server, cookies or forms; headers, TLS and markup are covered by their own columns, so a passive ZAP scan would repeat them

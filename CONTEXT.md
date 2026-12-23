@@ -127,7 +127,7 @@ Ingen backend finns att driftsätta.
 ## Audits
 Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; conventions in elwyn-dash `docs/security.md`.
 
-- OWASP Top 10: 2026-10-30, warn, code review (Mistral Large, reviewed by Claude), live CSP measured; 0 high, 1 medium open: no script-src on buildapp.se, BACKLOG P2; the medium was fixed 2026-11-04 by a per-page meta-CSP with script-src hashes, confirmed live on both pages 2026-11-24 (row not re-run)
+- OWASP Top 10: 2026-12-23, pass, code read by Claude (page source, model-check and its workflow): innerHTML only gets own build data, typed address stays in the browser (tested), hashed script-src CSP on both pages (`csp.test.js`), workflow limited to contents read and issues write, no key patterns in tracked files; 1 low fixed: raw price text from models.dev into the issue. Not covered: vendored `three.js`, zone settings, git history
 - Headers: 2026-09-16, pass, 6 of 6 on buildapp.se via a host-scoped Transform Rule on the zone, measured after the change
 - Search Console: 2026-09-16, warn, in the buildapp.se sitemap (9 URLs accepted, 0 errors), per-URL indexing not read
 - TLS: 2026-09-16, pass, SSL Labs A+ on buildapp.se, TLS 1.2 minimum and HSTS since today

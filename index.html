@@ -266,6 +266,7 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
   .intro { position: static !important; }
   .beats { display: grid !important; padding-block: 1rem !important; }
   .beats li { display: block !important; height: auto !important; padding: 0 !important; }
+  .beats li > div { margin: 0 !important; padding: 0 !important; background: none !important; } /* upright paper counts as a narrow screen, with its dark box */
   .beats h2 { font-size: 1.2rem !important; }
   #bm-chart svg { max-width: 100%; height: auto; } /* drawn for the window, the paper is narrower */
   [hidden="until-found"] { content-visibility: visible; } /* the folded lists on a phone print whole */
@@ -1717,6 +1718,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=a3877e40" defer></script>
+<script src="app.js?v=021f2743" defer></script>
 </body>
 </html>

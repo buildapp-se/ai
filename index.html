@@ -286,20 +286,20 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
 </header>
 
 <main>
-<section id="resa" aria-label="Från idé till sida">
-<section id="space" aria-label="Karta">
+<section id="resa" aria-label="Från idé till sida" data-i18n-label="journey">
+<section id="space" aria-label="Karta" data-i18n-label="map">
   <aside id="panel" class="panel" hidden aria-labelledby="panel-title">
     <div class="panel-top"><button class="btn" id="back" type="button" data-i18n="back">Tillbaka till kartan</button></div>
     <h2 id="panel-title" tabindex="-1"></h2>
     <div id="panel-body"></div>
-    <nav class="panel-nav" aria-label="Bolag">
+    <nav class="panel-nav" aria-label="Bolag" data-i18n-label="labs">
       <button class="btn" id="prev" type="button" data-i18n="prev">Föregående bolag</button>
       <button class="btn" id="next" type="button" data-i18n="next">Nästa bolag</button>
     </nav>
   </aside>
-  <div class="zoom"><button class="btn" id="zoom-in" type="button" aria-label="Zooma in">+</button><button class="btn" id="zoom-out" type="button" aria-label="Zooma ut">&minus;</button></div>
+  <div class="zoom"><button class="btn" id="zoom-in" type="button" aria-label="Zooma in" data-i18n-label="zoomIn">+</button><button class="btn" id="zoom-out" type="button" aria-label="Zooma ut" data-i18n-label="zoomOut">&minus;</button></div>
   <div class="foot"><span data-i18n="hint">Dra för att vrida, klicka på en planet</span><span><span data-i18n="madeBy">Byggd av Claude Opus 5.6.</span> <span data-i18n="checked">Uppgifterna kontrollerade</span> <span id="checked-date">22 december 2026</span></span></div>
-  <a class="cue" href="#steg" aria-label="Scrolla vidare"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="cue" href="#steg" aria-label="Scrolla vidare" data-i18n-label="cue"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
   <ol class="beats" id="steg">
     <li>
@@ -352,7 +352,7 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
   </ul>
 </nav>
 
-<section id="list" class="list" aria-label="Lista">
+<section id="list" class="list" aria-label="Lista" data-i18n-label="list">
 <div class="list-body" id="list-body">
 <!--list:start-->
 <article class="company" id="lista-anthropic">
@@ -1707,7 +1707,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 </main>
 <footer class="site-foot">
   <p data-i18n="about">Den här versionen är byggd av Claude Opus 5.6. Planeterna, partiklarna och jordklotet är kod som din webbläsare räknar fram medan du tittar, utan foton eller film.</p>
-  <a href="https://buildapp.se/">Buildapp.se</a>
+  <a id="home" href="https://buildapp.se/">Buildapp.se</a>
   <span id="footer-email"></span>
   <a href="integritet.html" data-i18n="privacy">Integritetspolicy</a>
 </footer>
@@ -1718,6 +1718,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=021f2743" defer></script>
+<script src="app.js?v=8b15d1d8" defer></script>
 </body>
 </html>

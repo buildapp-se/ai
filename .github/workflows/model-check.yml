@@ -32,7 +32,8 @@ jobs:
           TITLE: Modeller och priser att uppdatera på sidan
         run: |
           report="$RUNNER_TEMP/report.md"
-          open=$(gh issue list --state open --author 'app/github-actions' --limit 100 --json number,title --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
+          # inte --author: det går via sökindexet, som missade ett nyss skapat ärende
+          open=$(gh issue list --state open --limit 100 --json number,title,author --jq '[.[] | select(.title == env.TITLE and .author.login == "app/github-actions")][0].number // empty')
           if [ -s "$report" ]; then
             cat "$report" >> "$GITHUB_STEP_SUMMARY"
             if [ -n "$open" ]; then

@@ -17,7 +17,7 @@
     if (!v || !/^([a-z0-9-]+\.)+([a-z]{2,}|xn--[a-z0-9-]+)$/.test(u?.hostname ?? '')) u = null;
     else u.username = u.password = ''; // kontakt@minsida.se typed by mistake: the tools get only the site
     for (const [a, base] of links) {
-      a.href = u ? a.dataset.u.replace('{url}', encodeURIComponent(u.href)).replace('{raw}', u.href)
+      a.href = u ? a.dataset.u.replace('{url}', encodeURIComponent(u.href)).replace('{raw}', () => u.href) // a function: $ in an address is no pattern
         .replace('{host}', u.hostname).replace('{domain}', u.hostname.replace(/^www\./, '')) : base;
     }
     // the name as typed: the URL holds punycode (xn--rksmrgs-5wao1o.se for räksmörgås.se)

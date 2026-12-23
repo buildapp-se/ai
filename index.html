@@ -107,7 +107,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
    arrives (offline mid-load, blocked) leaves no dead buttons and a working one moves nothing. */
 @media (scripting: none) { [data-copy] { display: none; } }
 @media (scripting: enabled) { html:not(.has-copy) [data-copy] { visibility: hidden; } }
-.has-3d #space { display: block; position: relative; height: 100svh; min-height: var(--map-min); overflow: hidden; }
+.has-3d #space { display: block; position: relative; height: 100svh; min-height: var(--map-min); overflow: hidden; overflow: clip; } /* clip: focus on a name outside the picture must not scroll the map inside its frame */
 #space canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .p-name-wrap { pointer-events: none; }
@@ -130,7 +130,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .moon-label { font-size: 0.78rem; padding: 0.15rem 0.45rem; border-radius: var(--radius); background: rgb(5 7 13 / 0.7); white-space: nowrap; opacity: 0; transition: opacity 200ms var(--ease); }
 .moon-label.is-on { opacity: 1; }
 .is-focused .p-name:not(.is-lit) { opacity: 0.3; }
-.is-focused .p-name.is-lit { opacity: 0; } /* the panel heading names it */
+.is-focused .p-name.is-open { opacity: 0; } /* the panel heading names it */
 .is-focused .p-models, .is-narrow .p-models { opacity: 0; }
 .foot { position: absolute; z-index: 3; bottom: var(--gutter); left: var(--edge); right: var(--edge); display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; font-size: 0.875rem; color: var(--muted); pointer-events: none; }
 .foot > span:first-child { white-space: nowrap; } /* the hint stays one line under the zoom buttons; the date wraps instead */
@@ -139,7 +139,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 /* scroll cue: a quiet chevron under the map, bobs three times then rests */
 .cue { position: absolute; z-index: 3; left: 50%; bottom: calc(var(--gutter) + 2.2rem); translate: -50% 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); color: var(--muted); animation: cue-bob 2.4s var(--ease) 1.5s 3; }
 .cue:hover { color: var(--text); }
-.is-focused .cue { opacity: 0; pointer-events: none; }
+:is(.is-focused, .is-travelling) .cue { opacity: 0; visibility: hidden; }
 @keyframes cue-bob { 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } } /* the cue and every #anchor glide instead of jumping */
 .zoom { position: absolute; z-index: 5; left: var(--edge); bottom: calc(var(--gutter) + 2.2rem); display: flex; gap: 0.4rem; }
@@ -173,8 +173,8 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
     html:not(.no-webgl, .no-app) .beats li > div { padding: var(--gutter); margin-inline: calc(var(--gutter) * -1); border-radius: var(--radius); background: rgb(5 7 13 / 0.72); }
   }
 }
-.is-travelling :is(.labels, .foot, .zoom, .cue, .panel) { opacity: 0; pointer-events: none; }
-.labels, .foot, .zoom, .cue { transition: opacity 300ms var(--ease); }
+.is-travelling :is(.labels, .foot, .zoom, .panel) { opacity: 0; pointer-events: none; }
+.labels, .foot, .zoom, .cue { transition: opacity 300ms var(--ease), visibility 300ms; }
 
 /* ---------- the panel ---------- */
 .panel.is-leaving::after { content: attr(data-leave); position: sticky; bottom: 0; display: block; margin: 1rem calc(var(--gutter) * -1) calc(var(--gutter) * -1); padding: 0.8rem var(--gutter); background: var(--text); color: var(--space); font-weight: 600; text-align: center; }
@@ -992,7 +992,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
 Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt betyget klar, brister eller gäller inte, med en mening om varför. Rätta det du kan själv och visa att det fungerar efteråt. Det som kräver mitt beslut eller ett konto listar du sist, med en länk till var jag gör det.</pre>
   </div>
 </section>
-<script src="sections/koll.js?v=cfb2ce76" defer></script>
+<script src="sections/koll.js?v=99730ee3" defer></script>
 
 <link rel="stylesheet" href="sections/andra.css?v=0a3fa29f">
 <section id="andra" class="sec" aria-labelledby="andra-h">
@@ -1717,6 +1717,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=465d45eb" defer></script>
+<script src="app.js?v=a3877e40" defer></script>
 </body>
 </html>

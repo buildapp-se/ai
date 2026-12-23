@@ -146,3 +146,8 @@ Test för de tre första: webbverkstad `directions/a/open-planet.test.mjs [url]`
 - [x] `[P3]` En adress med `$&` eller `$$` i `#koll` blev fel i länken till WAVE. Rättat 2026-12-23 (webbverkstad c736ced), provat i `koll-url.test.mjs`.
 - [x] `[P3]` Modellkollen skrev priset från models.dev rakt av i GitHub-ärendet, även om det var text. Rättat 2026-12-23: `pick()` tar bara ändliga tal och stoppar på allt annat, så att ett ändrat format syns. Testet föll före; en skarp läsning efter gav 45 modeller, 0 nya, 0 bytt pris.
 - [ ] `[P3]` "Spela igen" i `#grilla` döljer sig själv när den trycks, så fokus hamnar på `body`. Nästa Tab fortsätter ändå på rätt ställe (i `#verifiera`, mätt i Chromium), så inget är rättat. Inte provat med skärmläsare.
+
+## Granskning av dagens ändringar (runda 5), 2026-12-23
+
+- [x] `[P2]` Utskrift på stående papper (A4) lade de fyra texterna under kartan på mörka rutor, med mörk text på (kontrast 2,2:1). Kom med utskriftsstilen samma dag; testet blockerade `three.js` och såg därför aldrig kartans stilar. Rättat 2026-12-23 (webbverkstad a9e77d7): rutan tas bort på papper. `sections/tables-chart.test.mjs` skriver nu ut med kartan, föll mot den förra versionen live och ger PASS efter. PDF i A4 granskad före och efter.
+- [x] `[P3]` Med en planet öppen: ändrades fönstret (till exempel en telefon som vrids) nere bland de fyra texterna stod planeten fel när man rullade upp igen, 491 px fel i 1 100 px bredd. Fanns även i gårdagens version. Rättat 2026-12-23 (webbverkstad be4c9d8): siktet räknas på planetens plats på kartan. Nytt fall i `open-planet.test.mjs`, föll före och ger PASS efter.

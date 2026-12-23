@@ -91,6 +91,17 @@ if (typeof document !== 'undefined') (() => {
     svg.append(el('text', { x: (pad.l + W - pad.r) / 2, y: H - 6, 'text-anchor': 'middle', class: 'bm-axis' }, 'USD per uppgift i testet (billigare åt vänster)'));
 
     // series
+    // narrow: every end point is taken from the start, then each number takes the first free side of its own point
+    const taken = narrow ? BENCH.map((s) => { const [, i, u] = s.p[s.p.length - 1]; return [X(u) - 5, Y(i) - 5, X(u) + 5, Y(i) + 5]; }) : [];
+    const freeSpot = (x, y, right, text) => {
+      const w = text.length * 8.5;
+      const spots = [right, !right].map((r) => [r ? x - 8 : x + 8, y + 4, r ? 'end' : 'start']).concat([[x, y + 19, 'middle'], [x, y - 9, 'middle']]);
+      const boxOf = ([tx, ty, a]) => { const l = a === 'end' ? tx - w : a === 'start' ? tx : tx - w / 2; return [l, ty - 11, l + w, ty + 1]; };
+      const free = (b) => b[0] >= pad.l && b[2] <= W && !taken.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
+      const spot = spots.find((s) => free(boxOf(s))) ?? spots[0];
+      taken.push(boxOf(spot));
+      return spot;
+    };
     BENCH.forEach((s, rank) => {
       const g = el('g', { style: `--c:var(--bm-${s.c})`, class: 'bm-series', 'data-i': rank });
       g.addEventListener('click', () => toggle(rank));
@@ -104,11 +115,13 @@ if (typeof document !== 'undefined') (() => {
         g.append(dot);
       });
       const [, ti, tu] = s.p[s.p.length - 1];
-      // narrow: the table's rank number instead of the name. Desktop: name, nudged by s.l (b = below, l/r = side) and s.dy (px down).
+      // narrow: the table's rank number (freeSpot above). Desktop: name, nudged by s.l (b = below, l/r = side) and s.dy (px down).
       const l = narrow ? '' : (s.l ?? '');
       const right = l ? l.includes('l') : X(tu) > W * 0.72;
-      const dy = !narrow && s.dy != null ? s.dy : l.includes('b') ? 16 : narrow ? 4 : -6;
-      g.append(el('text', { x: X(tu) + (right ? -8 : 8), y: Y(ti) + dy, 'text-anchor': right ? 'end' : 'start', class: 'bm-label' }, narrow ? rank + 1 : s.m));
+      const dy = s.dy ?? (l.includes('b') ? 16 : -6);
+      const label = narrow ? String(rank + 1) : s.m;
+      const [x, y, anchor] = narrow ? freeSpot(X(tu), Y(ti), right, label) : [X(tu) + (right ? -8 : 8), Y(ti) + dy, right ? 'end' : 'start'];
+      g.append(el('text', { x, y, 'text-anchor': anchor, class: 'bm-label' }, label));
       svg.append(g);
     });
     const parts = [svg];

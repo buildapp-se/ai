@@ -82,7 +82,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 /* once the visitor starts exploring, the heading shrinks into the corner and the lede steps back */
 .has-3d h1 { transition: font-size 600ms var(--ease); }
 .is-exploring:not(.is-narrow) h1 { font-size: 1.35rem; }
-.has-3d .intro .lede { max-height: 12rem; overflow: hidden; transition: max-height 600ms var(--ease), opacity 600ms var(--ease), margin 600ms var(--ease); }
+.has-3d .intro .lede { max-height: 16rem; overflow: hidden; transition: max-height 600ms var(--ease), opacity 600ms var(--ease), margin 600ms var(--ease); }
 .is-exploring:not(.is-narrow) .intro .lede { opacity: 0; max-height: 0; margin: 0; }
 /* a focused planet owns the screen: the intro goes completely, and its faded buttons can't catch taps */
 .has-3d.is-focused .intro { opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 0s 400ms; }
@@ -92,13 +92,13 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .no-webgl #toggle-list { display: none; } /* the list is already the page */
 
 /* ---------- the map ---------- */
-#space { display: none; }
+#space { display: none; --map-min: 560px; }
 /* JS on: the map's place is held from the first paint, so nothing jumps when app.js starts (toc moved 100svh down after
    about 9 s on Slow 4G, CLS 0,19 at 390 px). app.js sets .has-3d or .no-webgl; the script at the end of body sets .no-app
    if neither came by load. No JS, or a browser without this query: the list is the page, as before. */
 @media (scripting: enabled) {
   html:not(.has-3d, .no-webgl, .no-app) .intro { position: absolute; top: 0; left: 0; z-index: 3; }
-  html:not(.has-3d, .no-webgl, .no-app) #space { display: block; position: relative; height: 100svh; min-height: 560px; }
+  html:not(.has-3d, .no-webgl, .no-app) #space { display: block; position: relative; height: 100svh; min-height: var(--map-min); }
   html:not(.has-3d, .no-webgl, .no-app) #space > * { visibility: hidden; } /* zoom, hint and arrow wait for the map */
   html:not(.has-3d, .no-webgl, .no-app) #list { display: none; }
 }
@@ -107,7 +107,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
    arrives (offline mid-load, blocked) leaves no dead buttons and a working one moves nothing. */
 @media (scripting: none) { [data-copy] { display: none; } }
 @media (scripting: enabled) { html:not(.has-copy) [data-copy] { visibility: hidden; } }
-.has-3d #space { display: block; position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+.has-3d #space { display: block; position: relative; height: 100svh; min-height: var(--map-min); overflow: hidden; }
 #space canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .p-name-wrap { pointer-events: none; }
@@ -143,6 +143,14 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 @keyframes cue-bob { 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } } /* the cue and every #anchor glide instead of jumping */
 .zoom { position: absolute; z-index: 5; left: var(--edge); bottom: calc(var(--gutter) + 2.2rem); display: flex; gap: 0.4rem; }
+/* 200 % zoom on a phone: hint and date on top of each other, zoom and arrow above them, and room for it all under the intro */
+@media (max-width: 19.6875em) {
+  #space { --map-min: 48rem; }
+  .foot { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+  .foot > span:first-child { white-space: normal; }
+  .foot > span:last-child { text-align: left; }
+  .zoom, .cue { bottom: calc(var(--gutter) + 10rem); }
+}
 .zoom .btn { min-width: 44px; padding: 0.4rem; font: 700 1.2rem/1 var(--display); background: var(--sheet); }
 .is-narrow.is-focused .zoom { bottom: calc(56svh + 0.6rem); } /* phones: just above the sheet, clear of the heading */
 
@@ -153,7 +161,8 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .beats p { margin: 0 0 0.4rem; color: var(--muted); }
 .beats a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: var(--star); }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  html:not(.no-webgl, .no-app) #space { position: sticky; top: 0; }
+  /* a map taller than the window (landscape phone, 200 % zoom) scrolls to its foot before it stays put */
+  html:not(.no-webgl, .no-app) #space { position: sticky; top: min(0px, 100svh - var(--map-min)); }
   html:not(.no-webgl, .no-app) .beats { display: block; position: relative; z-index: 5; pointer-events: none; padding-block: 0; }
   html:not(.no-webgl, .no-app) .beats li { height: 130svh; display: grid; align-items: center; }
   html:not(.no-webgl, .no-app) .beats li > div { max-width: 27rem; pointer-events: auto; }
@@ -1483,7 +1492,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
   </div>
   </div>
 </section>
-<script src="sections/benchmarks.js?v=57ae485c" defer></script>
+<script src="sections/benchmarks.js?v=e7b7dec5" defer></script>
 
 <link rel="stylesheet" href="sections/verktyg.css?v=b5bdff5c">
 <section id="verktyg" class="sec" aria-labelledby="verktyg-h">
@@ -1690,6 +1699,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=ad58bb2c" defer></script>
+<script src="app.js?v=3c2f63e5" defer></script>
 </body>
 </html>

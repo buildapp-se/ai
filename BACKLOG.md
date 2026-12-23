@@ -117,4 +117,4 @@ Tomma lägen och fellägen, headless Chromium mot en lokal kopia under `/ai/` vi
 - [x] `og.png` omgjord 2026-12-22 från den riktiga kartan (`og.source.html` + `og.map.jpg`). Nästa byte: höj `?v=` i `index.html`.
 - [x] Benchmarks och alla tio bolagens modeller, priser och länkar uppdaterade 2026-12-22.
 - [ ] `[P3]` Obekräftat, stå kvar vid försiktig text: om Muse Video 2 fungerar i Sverige, och om gratisnivåerna i Dreamina, ChatGPT och Gemini kör de nyaste video- och bildmodellerna. Kräver inloggning.
-- [ ] `[P3]` Webbverkstads grind faller på X9 i 188 px även på versionen före 2026-12-22: den räknar kartans dolda etiketter (`opacity: 0`) som synliga. Rätta i `gates/check.mjs`.
+- [x] (rättad 2026-12-23 i webbverkstad: grinden räknar inte gömda etiketter, och tre riktiga fel som låg under dem är rättade på sidan: ingressens klippta sista rad, kartans fot och zoomknappar som inte gick att nå i låga fönster, och nummer som låg på varandra i diagrammet på mobil) `[P3]` Webbverkstads grind faller på X9 i 188 px även på versionen före 2026-12-22: den räknar kartans dolda etiketter (`opacity: 0`) som synliga. Rätta i `gates/check.mjs`.

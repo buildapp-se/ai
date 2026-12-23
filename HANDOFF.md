@@ -4,10 +4,12 @@ status: active
 currentGoal: Hålla solsystemssidan på buildapp.se/ai aktuell
 nextAction: Ändra sidan i webbverkstad runs/ai-solsystem, bygg, kör contrast.test.js och csp.test.js, kopiera hit
 blockers: []
-reviewedAt: 2026-12-22
+reviewedAt: 2026-12-23
 ---
 
 # Handoff: AI-resurssidan
+
+**2026-12-23, låga fönster och mobil (Claude, webbverkstad `kvot/2026-12-23`: 25a42c5).** Kopierat hit: `index.html`, `app.js`, `sections/benchmarks.js`. Zoomknapparna och tipset under kartan går att nå på en liggande telefon och vid 200 % zoom, ingressen klipps inte, numren i benchmarks-diagrammet ligger inte på varandra på mobil. `csp.test.js`, `contrast.test.js`, `contrast-math.test.js` 8/8 och nio sidtester gröna före push. Inte provat: riktig telefon.
 
 **2026-12-22, faktagranskning (Claude, main, webbverkstad `ai-fakta/2026-12-22`).** En agent granskade hela sidan mot förstahandskällor (182 länkar, inga döda). Rättat: alla nivåer i benchmarks plus Mistral 5 Nano och Large 4, ChatGPT Plus 249 kr, Mistrals API (EU mot tillägg), DeepSeeks ägare, Replit och GitHub, Add README, `.env`, grill me, r/SideProject. Nytt `main` runt innehållet. Ny `og.png`. Live-sidan provad i WebKit 1280 px och iPhone 14-storlek utan fel. Inte kontrollerat: knappnamn i inloggade lägen, riktig telefon.
 

@@ -5,7 +5,7 @@
   const key = (cell) => {
     const t = cell.textContent.trim();
     if (t in RANK) return RANK[t];
-    const n = t.match(/\d+(?:,\d+)?/);
+    const n = t.match(/\d+(?:,\d+)?(?=\s*kr)/) ?? t.match(/\d+(?:,\d+)?/); // "20 dollar ≈ 210 kr" is 210, next to "249 kr"
     return n ? +n[0].replace(',', '.') : t;
   };
   for (const table of document.querySelectorAll('table[data-sortable]')) {

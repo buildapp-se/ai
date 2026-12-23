@@ -252,6 +252,24 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
   *, *::before, *::after { transition: none !important; }
   .cue { animation: none; }
 }
+
+/* ---------- on paper: dark text on white, no map, no controls ---------- */
+@media print {
+  :root {
+    --space: #fff; --sheet: #fff; --text: #111; --muted: #444; --line: #bbb;
+    --star: #7a5200; --cool: #1f4f9c; --ok: #17693a; --fail: #a32020;
+    --bm-openai: #111; --bm-moonshot: #555; --bm-xai: #777; /* near-white on screen */
+    color-scheme: light;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact; /* a filled dot is "Ja" in the browser table */
+  }
+  #space, .toc, .controls, .d-scene, [data-copy], .g-replay { display: none !important; }
+  .intro { position: static !important; }
+  .beats { display: grid !important; padding-block: 1rem !important; }
+  .beats li { display: block !important; height: auto !important; padding: 0 !important; }
+  .beats h2 { font-size: 1.2rem !important; }
+  #bm-chart svg { max-width: 100%; height: auto; } /* drawn for the window, the paper is narrower */
+  [hidden="until-found"] { content-visibility: visible; } /* the folded lists on a phone print whole */
+}
 </style>
 <script src="three.js?v=19a295f6" defer></script>
 </head>
@@ -603,7 +621,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
   </div>
   </div>
 </section>
-<script src="sections/start.js?v=584e37f1" defer></script>
+<script src="sections/start.js?v=a458d063" defer></script>
 
 <link rel="stylesheet" href="sections/github.css?v=a15531fb">
 <section id="github" class="sec" aria-labelledby="github-h">
@@ -1492,7 +1510,7 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
   </div>
   </div>
 </section>
-<script src="sections/benchmarks.js?v=e7b7dec5" defer></script>
+<script src="sections/benchmarks.js?v=754f2d7d" defer></script>
 
 <link rel="stylesheet" href="sections/verktyg.css?v=b5bdff5c">
 <section id="verktyg" class="sec" aria-labelledby="verktyg-h">

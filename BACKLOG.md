@@ -118,3 +118,12 @@ Tomma lägen och fellägen, headless Chromium mot en lokal kopia under `/ai/` vi
 - [x] Benchmarks och alla tio bolagens modeller, priser och länkar uppdaterade 2026-12-22.
 - [ ] `[P3]` Obekräftat, stå kvar vid försiktig text: om Muse Video 2 fungerar i Sverige, och om gratisnivåerna i Dreamina, ChatGPT och Gemini kör de nyaste video- och bildmodellerna. Kräver inloggning.
 - [x] (rättad 2026-12-23 i webbverkstad: grinden räknar inte gömda etiketter, och tre riktiga fel som låg under dem är rättade på sidan: ingressens klippta sista rad, kartans fot och zoomknappar som inte gick att nå i låga fönster, och nummer som låg på varandra i diagrammet på mobil) `[P3]` Webbverkstads grind faller på X9 i 188 px även på versionen före 2026-12-22: den räknar kartans dolda etiketter (`opacity: 0`) som synliga. Rätta i `gates/check.mjs`.
+
+## Kvotpass 2026-12-23
+
+Test för alla tre: webbverkstad `directions/a/sections/tables-chart.test.mjs [url]`, föll mot den förra versionen live och ger PASS efter.
+
+- [x] `[P2]` Pristabellen i `#start` sorterade fel på Pris: "20 dollar ≈ 210 kr" räknades som 20 och "249 kr" som 249, så Codex stod som dyrast fast Lovable kostar 260 kr. Rättat 2026-12-23 (webbverkstad a740aaa): kronorna jämförs.
+- [x] `[P3]` Namnen i benchmarks-diagrammet låg på varandra på surfplattor (fönster cirka 600 till 850 px, till exempel "DeepSeek-V4.1-Flash" över "Muse Ember 1.1"). Rättat 2026-12-23 (webbverkstad a740aaa): diagram under 800 px visar modellernas nummer, som på mobil.
+- [x] `[P3]` Utskrift och Spara som PDF gav ljusgrå text på vitt papper och nästan tomma sidor där kartan låg; från mobilen saknades de ihopfällda punkterna i checklistan. Rättat 2026-12-23 (webbverkstad a740aaa): `@media print` med mörk text, utan karta, meny och knappar, listorna hela. PDF från 393 och 1 280 px granskad i Chromium.
+- Provat utan fel: 393, 768, 852x393, 1 024 och 1 280 px (inga skriptfel, ingen sidledsscroll).

@@ -9,6 +9,8 @@ reviewedAt: 2026-12-23
 
 # Handoff: AI-resurssidan
 
+**2026-12-23, kvotpass (Claude, grenen `kvot/2026-12-23`, webbverkstad `kvot-ai/2026-12-23`: a740aaa).** BACKLOG-punkten om X9 var redan rättad; kontrollerad: åtta X9-test gröna och grinden PASS på sidan. Tre nya fel rättade i källan och kopierade hit (`index.html`, `sections/benchmarks.js`, `sections/start.js`): prissorteringen i Kom igång, namn på varandra i diagrammet på surfplatta, oläslig utskrift (BACKLOG). Kört: `csp.test.js`, `contrast.test.js`, `contrast-math.test.js` 8/8, webbverkstads `npm test` 68 gröna och 15 sidtester. Inte provat: riktig telefon, utskrift i Safari och Firefox. `integritet.html` har ingen egen utskriftsstil.
+
 **2026-12-23, låga fönster och mobil (Claude, webbverkstad `kvot/2026-12-23`: 25a42c5).** Kopierat hit: `index.html`, `app.js`, `sections/benchmarks.js`. Zoomknapparna och tipset under kartan går att nå på en liggande telefon och vid 200 % zoom, ingressen klipps inte, numren i benchmarks-diagrammet ligger inte på varandra på mobil. `csp.test.js`, `contrast.test.js`, `contrast-math.test.js` 8/8 och nio sidtester gröna före push. Inte provat: riktig telefon.
 
 **2026-12-22, faktagranskning (Claude, main, webbverkstad `ai-fakta/2026-12-22`).** En agent granskade hela sidan mot förstahandskällor (182 länkar, inga döda). Rättat: alla nivåer i benchmarks plus Mistral 5 Nano och Large 4, ChatGPT Plus 249 kr, Mistrals API (EU mot tillägg), DeepSeeks ägare, Replit och GitHub, Add README, `.env`, grill me, r/SideProject. Nytt `main` runt innehållet. Ny `og.png`. Live-sidan provad i WebKit 1280 px och iPhone 14-storlek utan fel. Inte kontrollerat: knappnamn i inloggade lägen, riktig telefon.

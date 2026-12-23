@@ -50,7 +50,7 @@ if (typeof document !== 'undefined') (() => {
 
   function draw() {
     const W = Math.max(300, box.clientWidth);
-    const narrow = W < 560;
+    const narrow = W < 800; // under this the 21 names run into each other: numbers instead
     const H = narrow ? 600 : 560;
     const pad = { l: 36, r: narrow ? 10 : 24, t: 16, b: 44 };
     const lx = Math.log10(0.04), hx = Math.log10(40); // x: log scale, 0,04 to 40 USD

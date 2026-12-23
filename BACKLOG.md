@@ -151,3 +151,14 @@ Test för de tre första: webbverkstad `directions/a/open-planet.test.mjs [url]`
 
 - [x] `[P2]` Utskrift på stående papper (A4) lade de fyra texterna under kartan på mörka rutor, med mörk text på (kontrast 2,2:1). Kom med utskriftsstilen samma dag; testet blockerade `three.js` och såg därför aldrig kartans stilar. Rättat 2026-12-23 (webbverkstad a9e77d7): rutan tas bort på papper. `sections/tables-chart.test.mjs` skriver nu ut med kartan, föll mot den förra versionen live och ger PASS efter. PDF i A4 granskad före och efter.
 - [x] `[P3]` Med en planet öppen: ändrades fönstret (till exempel en telefon som vrids) nere bland de fyra texterna stod planeten fel när man rullade upp igen, 491 px fel i 1 100 px bredd. Fanns även i gårdagens version. Rättat 2026-12-23 (webbverkstad be4c9d8): siktet räknas på planetens plats på kartan. Nytt fall i `open-planet.test.mjs`, föll före och ger PASS efter.
+
+## Kvotpass 4, 2026-12-23
+
+Varje rättning har ett test i webbverkstad som föll mot den förra versionen och ger PASS efter.
+
+- [x] `[P2]` I engelskt läge gick sidfotens länk Buildapp.se till den svenska startsidan. Rättat 2026-12-23 (webbverkstad 50e43fe): den går till https://buildapp.se/en/, och tillbaka till https://buildapp.se/ på svenska. `map-keys.test.mjs`.
+- [x] `[P3]` I engelskt läge var sju namn som bara skärmläsare hör kvar på svenska ("Zooma in", "Scrolla vidare", "Karta"), på en sida märkt som engelsk. Rättat 2026-12-23 (webbverkstad d2d0c79): de följer språkknappen. `map-keys.test.mjs`.
+- [x] `[P3]` `integritet.html` skrevs ut med ljusgrå text på vitt papper. Rättat 2026-12-23 (webbverkstad e2e0998): mörk text på papper. PDF i A4 granskad före och efter i Chromium. `sections/tables-chart.test.mjs`.
+- [x] `[P3]` Med en planet öppen bytte Alt+pil (webbläsarens Bakåt och Framåt) också planet och adress. Rättat 2026-12-23 (webbverkstad 14318f2): tangenter med Alt, Ctrl eller Cmd lämnas åt webbläsaren. `map-keys.test.mjs`.
+- [x] Nytt test `sections/benchmarks.test.mjs` (webbverkstad 75a6d4a): diagrammet och tabellen skrivs för hand var för sig, och testet kräver samma namn, poäng och kostnad i båda (21 modeller lika), och provar filterknapparna, vald rad och sorteringen. Tre avsiktliga fel fällde det.
+- Provat utan fel, i Chromium vid 393 px (tryck) och 1 280 px (mus och tangentbord): engelska med planet, lista och tillbaka, adressfältet med en lång svensk adress, hjulet in och ut ur en planet, filter som överlever ett byte av bredd, sortering av webbläsartabellen.

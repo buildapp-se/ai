@@ -25,7 +25,10 @@ export function pick(api) {
     if (!models.length) throw new Error(`models.dev saknar ${provider}: byt källa i SOURCES`);
     for (const m of models) {
       if (m.status === 'deprecated' || m.id.endsWith('-latest')) continue;
-      out[`${provider}/${m.id}`] = { name: m.name, released: m.release_date, price: [m.cost?.input ?? null, m.cost?.output ?? null] };
+      const price = [m.cost?.input ?? null, m.cost?.output ?? null];
+      // priserna skrivs rakt av i ärendet: text därifrån får aldrig följa med, och ett ändrat format ska synas
+      if (price.some((p) => p !== null && !Number.isFinite(p))) throw new Error(`models.dev: ${provider}/${m.id} har priset ${JSON.stringify(price)}, inte tal`);
+      out[`${provider}/${m.id}`] = { name: m.name, released: m.release_date, price };
     }
   }
   return out;

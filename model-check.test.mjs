@@ -31,6 +31,11 @@ test('ett bolag som försvinner hos källan är ett fel, inte tystnad', () => {
   assert.throws(() => pick(api({ meta: undefined })), /saknar meta/);
 });
 
+test('ett pris som inte är ett tal är ett fel, saknat pris är okänt', () => {
+  for (const input of ['2.5', '[x](https://example.com) @alla', NaN, {}]) assert.throws(() => pick(api({ meta: provider(m('a', 'A', 1, { cost: { input, output: 1 } })) })), /meta\/a har priset/);
+  assert.deepEqual(pick(api({ meta: provider(m('a', 'A', 1, { cost: undefined }), m('b', 'B', 1, { cost: { input: 0, output: null } })) }))['meta/a'].price, [null, null]);
+});
+
 test('oförändrat ger tom rapport', () => {
   const now = pick(api());
   assert.equal(report(compare(now, save(now), ['Old']), save(now), '2026-12-23'), '');

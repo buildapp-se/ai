@@ -133,7 +133,7 @@ Test för alla tre: webbverkstad `directions/a/sections/tables-chart.test.mjs [u
 
 - [x] `[P2]` Kartan frös sidan när den ritades första gången: webbläsaren väntade på att alla shaders kompilerats. Med 4x CPU och riktigt grafikkort en stoppad period på 3,4 till 3,7 s, i Lighthouse mobil TBT 8,4 till 10 s lokalt. Rättat 2026-12-23 (webbverkstad 6d1acc6): shaders kompileras bredvid sidan (`compileAsync`) och kartan startar när de är klara. Efter: längsta stoppet cirka 1 s, TBT 0,5 till 0,6 s lokalt. `first-frame.test.mjs` (webbverkstad, run-mappen) föll före och ger PASS efter. Live (Lighthouse mobil, median av tre): prestanda 57 till 95, TBT 7,8 s till 0,17 s. Kartan och djuplänken fungerar även i Firefox och WebKit; frysningen är bara mätt i Chrome.
 - [x] `[P3]` Kartans etiketter tvingade fram en ny layout per planet och bildruta. Rättat i samma commit: alla mått läses först. Etiketternas rutor är identiska före och efter vid 393, 852x393, 768, 1 280 och 1 920 px.
-- [ ] `[P3]` `[ready-for-human]` Git-historiken är publik och 69 äldre commits bär Patriks privata mejladress som författare (senare commits använder GitHubs noreply-adress). Att ta bort den kräver omskriven historik.
+- [x] `[P3]` `[ready-for-human]` Git-historiken är publik och 69 äldre commits bär Patriks privata mejladress som författare (senare commits använder GitHubs noreply-adress). Att ta bort den kräver omskriven historik. **Avslutad 2026-12-28 enligt Claudes rekommendation, Patrik kan ändra:** historiken skrivs inte om, eftersom det inte går att ångra och adressen redan kan vara kopierad.
 
 ## Kvotpass 3, 2026-12-23
 

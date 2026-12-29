@@ -164,8 +164,8 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .is-lined .p-name .p-answer { margin: 0.15rem 0 0; padding: 0; background: none; }
 .is-lined .p-name.is-flip .p-answer { margin-left: auto; }
 .p-score { font: 700 1em/1 var(--display); margin-right: 0.15em; }
-.is-lined.is-oneline .p-name { font: 600 0.875rem/1 var(--body); }
-.is-lined.is-oneline .p-name .p-answer { display: inline; margin: 0 0 0 0.4rem; font-size: 0.8rem; line-height: 1; }
+.is-lined.is-oneline .p-name { font: 600 min(0.875rem, max(14px, var(--row) * 0.42))/1 var(--body); } /* large text: as big as the row holds */
+.is-lined.is-oneline .p-name .p-answer { display: inline; margin: 0 0 0 0.4rem; font-size: 0.914em; line-height: 1; }
 .is-lined .p-name.is-short .p-model, .is-lined .p-more { display: none; }
 .has-lineup.is-focused .p-name:not(.is-lit) .p-answer { opacity: 0; } /* another lab's score must not land on the open planet */
 .has-lineup :is(.zoom, .cue) { visibility: hidden; transition: none; } /* nothing to zoom or drag: the rows get the room */
@@ -1781,6 +1781,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=d6838008c2" defer></script>
+<script src="app.js?v=1135a0fa36" defer></script>
 </body>
 </html>

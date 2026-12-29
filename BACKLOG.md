@@ -152,6 +152,16 @@ Test för de tre första: webbverkstad `directions/a/open-planet.test.mjs [url]`
 - [x] `[P2]` Utskrift på stående papper (A4) lade de fyra texterna under kartan på mörka rutor, med mörk text på (kontrast 2,2:1). Kom med utskriftsstilen samma dag; testet blockerade `three.js` och såg därför aldrig kartans stilar. Rättat 2026-12-23 (webbverkstad a9e77d7): rutan tas bort på papper. `sections/tables-chart.test.mjs` skriver nu ut med kartan, föll mot den förra versionen live och ger PASS efter. PDF i A4 granskad före och efter.
 - [x] `[P3]` Med en planet öppen: ändrades fönstret (till exempel en telefon som vrids) nere bland de fyra texterna stod planeten fel när man rullade upp igen, 491 px fel i 1 100 px bredd. Fanns även i gårdagens version. Rättat 2026-12-23 (webbverkstad be4c9d8): siktet räknas på planetens plats på kartan. Nytt fall i `open-planet.test.mjs`, föll före och ger PASS efter.
 
+## Uppgiftsknappar på kartan 2026-12-29
+
+- [x] `[P2]` Funktion: kartan svarar på "vem kan göra bilder?". Fem knappar (Koda, Bilder, Video, Röst, Ladda ner) tänder bolagen som har något för uppgiften, med namnet på modellen eller verktyget, och tonar ner resten. Bolag med svar: kod 10, bilder 7, video 4, röst 8, ladda ner 9. Källorna öppnade 2026-12-29 och sparade per svar i `data.json`. Test: webbverkstad `directions/a/lens.test.mjs [url]`, föll mot den förra versionen live och ger PASS efter.
+- [ ] `[P3]` `[ready-for-human]` Knapparnas namn och de fem antalsraderna på svenska och engelska är skrivna av Claude. Patrik läser och justerar i webbverkstad `shared/render.js`. Särskilt "Ladda ner": knappen visar vilka som har modeller att ladda ner, den hämtar ingenting.
+- [ ] `[P3]` I 320 px bredd och i låga fönster (852x393) saknar ett av svaren plats i vissa lägen (Koda och Ladda ner). I 360x740 gäller det DeepSeek under Ladda ner.
+- [ ] `[P3]` `[needs-triage]` Låta planetens storlek visa ett mätt värde, till exempel testpoäng eller kostnad per uppgift ur Benchmarks. Hinder: Microsoft har ingen poäng, och en liten planet kan läsas som ett omdöme om bolaget.
+- [ ] `[P3]` `[needs-triage]` Ställa två planeter bredvid varandra och jämföra modeller, verktyg och öppenhet. Kräver två val innan det ger något och blir trångt på telefon.
+- [ ] `[P3]` `[needs-triage]` Ett tidsreglage som visar när modellerna kom. Kräver ett släppdatum med källa för omkring 45 modeller.
+- [ ] `[P3]` `[needs-triage]` Vrida kartan med fingret på telefon. Avstängt med flit i dag, för att ett svep ska rulla sidan.
+
 ## Kvotpass 4, 2026-12-23
 
 Varje rättning har ett test i webbverkstad som föll mot den förra versionen och ger PASS efter.

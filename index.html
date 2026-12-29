@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Från idé till publicerad sida">
 <meta name="twitter:description" content="En karta över AI-bolagen, och sedan vägen från idé till en publicerad sida, steg för steg.">
 <meta name="twitter:image" content="https://buildapp.se/ai/og.png?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Från idé till publicerad sida","description":"Först en karta över AI-bolagen, deras modeller och verktyg. Sedan vägen från idé till en publicerad sida: verktyg, GitHub, kontroller och var du lär dig mer.","url":"https://buildapp.se/ai/","inLanguage":"sv","image":"https://buildapp.se/ai/og.png?v=2","dateModified":"2026-12-22","isPartOf":{"@type":"WebSite","name":"buildapp.se","url":"https://buildapp.se/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Från idé till publicerad sida","description":"Först en karta över AI-bolagen, deras modeller och verktyg. Sedan vägen från idé till en publicerad sida: verktyg, GitHub, kontroller och var du lär dig mer.","url":"https://buildapp.se/ai/","inLanguage":"sv","image":"https://buildapp.se/ai/og.png?v=2","dateModified":"2026-12-29","isPartOf":{"@type":"WebSite","name":"buildapp.se","url":"https://buildapp.se/"}}</script>
 <style>
 @font-face { font-family: "Unbounded"; src: url(fonts/unbounded-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Unbounded"; src: url(fonts/unbounded-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -78,6 +78,15 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .has-3d .intro .controls { pointer-events: auto; }
 .intro .controls { display: none; }
 .has-3d .intro .controls { display: flex; }
+/* who does what: five toggles that light up the planets with an answer (setLens() in src/main.js) */
+.intro .lenses { margin-top: 0.6rem; gap: 0.4rem; }
+.lenses .btn { padding-inline: 0.6rem; transition: border-color 160ms var(--ease), background-color 300ms var(--ease), color 300ms var(--ease); }
+@media (max-width: 26rem) { .intro .lenses { gap: 0.3rem; } .lenses .btn { padding-inline: 0.4rem; } } /* one row on phones, in both languages */
+@media (max-width: 23.5rem) { .lenses .btn { padding-inline: 0.3rem; } }
+@media (max-width: 21.5rem) { .intro .controls { gap: 0.2rem; } .intro .controls .btn { padding-inline: 0.3rem; font-size: 0.875rem; } } /* and at 320 px */
+.is-tight.has-lens:not(.is-narrow) .intro .lede { visibility: hidden; } /* a low window: the map lies behind the text, so its place goes to the answers; the buttons stay under the finger */
+.lenses .btn[aria-pressed="true"] { background: var(--star); border-color: var(--star); color: var(--space); }
+.lens-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* read aloud, never shown */
 .is-focused .intro { opacity: 0; transition: opacity 400ms var(--ease); }
 /* once the visitor starts exploring, the heading shrinks into the corner and the lede steps back */
 .has-3d h1 { transition: font-size 600ms var(--ease); }
@@ -88,6 +97,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .has-3d.is-focused .intro { opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 0s 400ms; }
 /* no WebGL: the intro and the list are the page, no map-sized gap between them */
 .no-webgl .intro .controls { display: flex; }
+.no-webgl .intro .lenses { display: none; } /* they act on the map */
 .no-webgl .list { padding-top: 1rem; }
 .no-webgl #toggle-list { display: none; } /* the list is already the page */
 
@@ -121,6 +131,13 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 }
 .p-name::after { content: ""; display: block; height: 2px; margin-top: 0.4rem; background: var(--planet); transform: scaleX(0.25); transition: transform 200ms var(--ease); }
 .p-name.is-lit::after { transform: scaleX(1); }
+/* a task is chosen: the answer stands under the name, the other names step back */
+.p-answer { display: block; width: max-content; margin: 0.35rem auto 0; padding: 0.2rem 0.5rem; border-radius: var(--radius); background: rgb(5 7 13 / 0.84); font: 600 1rem/1.25 var(--body); letter-spacing: 0; transition: opacity 300ms var(--ease); }
+@starting-style { .p-answer { opacity: 0; } }
+.p-answer[hidden] { display: none; }
+.has-lens .p-name.is-dim:not(.is-lit, .is-hidden) { opacity: 0.55; }
+.is-tight .p-answer { margin-top: 0.2rem; padding: 0.1rem 0.4rem; font-size: 0.8rem; } /* ten labels round a small ring: as small as the model cards */
+.is-tight.has-lens .p-name::after, .is-tight.has-lens .p-more, .is-narrow.has-lens .foot > span:last-child { display: none; }
 .p-models { list-style: none; margin: 0; padding: 0.3rem 0.55rem; border-radius: var(--radius); background: rgb(5 7 13 / 0.84); text-align: center; font-size: 0.8rem; line-height: 1.4; color: var(--muted); text-shadow: 0 1px 10px var(--space); transition: opacity 400ms var(--ease), filter 400ms var(--ease); }
 .p-models li:first-child { color: var(--text); font-weight: 600; }
 .p-models { overflow: hidden; } /* layoutLabels() trims a crowded card from the bottom */
@@ -131,7 +148,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .moon-label.is-on { opacity: 1; }
 .is-focused .p-name:not(.is-lit) { opacity: 0.3; }
 .is-focused .p-name.is-open { opacity: 0; } /* the panel heading names it */
-.is-focused .p-models, .is-narrow .p-models { opacity: 0; }
+:is(.is-focused, .is-narrow, .has-lens) .p-models { opacity: 0; }
 .foot { position: absolute; z-index: 3; bottom: var(--gutter); left: var(--edge); right: var(--edge); display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; font-size: 0.875rem; color: var(--muted); pointer-events: none; }
 .foot > span:first-child { white-space: nowrap; } /* the hint stays one line under the zoom buttons; the date wraps instead */
 .foot > span:last-child { text-align: right; }
@@ -143,6 +160,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 @keyframes cue-bob { 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } } /* the cue and every #anchor glide instead of jumping */
 .zoom { position: absolute; z-index: 5; left: var(--edge); bottom: calc(var(--gutter) + 2.2rem); display: flex; gap: 0.4rem; }
+@media (max-width: 21.5rem) { #space { --map-min: 45rem; } } /* the planets clear of the buttons */
 /* 200 % zoom on a phone: hint and date on top of each other, zoom and arrow above them, and room for it all under the intro */
 @media (max-width: 19.6875em) {
   #space { --map-min: 48rem; }
@@ -198,6 +216,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .models { margin: 0; padding-left: 1.4rem; }
 .models li { margin: 0.3rem 0; }
 .models li::marker { color: var(--planet); font-weight: 600; }
+.panel-lens { margin: 0 0 1rem; font-weight: 600; }
 .m-name { font-weight: 600; }
 .m-note, .tools span { color: var(--muted); }
 .tools { list-style: none; margin: 0; padding: 0; }
@@ -283,6 +302,13 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
     <button class="btn" id="toggle-list" type="button" aria-controls="list">Visa som lista</button>
     <a class="btn" href="#innehall" data-i18n="skip">Innehåll</a>
   </div>
+  <div class="controls lenses" role="group" aria-label="Visa på kartan" data-i18n-label="lenses">
+    <button class="btn" type="button" aria-pressed="false" data-lens="code" data-i18n="code">Koda</button>
+    <button class="btn" type="button" aria-pressed="false" data-lens="image" data-i18n="image">Bilder</button>
+    <button class="btn" type="button" aria-pressed="false" data-lens="video" data-i18n="video">Video</button>
+    <button class="btn" type="button" aria-pressed="false" data-lens="voice" data-i18n="voice">Röst</button>
+    <button class="btn" type="button" aria-pressed="false" data-lens="download" data-i18n="download">Ladda ner</button>
+  </div>
 </header>
 
 <main>
@@ -299,6 +325,7 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
   </aside>
   <div class="zoom"><button class="btn" id="zoom-in" type="button" aria-label="Zooma in" data-i18n-label="zoomIn">+</button><button class="btn" id="zoom-out" type="button" aria-label="Zooma ut" data-i18n-label="zoomOut">&minus;</button></div>
   <div class="foot"><span data-i18n="hint">Dra för att vrida, klicka på en planet</span><span><span data-i18n="madeBy">Byggd av Claude Opus 5.6.</span> <span data-i18n="checked">Uppgifterna kontrollerade</span> <span id="checked-date">22 december 2026</span></span></div>
+  <p id="lens-status" class="lens-status" role="status"></p>
   <a class="cue" href="#steg" aria-label="Scrolla vidare" data-i18n-label="cue"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
   <ol class="beats" id="steg">
@@ -1718,6 +1745,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=8b15d1d8" defer></script>
+<script src="app.js?v=ac52b44d" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 #valj .va-tasks { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 #valj .va-tasks legend { padding: 0; margin-bottom: 0.7rem; font-weight: 600; }
-#valj .va-tasks label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; line-height: 1.25; cursor: pointer; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+#valj .va-tasks label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; line-height: 1.25; cursor: pointer; transition: border-color 160ms var(--ease); } /* no background fade: the text turns dark at once */
 #valj .va-tasks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 #valj .va-tasks label:has(:checked) { background: var(--star); border-color: var(--star); color: var(--space); }
 #valj .va-tasks label:has(:focus-visible) { outline: 2px solid var(--star); outline-offset: 3px; }

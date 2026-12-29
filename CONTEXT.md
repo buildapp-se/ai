@@ -27,6 +27,8 @@ MCP, lär dig mer).
   (webbverkstad `build.mjs`, 2026-11-25). GitHub Pages skickar HTML med `max-age=600` men
   skript och stilar med 14400, och Cloudflares kant håller dem lika länge; utan hashen körde
   ny HTML med upp till 4 timmar gamla filer efter en driftsättning.
+  Efter en push: vänta tills nya `index.html` syns live innan någon `?v=`-adress hämtas. Hämtas den
+  för tidigt sparar Cloudflare den gamla filen under den nya adressen i 4 timmar (hände 2026-12-29).
 - Serveras som GitHub Pages project site under `buildapp.se/ai/`. Statisk, ingen
   backend. Typsnitten ligger i `fonts/` (inga anrop till Google Fonts).
   Kartan och Datorn-scenen ritas med three.js (WebGL).

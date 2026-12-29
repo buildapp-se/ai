@@ -1,41 +1,41 @@
-// Benchmarks quadrant chart. Data: Artificial Analysis leaderboard, fetched 2026-12-29, index v5.1.1 (see benchmarks.sources.md).
-// Each point: [setting, Intelligence Index, cost per index task in USD]. Points of one model are joined low -> max.
+// Benchmarks quadrant chart. Data: Agent Arena, from Arena's published dataset (CC BY 4.0), 2026-12-28 (see benchmarks.sources.md).
+// Each point: [setting, Arena's score x 100, median cost per task in USD]. Points of one model are joined low -> max.
 const BENCH = [
-  { m: 'Claude Opus 5.6', c: 'anthropic', p: [['low', 59, 1.44], ['medium', 59, 1.62], ['high', 61, 2.2], ['xhigh', 62, 3.48], ['max', 65, 11.54]] },
-  { m: 'Claude Fable 5.2', c: 'anthropic', p: [['low', 51, 3.74], ['medium', 54, 4.57], ['high', 58, 11], ['xhigh', 59, 18.22], ['max', 62, 32.67]] },
-  { m: 'GPT-6.3 Astra', c: 'openai', p: [['low', 39, 0.41], ['medium', 54, 1.2], ['high', 58, 2.39], ['xhigh', 59, 3.38], ['max', 61, 8.71]] },
-  { m: 'Gemini Neon', c: 'google', l: 'r', dy: 5, p: [['low', 39, 1.02], ['medium', 51, 3.58], ['high', 57, 4.36], ['xhigh', 59, 10.81]] },
-  { m: 'Claude Sonnet 5.6', c: 'anthropic', l: 'bl', p: [['low', 46, 0.56], ['medium', 49, 0.74], ['high', 54, 1.42], ['xhigh', 57, 2.84], ['max', 59, 7.96]] },
-  { m: 'Gemini Carbon', c: 'google', l: 'r', dy: 5, p: [['low', 50, 8.05], ['medium', 53, 7.45], ['high', 55, 8.75]] },
-  { m: 'Gemini Helium', c: 'google', l: 'l', dy: 4, p: [['minimal', 21, 0.18], ['low', 25, 0.27], ['medium', 40, 0.91], ['high', 50, 2.25], ['xhigh', 55, 3.8]] },
-  { m: 'GPT-6.2 Sol', c: 'openai', l: 'l', dy: -8, p: [['low', 36, 0.22], ['medium', 48, 0.47], ['high', 51, 0.65], ['xhigh', 52, 0.73], ['max', 54, 1.14]] },
-  { m: 'GPT-6.1 Terra', c: 'openai', p: [['low', 25, 0.08], ['medium', 34, 0.2], ['high', 38, 0.31], ['xhigh', 41, 0.46], ['max', 47, 1.08]] },
-  { m: 'Kimi K3.2 Flash', c: 'moonshot', p: [['low', 28, 0.35], ['medium', 33, 0.59], ['high', 39, 0.8], ['xhigh', 41, 0.96], ['max', 44, 1.64]] },
-  { m: 'Kimi K3.1 Pro', c: 'moonshot', p: [['max', 43, 4.55]] },
-  { m: 'Muse Wonder', c: 'meta', l: 'r', dy: 5, p: [['high', 37, 5.64], ['max', 40, 8.32]] },
-  { m: 'DeepSeek-V4.1-Flash', c: 'deepseek', l: 'l', dy: 0, p: [['low', 35, 0.77], ['high', 37, 1.14], ['max', 40, 1.17]] },
-  { m: 'Qwen4-Max', c: 'qwen', p: [['standard', 39, 2.38]] },
-  { m: 'Muse Ember 1.1', c: 'meta', p: [['high', 34, 0.07], ['xhigh', 36, 0.08], ['max', 37, 0.09]] },
-  { m: 'Mistral 5 Flash', c: 'mistral', l: 'br', p: [['max', 37, 0.97]] },
-  { m: 'Grok 4.7', c: 'xai', p: [['low', 28, 4.38], ['high', 34, 13.13], ['xhigh', 34, 16.07]] },
-  { m: 'Claude Haiku 5.5', c: 'anthropic', p: [['low', 17, 0.18], ['medium', 22, 0.46], ['high', 26, 0.84], ['xhigh', 31, 1.33], ['max', 34, 2.28]] },
-  { m: 'Mistral 5 Nano', c: 'mistral', l: 'l', dy: 5, p: [['max', 34, 0.57]] },
-  { m: 'Muse Glimmer 1.5', c: 'meta', l: 'br', p: [['xhigh', 31, 2.77]] },
-  { m: 'Mistral Large 4', c: 'mistral', p: [['high', 24, 1.79]] },
-  { m: 'GPT-6 Luna', c: 'openai', p: [['medium', 16, 0.05], ['high', 19, 0.11], ['xhigh', 21, 0.16], ['max', 24, 0.27]] },
-  { m: 'Qwen4-35B-A3B', c: 'qwen', l: 'br', p: [['xhigh', 24, 0.24]] },
+  { m: 'Claude Fable 5.2', c: 'anthropic', p: [['max', 34, 11.09]] },
+  { m: 'GPT-6.3 Astra', c: 'openai', p: [['medium', 21, 0.8], ['max', 30, 3.94]] },
+  { m: 'Claude Opus 5.6', c: 'anthropic', l: 'l', dy: -4, p: [['high', 28, 2.45]] },
+  { m: 'Claude Sonnet 5.6', c: 'anthropic', l: 'r', dy: 0, p: [['max', 25, 2.49]] },
+  { m: 'Gemini Neon', c: 'google', l: 'r', dy: 13, p: [['xhigh', 24, 2.55]] },
+  { m: 'Gemini Carbon', c: 'google', l: 'r', dy: 8, p: [['high', 21, 1.83]] },
+  { m: 'Gemini Helium', c: 'google', p: [['xhigh', 18, 1.12]] },
+  { m: 'GPT-6.1 Terra', c: 'openai', p: [['medium', 7, 0.18], ['max', 14, 1.01]] },
+  { m: 'Kimi K3.2 Flash', c: 'moonshot', p: [['max', 13, 0.31]] },
+  { m: 'GPT-6.2 Sol', c: 'openai', p: [['max', 12, 1.06]] },
+  { m: 'Qwen4-Max', c: 'qwen', p: [['xhigh', 7, 1.9]] },
+  { m: 'Kimi K3.1 Pro', c: 'moonshot', l: 'br', dy: 14, p: [['max', 6, 1.32]] },
+  { m: 'DeepSeek-V4.1-Flash', c: 'deepseek', l: 'l', dy: 5, p: [['max', 5, 0.16]] },
+  { m: 'Mistral 5 Flash', c: 'mistral', l: 'r', dy: 5, p: [['max', 5, 0.24]] },
+  { m: 'Muse Wonder', c: 'meta', p: [['max', 2, 1.35]] },
+  { m: 'Claude Haiku 5.5', c: 'anthropic', p: [['high', 1, 0.11]] },
+  { m: 'Grok 4.7', c: 'xai', p: [['xhigh', 0, 3.47]] },
+  { m: 'GPT-6 Luna', c: 'openai', l: 'br', dy: 22, p: [['low', -8, 0.01], ['medium', -5, 0.03], ['max', -1, 0.1]] },
+  { m: 'Muse Ember 1.1', c: 'meta', l: 'l', dy: 5, p: [['max', -1, 0.06]] },
+  { m: 'Mistral 5 Nano', c: 'mistral', l: 'r', dy: 5, p: [['max', -1, 0.12]] },
+  { m: 'Qwen4-35B-A3B', c: 'qwen', l: 'l', dy: -11, p: [['standard', -1, 0.07]] },
+  { m: 'Muse Glimmer 1.5', c: 'meta', l: 'l', dy: 5, p: [['xhigh', -7, 0.18]] },
+  { m: 'Mistral Large 4', c: 'mistral', l: 'r', dy: 5, p: [['standard', -8, 0.4]] },
 ];
 // company colours: --bm-<id> in benchmarks.css (planet colours from src/main.js LOOKS)
 // OpenAI, xAI and Moonshot all have near-white colours, so two of them get their own marker shape.
 const SHAPE = { moonshot: 'square', xai: 'diamond' };
 
-const SPLIT = { idx: 45, usd: 1 }; // where the quadrants divide (our choice, not the source's)
+const SPLIT = { idx: 10, usd: 1 }; // where the quadrants divide (our choice, not the source's)
 
 if (typeof document !== 'undefined') (() => {
   const box = document.getElementById('bm-chart');
   if (!box) return;
   const NS = 'http://www.w3.org/2000/svg';
-  const sv = (n) => String(n).replace('.', ',');
+  const sv = (n) => String(n).replace('.', ',').replace('-', '−');
   const el = (tag, attrs, text) => {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -55,14 +55,14 @@ if (typeof document !== 'undefined') (() => {
     const narrow = W < 800; // under this the 21 names run into each other: numbers instead
     const H = narrow ? 600 : 560;
     const pad = { l: 36, r: narrow ? 10 : 24, t: 16, b: 44 };
-    const lx = Math.log10(0.04), hx = Math.log10(40); // x: log scale, 0,04 to 40 USD
-    const ly = 12, hy = 68;
+    const lx = Math.log10(0.006), hx = Math.log10(25); // x: log scale, 0,006 to 25 USD
+    const ly = -13, hy = 39;
     const X = (usd) => pad.l + ((Math.log10(usd) - lx) / (hx - lx)) * (W - pad.l - pad.r);
     const Y = (i) => pad.t + (1 - (i - ly) / (hy - ly)) * (H - pad.t - pad.b);
 
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-labelledby': 'bm-svg-title bm-svg-desc' });
     svg.append(el('title', { id: 'bm-svg-title' }, 'AI-modeller efter förmåga och kostnad'));
-    svg.append(el('desc', { id: 'bm-svg-desc' }, 'Spridningsdiagram. Lodrät axel: Artificial Analysis Intelligence Index. Vågrät axel: genomsnittlig kostnad i USD för en uppgift i testet, logaritmisk skala. Linjer binder ihop samma modell med olika lång betänketid. Kimi visas med fyrkant och Grok med romb. Samma siffror finns i tabellen under diagrammet.'));
+    svg.append(el('desc', { id: 'bm-svg-desc' }, 'Spridningsdiagram. Lodrät axel: Arenas poäng för agenter, där 0 är en genomsnittlig modell. Vågrät axel: mediankostnad i USD för en uppgift, logaritmisk skala. Linjer binder ihop samma modell med olika lång betänketid. Kimi visas med fyrkant och Grok med romb. Samma siffror finns i tabellen under diagrammet.'));
 
     // quadrants: each is a click target that highlights the models with a point inside it
     const qx = X(SPLIT.usd), qy = Y(SPLIT.idx);
@@ -81,16 +81,16 @@ if (typeof document !== 'undefined') (() => {
     for (const [t, x, y, a] of ql) svg.append(el('text', { x, y, 'text-anchor': a, class: 'bm-q' }, t));
 
     // grid + axes
-    for (const v of [0.1, 1, 10]) {
+    for (const v of [0.01, 0.1, 1, 10]) {
       svg.append(el('line', { x1: X(v), x2: X(v), y1: pad.t, y2: H - pad.b, class: v === SPLIT.usd ? 'bm-split' : 'bm-grid' }));
       svg.append(el('text', { x: X(v), y: H - pad.b + 16, 'text-anchor': 'middle', class: 'bm-tick' }, sv(v)));
     }
-    for (const v of [20, 30, 40, 50, 60]) {
+    for (const v of [-10, 0, 10, 20, 30]) {
       svg.append(el('line', { x1: pad.l, x2: W - pad.r, y1: Y(v), y2: Y(v), class: 'bm-grid' }));
-      svg.append(el('text', { x: pad.l - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'bm-tick' }, v));
+      svg.append(el('text', { x: pad.l - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'bm-tick' }, sv(v)));
     }
     svg.append(el('line', { x1: pad.l, x2: W - pad.r, y1: qy, y2: qy, class: 'bm-split' }));
-    svg.append(el('text', { x: (pad.l + W - pad.r) / 2, y: H - 6, 'text-anchor': 'middle', class: 'bm-axis' }, 'USD per uppgift i testet (billigare åt vänster)'));
+    svg.append(el('text', { x: (pad.l + W - pad.r) / 2, y: H - 6, 'text-anchor': 'middle', class: 'bm-axis' }, 'USD per uppgift (billigare åt vänster)'));
 
     // series
     // narrow: every end point is taken from the start, then each number takes the first free side of its own point
@@ -113,7 +113,7 @@ if (typeof document !== 'undefined') (() => {
       s.p.forEach(([set, i, u], k) => {
         const last = k === s.p.length - 1;
         const dot = mark(SHAPE[s.c], X(u), Y(i), last ? 5 : 3, 'bm-dot');
-        dot.append(el('title', {}, `${s.m} (${set}): index ${i}, ${u.toFixed(2).replace('.', ',')} USD per uppgift`));
+        dot.append(el('title', {}, `${s.m} (${set}): ${sv(i)} poäng, ${u.toFixed(2).replace('.', ',')} USD per uppgift`));
         g.append(dot);
       });
       const [, ti, tu] = s.p[s.p.length - 1];
@@ -156,11 +156,11 @@ if (typeof document !== 'undefined') (() => {
     th.append(b);
     b.addEventListener('click', () => toggle(i));
   });
-  // Sortable table: click a header for ascending, again for descending. Ranges ("42–58") sort by their
+  // Sortable table: click a header for ascending, again for descending. Ranges ("−9 till −1") sort by their
   // best end: highest score, lowest price.
   const tbody = section.querySelector('.bm-table tbody');
   const heads = [...section.querySelectorAll('.bm-table thead th')];
-  const nums = (t) => (t.match(/\d+(?:,\d+)?/g) ?? []).map((n) => +n.replace(',', '.'));
+  const nums = (t) => (t.match(/−?\d+(?:,\d+)?/g) ?? []).map((n) => +n.replace(',', '.').replace('−', '-'));
   const KEYS = [
     (tr) => +tr.cells[0].textContent,
     (tr) => tr.cells[1].textContent.trim(),

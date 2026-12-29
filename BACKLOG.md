@@ -178,6 +178,15 @@ Test för de tre första: webbverkstad `directions/a/open-planet.test.mjs [url]`
 - [ ] `[P3]` `[needs-triage]` En knapp "Gratis" som visar vad varje bolag låter en använda utan att betala. Gränserna ändras ofta och en del syns bara för inloggade.
 - Tidsreglaget och jämförelsen av två planeter kom upp igen, de står under Uppgiftsknappar ovan. Punkten där om planetens storlek som mätvärde: läget i sidled visar nu poängen i stället, med lika stora klot.
 
+## "Vilken AI passar din uppgift?" 2026-12-29
+
+- [x] `[P2]` Funktion: sidan svarar på "vilken AI ska jag använda till det här?". Nytt första avsnitt `#valj`, länkat från ingressen: åtta uppgifter, tre bolag per svar med länk till verktyget, om ledningen är säker eller för jämn, källa och datum. Fungerar utan JavaScript och utan karta. Gjort 2026-12-29 (webbverkstad b91d7c1): `sections/valj.test.mjs` föll mot den förra versionen och ger PASS efter.
+- [ ] `[P3]` `[ready-for-human]` Rubriken, de åtta uppgifternas namn, länken "Se vilken AI som passar din uppgift" och texten under svaren är skrivna av Claude. Patrik läser och justerar i webbverkstad `sections/valj.html`, `arena.mjs` (`TASKS`) och `shared/render.js`. Vill du ha en mening om att sidan är byggd av Claude, som själv finns i listorna?
+- [ ] `[P2]` `[needs-info]` Artificial Analysis villkor (https://artificialanalysis.ai/terms-of-use, lästa 2026-12-29 i researchen, inte omlästa här) uppges bara tillåta privat, icke-kommersiellt bruk och förbjuda återpublicering. Sidan visar deras siffror i "Bäst i test", Benchmarks och Andra sorters AI. Patrik väljer: fråga dem, gå över till deras API efter att ha läst dess villkor, eller byt till Arenas öppna data.
+- [ ] `[P3]` `[needs-triage]` Hämta Arenas siffror automatiskt varje vecka, så att `#valj` inte åldras. Kräver ett nytt steg i GitHub Actions.
+- [ ] `[P3]` `[needs-triage]` Vilken AI är bäst på just svenska? EuroEval har en svensk topplista, men modeller, datum och villkor är inte kontrollerade.
+- Tre idéer kom upp igen och står redan ovan med hinder: ordna planeterna efter kostnad, en knapp "Gratis", och jämföra två bolag sida vid sida.
+
 ## Kvotpass 4, 2026-12-23
 
 Varje rättning har ett test i webbverkstad som föll mot den förra versionen och ger PASS efter.

@@ -1,0 +1,45 @@
+/* "Vilken AI passar din uppgift?": tasks to the left, the chosen one's answer to the right. No script. */
+#valj .va { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
+@media (min-width: 900px) { #valj .va { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
+
+#valj .va-tasks { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+#valj .va-tasks legend { padding: 0; margin-bottom: 0.7rem; font-weight: 600; }
+#valj .va-tasks label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; line-height: 1.25; cursor: pointer; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+#valj .va-tasks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#valj .va-tasks label:has(:checked) { background: var(--star); border-color: var(--star); color: var(--space); }
+#valj .va-tasks label:has(:focus-visible) { outline: 2px solid var(--star); outline-offset: 3px; }
+@media (hover: hover) { #valj .va-tasks label:hover { border-color: var(--text); } }
+@media (forced-colors: active) { #valj .va-tasks label:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
+
+/* one line per task in arena.mjs (TASKS) */
+#valj .va-for { display: none; }
+#valj:has(#va-skriva:checked) .va-skriva,
+#valj:has(#va-sprak:checked) .va-sprak,
+#valj:has(#va-webb:checked) .va-webb,
+#valj:has(#va-matte:checked) .va-matte,
+#valj:has(#va-ekonomi:checked) .va-ekonomi,
+#valj:has(#va-dokument:checked) .va-dokument,
+#valj:has(#va-bild:checked) .va-bild,
+#valj:has(#va-foto:checked) .va-foto { display: block; }
+
+#valj .va-verdict p { margin: 0 0 1rem; font: 700 clamp(1.15rem, 1rem + 0.7vw, 1.5rem)/1.2 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+#valj .va-rows { list-style: none; margin: 0 0 1rem; padding: 0; }
+#valj .va-rows li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem 1rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+#valj .va-rows li:last-child { border-bottom: 1px solid var(--line); }
+#valj .va-place { font: 700 1.6rem/1 var(--display); }
+#valj .va-who b { display: block; font: 700 1.05rem/1.25 var(--display); letter-spacing: -0.01em; }
+#valj .va-who span { color: var(--muted); }
+#valj .va-score { grid-column: 2 / -1; font-size: 0.875rem; color: var(--muted); }
+#valj .va-score svg { display: block; width: 100%; height: 10px; margin-bottom: 0.35rem; fill: var(--text); }
+#valj .va-score .va-span { opacity: 0.4; }
+#valj .va-note { margin: 0 0 0.5rem; font-size: 0.875rem; color: var(--muted); }
+#valj .va-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#valj .va-read { max-width: 46rem; margin-top: 2.5rem; color: var(--muted); }
+#valj .va-read p { margin: 0 0 0.8rem; }
+
+/* phones and large text: the link on a row of its own, under the score */
+@media (max-width: 34em) {
+  #valj .va-rows li { grid-template-columns: 1.6rem minmax(0, 1fr); }
+  #valj .va-rows .btn { grid-column: 2; grid-row: 3; justify-self: start; }
+}

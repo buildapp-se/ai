@@ -3,8 +3,8 @@
 ## Product intent
 
 "Från idé till publicerad sida": en karta över AI-bolagen och deras modeller som
-ett solsystem utan sol, och under den avsnitt som tar läsaren från första idé
-till en sida på nätet (kom igång, GitHub, grilla AI:n, verifiera, koll före
+ett solsystem utan sol, och under den avsnitt som visar vilken AI som passar en
+uppgift och tar läsaren från första idé till en sida på nätet (välj AI, kom igång, GitHub, grilla AI:n, verifiera, koll före
 publicering, andra sorters AI, datorns delar, hosting, när det strular, benchmarks, skills och
 MCP, lär dig mer).
 
@@ -18,7 +18,7 @@ MCP, lär dig mer).
   `index.html`, `app.js`, `three.js`, `favicon.svg`, `icon-32.png`,
   `apple-touch-icon.png`, `og.png`, `og.source.html`, `integritet.html`, `koll.md`,
   `fonts/*.woff2`, och ur `sections/` bara det `index.html` refererar:
-  `{andra,benchmarks,datorn,github,grilla,hosting,koll,lar,start,verifiera,verktyg}.css` och
+  `{andra,benchmarks,datorn,github,grilla,hosting,koll,lar,start,valj,verifiera,verktyg}.css` och
   `{benchmarks,datorn,grilla,koll,start}.js`. Inga avsnittskällor (`*.html`,
   `*.src.js`), tester, förhandsvisningar eller skärmbilder.
   Kontrollera listan mot `grep -oE '(src|href)="[^"#:]+"' index.html integritet.html`
@@ -37,9 +37,10 @@ MCP, lär dig mer).
   `integritet.html` uppdateras i webbverkstad. Spelet `./terminal` sparar sina
   `term-*`-nycklar på samma ursprung men redovisar dem i sin egen
   `buildapp.se/terminal/integritet.html`.
-- **Adressen bär den öppna planeten.** `#<bolagets id>` (`#anthropic`, id ur webbverkstads `data.json`) öppnar planeten vid laddning och på `hashchange`; `app.js` skriver och rensar den med `history.replaceState`. Utan karta rullar adressen till `#lista-<id>`. Avsnittens id (`#start` till `#lar`) får därför aldrig krocka med ett bolags id.
+- **Adressen bär den öppna planeten.** `#<bolagets id>` (`#anthropic`, id ur webbverkstads `data.json`) öppnar planeten vid laddning och på `hashchange`; `app.js` skriver och rensar den med `history.replaceState`. Utan karta rullar adressen till `#lista-<id>`. Avsnittens id (`#valj` till `#lar`) får därför aldrig krocka med ett bolags id.
 - **Uppgiftsknapparna (2026-12-29).** Koda, Bilder, Video, Röst och Ladda ner tänder de bolag som har något för uppgiften och skriver ut vad. Svar och källor: `does` i webbverkstads `data.json`. Valet sparas inte och syns inte i adressen. Veckokollen läser inte de namnen: gå igenom `does` när modellerna uppdateras. Test: webbverkstad `directions/a/lens.test.mjs [url]`.
 - **"Bäst i test" (2026-12-29).** Första knappen i samma rad ställer planeterna på rad efter bolagets högsta poäng i Artificial Analysis Intelligence Index; samma tal står i panelen och listan. Data: `test` (poäng, modell, källa, eller `null`) i webbverkstads `data.json`. Läs om fältet samtidigt som Benchmarks och när modellerna uppdateras: alla tal ska komma från samma indexversion. Veckokollen läser det inte. Test: webbverkstad `directions/a/lineup.test.mjs [url]`, som också kräver samma tal som i Benchmarks.
+- **"Vilken AI passar din uppgift?" (`#valj`, 2026-12-29).** Första avsnittet under kartan, länkat från ingressen: åtta uppgifter, de tre bolag vars modeller får flest blindröster, och länk till verktyget. Data: Arenas öppna dataset (CC BY 4.0, källa och licens måste stå kvar), sparat i webbverkstads `arena.json`; besökarens webbläsare hämtar inget därifrån. Platsen räknar bara bolag som säkert ligger före. Verktygslänkarna kommer ur `tools` i `data.json`. Siffrorna uppdateras för hand: spara listorna enligt webbverkstads `sections/valj.sources.md`, kör `node runs/ai-solsystem/arena.mjs <mapp>` och bygg. Veckokollen läser inte `arena.json`. Test: webbverkstad `directions/a/sections/valj.test.mjs [url]`.
 - **Resan genom mitten (2026-12-22).** I kartans mitt ligger "Din idé", inget bolag: ett moln av punkter (webbverkstad `src/swarm.js`) som blir ord, kod, sida och jordklot medan de fyra texterna i `#steg` scrollar över den stillastående kartan (`#resa`, `position: sticky`). CSS avgör om resan finns; med reducerad rörelse, utan WebGL eller utan JS är texterna en vanlig rad steg. Ett textfält där besökaren skrev sin egen idé togs bort samma dag (Patrik): det lovade ett svar som sidan inte kan ge. En dator som inte hinner med får färre bildpunkter och punkter (`easeOff`). Test: webbverkstad `directions/a/dive.test.mjs [url]`.
 - **Kartans plats hålls före `app.js`.** Med JS på (`@media (scripting: enabled)` i `<head>`) står `#space` 100svh högt och listan dold tills `app.js` sätter `has-3d` eller `no-webgl`; sidfotens inline-skript sätter `no-app` vid `load` om inget av dem kom, och då är listan sidan. Utan JS eller i en webbläsare utan frågan ser sidan ut som förut. Test: webbverkstad `directions/a/first-paint.test.mjs [url]`.
 - Innehållsmenyn under kartan (`nav.toc`) fylls av bygget ur avsnittslistan, följer med sidan och markerar avsnittet (webbverkstad `src/nav.js`); frågorna sist i `#start` (`.pick`) drivs av radioknappar och `:has()` i `sections/start.css`, utan skript.

@@ -165,6 +165,16 @@ Test för de tre första: webbverkstad `directions/a/open-planet.test.mjs [url]`
 - [ ] `[P3]` `[needs-triage]` Ett tidsreglage som visar när modellerna kom. Kräver ett släppdatum med källa för omkring 45 modeller.
 - [ ] `[P3]` `[needs-triage]` Vrida kartan med fingret på telefon. Avstängt med flit i dag, för att ett svep ska rulla sidan.
 
+## "Bäst i test" på kartan 2026-12-29
+
+- [x] `[P2]` Funktion: kartan svarar på "vem är bäst, och med hur mycket?". Ny första knapp: planeterna flyger ut ur banan till tio rader, bäst överst, med läget i sidled på en rak poängskala och modellens namn bredvid. Microsoft saknar poäng och står sist med "Ingen testpoäng". Poängen står även i panelen och i listan (också utan WebGL), med länk till källan. Gjort 2026-12-29 (webbverkstad cd33fe3): `lineup.test.mjs` föll mot den förra versionen live och ger PASS efter, i 393x852, 360x740, 320x568, 852x393 och 1 280x800.
+- [x] `[P2]` Benchmarks läst om 2026-12-29, eftersom poängen ovan annars hade sagt emot diagrammet (index 5.1 den 22 december, 5.1.1 nu). 23 modeller i stället för 21: Kimi K3.2 Flash och Muse Glimmer 1.5 har fått en kostnad. Gemini Neon har gått om Claude Sonnet 5.6, och flera kostnader är ändrade. `benchmarks.test.mjs` och `tables-chart.test.mjs` PASS.
+- [ ] `[P3]` `[ready-for-human]` Knappens namn "Bäst i test" och raden "Bolagets bästa modell. Längre till höger är bättre. Källa: Artificial Analysis" är skrivna av Claude, på svenska och engelska. Patrik läser och justerar i webbverkstad `shared/render.js`.
+- [ ] `[P3]` `[needs-triage]` Gemini 4 Hydrogen (släppt 12 november enligt Artificial Analysis, 51 poäng) finns varken i Googles modellista på sidan eller i diagrammet. Veckokollen ser den inte: models.dev har den inte.
+- [ ] `[P3]` `[needs-triage]` Samma uppställning efter kostnad per uppgift. Rörelsen finns nu, men Metas bästa modell saknar kostnad och Microsoft saknar poäng, så det behövs en egen regel för dem.
+- [ ] `[P3]` `[needs-triage]` En knapp "Gratis" som visar vad varje bolag låter en använda utan att betala. Gränserna ändras ofta och en del syns bara för inloggade.
+- Tidsreglaget och jämförelsen av två planeter kom upp igen, de står under Uppgiftsknappar ovan. Punkten där om planetens storlek som mätvärde: läget i sidled visar nu poängen i stället, med lika stora klot.
+
 ## Kvotpass 4, 2026-12-23
 
 Varje rättning har ett test i webbverkstad som föll mot den förra versionen och ger PASS efter.

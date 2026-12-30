@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Från idé till publicerad sida">
 <meta name="twitter:description" content="En karta över AI-bolagen, och sedan vägen från idé till en publicerad sida, steg för steg.">
 <meta name="twitter:image" content="https://buildapp.se/ai/og.png?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Från idé till publicerad sida","description":"Först en karta över AI-bolagen, deras modeller och verktyg. Sedan vägen från idé till en publicerad sida: verktyg, GitHub, kontroller och var du lär dig mer.","url":"https://buildapp.se/ai/","inLanguage":"sv","image":"https://buildapp.se/ai/og.png?v=2","dateModified":"2026-12-29","isPartOf":{"@type":"WebSite","name":"buildapp.se","url":"https://buildapp.se/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Från idé till publicerad sida","description":"Först en karta över AI-bolagen, deras modeller och verktyg. Sedan vägen från idé till en publicerad sida: verktyg, GitHub, kontroller och var du lär dig mer.","url":"https://buildapp.se/ai/","inLanguage":"sv","image":"https://buildapp.se/ai/og.png?v=2","dateModified":"2026-12-30","isPartOf":{"@type":"WebSite","name":"buildapp.se","url":"https://buildapp.se/"}}</script>
 <style>
 @font-face { font-family: "Unbounded"; src: url(fonts/unbounded-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Unbounded"; src: url(fonts/unbounded-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -95,6 +95,22 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .is-tight.has-lens:not(.is-narrow) .intro .lede { visibility: hidden; } /* a low window: the map lies behind the text, so its place goes to the answers; the buttons stay under the finger */
 .lenses .btn[aria-pressed="true"] { background: var(--star); border-color: var(--star); color: var(--space); }
 .lens-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* read aloud, never shown */
+/* the line-up month by month, only while it is up: one button, then the month, the way back, play and a slider */
+.replay { display: none; margin-top: 0.6rem; max-width: 27rem; pointer-events: auto; }
+.has-lineup .replay { display: block; }
+.has-lineup .replay.is-open { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; align-content: start; gap: 0 0.8rem; }
+.replay-now { grid-column: 1 / 3; font: 700 clamp(1.05rem, 0.8rem + 1vw, 1.6rem)/1.1 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
+.replay-now::first-letter { text-transform: uppercase; }
+.is-open #replay-exit { grid-column: 3; }
+.is-open #replay-play { grid-column: 1; min-width: 5.5rem; } /* "Spela" and "Pausa" take the same room: the slider stays put */
+#replay-month { grid-column: 2 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--star); cursor: pointer; }
+#replay-play[hidden] ~ #replay-month { grid-column: 1 / -1; }
+@media (max-width: 21.5rem) { .is-open #replay-exit { padding-inline: 0.3rem; font-size: 0.875rem; } } /* 320 px: beside "September 2025" */
+@media (max-width: 19.6875em) { .has-lineup .replay-now, .is-open #replay-exit { grid-column: 1 / -1; justify-self: start; } .replay-now { white-space: normal; } } /* 200 % zoom: under it */
+/* phones and low windows: in the place of the text, so the buttons stay under the finger and the rows keep their room */
+.is-tight.has-lineup .intro { display: grid; grid-template-columns: minmax(0, 1fr); }
+.is-tight.has-lineup .intro .lede { visibility: hidden; }
+.is-tight.has-lineup .intro :is(.lede, .replay) { grid-area: 2 / 1; margin-top: 0; }
 .is-focused .intro { opacity: 0; transition: opacity 400ms var(--ease); }
 /* once the visitor starts exploring, the heading shrinks into the corner and the lede steps back */
 .has-3d h1 { transition: font-size 600ms var(--ease); }
@@ -170,7 +186,8 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .is-lined .p-name.is-short .p-model, .is-lined .p-more { display: none; }
 .has-lineup.is-focused .p-name:not(.is-lit) .p-answer { opacity: 0; } /* another lab's score must not land on the open planet */
 .has-lineup :is(.zoom, .cue) { visibility: hidden; transition: none; } /* nothing to zoom or drag: the rows get the room */
-.is-narrow.has-lineup .foot > span:first-child { white-space: normal; }
+.has-lineup .foot > span:first-child { white-space: normal; text-wrap: balance; }
+.foot a { pointer-events: auto; color: var(--text); text-decoration-color: currentColor; }
 .foot { position: absolute; z-index: 3; bottom: var(--gutter); left: var(--edge); right: var(--edge); display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; font-size: 0.875rem; color: var(--muted); pointer-events: none; }
 .foot > span:first-child { white-space: nowrap; } /* the hint stays one line under the zoom buttons; the date wraps instead */
 .foot > span:last-child { text-align: right; }
@@ -186,6 +203,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 /* 200 % zoom on a phone: hint and date on top of each other, zoom and arrow above them, and room for it all under the intro */
 @media (max-width: 19.6875em) {
   #space { --map-min: 48rem; }
+  .has-lineup #space { --map-min: 60rem; } /* ten rows under all the buttons */
   .foot { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
   .foot > span:first-child { white-space: normal; }
   .foot > span:last-child { text-align: left; }
@@ -305,7 +323,7 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
     color-scheme: light;
     print-color-adjust: exact; -webkit-print-color-adjust: exact; /* a filled dot is "Ja" in the browser table */
   }
-  #space, .toc, .controls, .d-scene, [data-copy], .g-replay { display: none !important; }
+  #space, .toc, .controls, .replay, .d-scene, [data-copy], .g-replay { display: none !important; }
   .intro { position: static !important; }
   .beats { display: grid !important; padding-block: 1rem !important; }
   .beats li { display: block !important; height: auto !important; padding: 0 !important; }
@@ -333,6 +351,13 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
     <button class="btn" type="button" aria-pressed="false" data-lens="video" data-i18n="video">Video</button>
     <button class="btn" type="button" aria-pressed="false" data-lens="voice" data-i18n="voice">Röst</button>
     <button class="btn" type="button" aria-pressed="false" data-lens="download" data-i18n="download">Ladda ner</button>
+  </div>
+  <div class="replay">
+    <span id="replay-now" class="replay-now" hidden></span>
+    <button class="btn" id="replay-exit" type="button" data-i18n="replayExit" hidden>Till dagens test</button>
+    <button class="btn" id="replay-play" type="button">Spela upp sedan 2024</button>
+    <label class="lens-status" for="replay-month" data-i18n="replayMonth">Månad</label>
+    <input id="replay-month" type="range" min="0" value="0" hidden>
   </div>
 </header>
 
@@ -2042,6 +2067,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=de3358ba72" defer></script>
+<script src="app.js?v=2963ea6abb" defer></script>
 </body>
 </html>

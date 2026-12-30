@@ -178,6 +178,15 @@ Test för de tre första: webbverkstad `directions/a/open-planet.test.mjs [url]`
 - [ ] `[P3]` `[needs-triage]` En knapp "Gratis" som visar vad varje bolag låter en använda utan att betala. Gränserna ändras ofta och en del syns bara för inloggade.
 - Tidsreglaget och jämförelsen av två planeter kom upp igen, de står under Uppgiftsknappar ovan. Punkten där om planetens storlek som mätvärde: läget i sidled visar nu poängen i stället, med lika stora klot.
 
+## "Spela upp sedan 2024" 2026-12-30
+
+- [x] `[P2]` Funktion: kartan svarar på "vem har lett AI-loppet, och när bytte ledningen?". Knapp i "Bäst i test": uppspelning på omkring 20 sekunder, paus och ett reglage med ett steg per månad, 34 månader. Avstånd till ettan i stället för poäng, eftersom Arenas skala har flyttats. Gjort 2026-12-30 (webbverkstad 9d7f2a8): `directions/a/history.test.mjs` PASS i fem storlekar, svenska och engelska, med och utan rörelse.
+- [x] `[P3]` Med mycket stor text i 1 280 px (Firefox, 200 %) hamnade etiketter i uppställningen utanför kartans högra kant. Rättat 2026-12-30: sidan med mest plats väljs, och texten hålls inne på kartan.
+- [ ] `[P3]` `[ready-for-human]` Knappen "Spela upp sedan 2024", raden om blindröster, "37 efter" och tempot (0,6 s per månad) är Claudes val, på svenska och engelska. Patrik justerar i webbverkstad `shared/render.js` och `BEAT` i `src/main.js`.
+- [ ] `[P3]` I 188 px bredd (200 % zoom på telefon) anmärker axe på att diagrammet i Benchmarks rullar i sidled utan att gå att nå med tangentbordet (`#bm-chart`). Fanns före den här ändringen, mätt live 2026-12-30.
+- Tidsreglaget för modellernas släppdatum (under Uppgiftsknappar) är en annan sak och står kvar: det här bygger på månadslistor och behöver inga släppdatum.
+- Fem idéer kom upp igen `[needs-triage]` och står redan i filen med hinder: bäst på svenska (EuroEval), hämta Arenas siffror automatiskt varje vecka, jämföra två bolag, knappen "Gratis" och uppställning efter kostnad. Nytt om den sista: även på Arenas lista saknar Microsoft värde.
+
 ## "Vilken AI passar din uppgift?" 2026-12-29
 
 - [x] `[P2]` Funktion: sidan svarar på "vilken AI ska jag använda till det här?". Nytt första avsnitt `#valj`, länkat från ingressen: åtta uppgifter, tre bolag per svar med länk till verktyget, om ledningen är säker eller för jämn, källa och datum. Fungerar utan JavaScript och utan karta. Gjort 2026-12-29 (webbverkstad b91d7c1): `sections/valj.test.mjs` föll mot den förra versionen och ger PASS efter.

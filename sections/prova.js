@@ -24,12 +24,15 @@
       frame.srcdoc = html;
       load.textContent = '';
       box.append(frame);
+      frame.focus(); // the keys belong to the page: on Stäng, the space bar that starts a game closed it
     } catch {
       if (mine === turn) load.textContent = 'Sidan gick inte att hämta. Kontrollera nätet, stäng och försök igen.';
     }
   }
   box.addEventListener('close', () => { turn++; box.querySelector('iframe')?.remove(); }); // a game must not keep running
   box.querySelector('[data-close]').addEventListener('click', () => box.close());
+  // Escape pressed inside the frame never reaches this page: lank.js passes it on.
+  addEventListener('message', (e) => { if (e.data === 'prova-close' && e.source === box.querySelector('iframe')?.contentWindow) box.close(); });
 
   function choose(task, card) {
     task.classList.toggle('is-shown', card !== null);

@@ -8,3 +8,5 @@ document.addEventListener('click', (e) => {
   to.focus({ preventScroll: true });
   to.scrollIntoView();
 });
+// Escape closes the page, as in any dialog: the key stays in this frame, so tell prova.js.
+addEventListener('keydown', (e) => { if (e.key === 'Escape') parent.postMessage('prova-close', '*'); });

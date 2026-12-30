@@ -33,7 +33,7 @@
 
 #prova .pv-end { display: grid; justify-items: start; gap: 0.8rem; margin-top: 1.5rem; }
 #prova .pv-said { margin: 0; font-weight: 600; }
-#prova .pv-said:empty { display: none; }
+#prova .pv-said:empty { margin-bottom: -0.8rem; } /* takes no room, but stays there for screen readers: a status that appears with its text is often not read */
 #prova .pv-key { width: 100%; }
 
 /* Buttons that need prova.js: gone without scripts, and with scripts their place is kept until it runs (as [data-copy] in index.html). */

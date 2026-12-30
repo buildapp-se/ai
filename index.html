@@ -271,6 +271,7 @@ h1 { font: 700 clamp(min(1.7rem, 8.6vw), 1rem + 2.6vw, 3.3rem)/1.05 var(--displa
 .toc { position: sticky; top: 0; z-index: 6; background: var(--space); border-block: 1px solid var(--line); }
 .toc ul { position: relative; list-style: none; margin: 0; padding: 0 var(--edge); display: flex; column-gap: 1rem; overflow-x: auto; scrollbar-width: none; }
 .toc a { position: relative; display: inline-flex; align-items: center; min-height: 48px; color: var(--muted); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: color 160ms var(--ease); }
+@media (min-width: 1100px) and (max-width: 1400px) { .toc ul { column-gap: 0.7rem; } .toc a { font-size: 0.9rem; } } /* all fourteen links fit in 1280 px */
 .toc a:hover, .toc a[aria-current] { color: var(--text); }
 .toc a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--star); }
 .toc a:focus-visible { outline-offset: -4px; }
@@ -413,7 +414,7 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
 <nav class="toc" id="innehall" aria-label="Innehåll" lang="sv">
   <ul>
     <!--toc:start-->
-    <li><a href="#prova">Jämför själv</a></li>
+    <li><a href="#prova">Jämför</a></li>
     <li><a href="#valj">Välj AI</a></li>
     <li><a href="#start">Kom igång</a></li>
     <li><a href="#github">GitHub</a></li>
@@ -580,7 +581,7 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
 
 <div lang="sv"><!-- the sections are Swedish only: the English switch must not relabel them -->
 <!--sections:start-->
-<link rel="stylesheet" href="sections/prova.css?v=915efef934">
+<link rel="stylesheet" href="sections/prova.css?v=21f2043393">
 <section id="prova" class="sec" aria-labelledby="prova-h">
   <header class="sec-head">
     <div><h2 id="prova-h">Samma uppdrag, fyra AI:er</h2></div>
@@ -617,7 +618,7 @@ Tekniska regler:
           <img src="prova/kafe-a.webp?v=7d5fc75637" width="800" height="500" loading="lazy" alt="Mörk startsida med norrsken i grönt och lila, namnet Kafé Norrsken mitt på och två knappar.">
           <h3>Sida A <span class="pv-yours" hidden>Ditt val</span></h3>
           <div class="pv-do">
-            <button class="btn" type="button" data-page="prova/kafe-a.txt?v=7a5e6f109d" data-title="Sida A, kafé">Prova sidan<span class="pv-sr"> A</span></button>
+            <button class="btn" type="button" data-page="prova/kafe-a.txt?v=9b8043d0b3" data-title="Sida A, kafé">Prova sidan<span class="pv-sr"> A</span></button>
             <button class="btn" type="button" data-pick aria-pressed="false">Den här gillar jag bäst<span class="pv-sr">, sida A</span></button>
           </div>
           <div class="pv-who"><p class="pv-wait">Vem som byggde den ser du när du har valt.</p><p class="pv-name"><b>Mistral AI</b> <span>Mistral Large 4</span> <a href="https://mistral.ai/products/vibe/" rel="noopener">Öppna Vibe</a></p></div>
@@ -626,7 +627,7 @@ Tekniska regler:
           <img src="prova/kafe-b.webp?v=43397a6c47" width="800" height="500" loading="lazy" alt="Tecknad vinterkväll där ångan från en kaffekopp blir norrsken. Rubriken är Mörkt ute. Nybakat inne.">
           <h3>Sida B <span class="pv-yours" hidden>Ditt val</span></h3>
           <div class="pv-do">
-            <button class="btn" type="button" data-page="prova/kafe-b.txt?v=3c4be080bf" data-title="Sida B, kafé">Prova sidan<span class="pv-sr"> B</span></button>
+            <button class="btn" type="button" data-page="prova/kafe-b.txt?v=c638f4de51" data-title="Sida B, kafé">Prova sidan<span class="pv-sr"> B</span></button>
             <button class="btn" type="button" data-pick aria-pressed="false">Den här gillar jag bäst<span class="pv-sr">, sida B</span></button>
           </div>
           <div class="pv-who"><p class="pv-wait">Vem som byggde den ser du när du har valt.</p><p class="pv-name"><b>Anthropic</b> <span>Claude Opus 5.6</span> <a href="https://claude.ai" rel="noopener">Öppna Claude</a></p></div>
@@ -635,7 +636,7 @@ Tekniska regler:
           <img src="prova/kafe-c.webp?v=4de9d927df" width="800" height="500" loading="lazy" alt="Stor tecknad röd kaffekopp med snöflingor och en kanelbulle, framför granar och norrsken.">
           <h3>Sida C <span class="pv-yours" hidden>Ditt val</span></h3>
           <div class="pv-do">
-            <button class="btn" type="button" data-page="prova/kafe-c.txt?v=cba8465b43" data-title="Sida C, kafé">Prova sidan<span class="pv-sr"> C</span></button>
+            <button class="btn" type="button" data-page="prova/kafe-c.txt?v=f93874e503" data-title="Sida C, kafé">Prova sidan<span class="pv-sr"> C</span></button>
             <button class="btn" type="button" data-pick aria-pressed="false">Den här gillar jag bäst<span class="pv-sr">, sida C</span></button>
           </div>
           <div class="pv-who"><p class="pv-wait">Vem som byggde den ser du när du har valt.</p><p class="pv-name"><b>OpenAI</b> <span>GPT-6.3 Astra</span> <a href="https://chatgpt.com" rel="noopener">Öppna ChatGPT</a></p></div>
@@ -644,7 +645,7 @@ Tekniska regler:
           <img src="prova/kafe-d.webp?v=0365b9de69" width="800" height="500" loading="lazy" alt="Ljus sida med en mörk ruta: rubrik till vänster och en tecknad stuga i norrsken till höger.">
           <h3>Sida D <span class="pv-yours" hidden>Ditt val</span></h3>
           <div class="pv-do">
-            <button class="btn" type="button" data-page="prova/kafe-d.txt?v=3fa4b167ba" data-title="Sida D, kafé">Prova sidan<span class="pv-sr"> D</span></button>
+            <button class="btn" type="button" data-page="prova/kafe-d.txt?v=9114ac928b" data-title="Sida D, kafé">Prova sidan<span class="pv-sr"> D</span></button>
             <button class="btn" type="button" data-pick aria-pressed="false">Den här gillar jag bäst<span class="pv-sr">, sida D</span></button>
           </div>
           <div class="pv-who"><p class="pv-wait">Vem som byggde den ser du när du har valt.</p><p class="pv-name"><b>Google</b> <span>Gemini Carbon</span> <a href="https://gemini.google.com" rel="noopener">Öppna Gemini</a></p></div>
@@ -677,7 +678,7 @@ Tekniska regler:
           <img src="prova/spel-a.webp?v=8ce05ade84" width="800" height="500" loading="lazy" alt="Pixelgrafik i lila skymning vid en sjö: en leende stjärna, titeln Stjärnfångst och en skattkista som korg.">
           <h3>Sida A <span class="pv-yours" hidden>Ditt val</span></h3>
           <div class="pv-do">
-            <button class="btn" type="button" data-page="prova/spel-a.txt?v=99af526a85" data-title="Sida A, spel">Prova sidan<span class="pv-sr"> A</span></button>
+            <button class="btn" type="button" data-page="prova/spel-a.txt?v=8c44850a3c" data-title="Sida A, spel">Prova sidan<span class="pv-sr"> A</span></button>
             <button class="btn" type="button" data-pick aria-pressed="false">Den här gillar jag bäst<span class="pv-sr">, sida A</span></button>
           </div>
           <div class="pv-who"><p class="pv-wait">Vem som byggde den ser du när du har valt.</p><p class="pv-name"><b>OpenAI</b> <span>GPT-6.3 Astra</span> <a href="https://chatgpt.com" rel="noopener">Öppna ChatGPT</a></p></div>
@@ -686,7 +687,7 @@ Tekniska regler:
           <img src="prova/spel-b.webp?v=5ff84804a5" width="800" height="500" loading="lazy" alt="Mörk ruta med titeln Stjärnfångaren, tre regler med symboler och en gul startknapp.">
           <h3>Sida B <span class="pv-yours" hidden>Ditt val</span></h3>
           <div class="pv-do">
-            <button class="btn" type="button" data-page="prova/spel-b.txt?v=a5a6f7387a" data-title="Sida B, spel">Prova sidan<span class="pv-sr"> B</span></button>
+            <button class="btn" type="button" data-page="prova/spel-b.txt?v=bbbd0caeee" data-title="Sida B, spel">Prova sidan<span class="pv-sr"> B</span></button>
             <button class="btn" type="button" data-pick aria-pressed="false">Den här gillar jag bäst<span class="pv-sr">, sida B</span></button>
           </div>
           <div class="pv-who"><p class="pv-wait">Vem som byggde den ser du när du har valt.</p><p class="pv-name"><b>Google</b> <span>Gemini Carbon</span> <a href="https://gemini.google.com" rel="noopener">Öppna Gemini</a></p></div>
@@ -695,7 +696,7 @@ Tekniska regler:
           <img src="prova/spel-c.webp?v=3e4e7aede0" width="800" height="500" loading="lazy" alt="Nästan svart himmel med titeln Stjärnfångaren i gult, tre hjärtan, en måne och en flätad korg.">
           <h3>Sida C <span class="pv-yours" hidden>Ditt val</span></h3>
           <div class="pv-do">
-            <button class="btn" type="button" data-page="prova/spel-c.txt?v=c73e94b543" data-title="Sida C, spel">Prova sidan<span class="pv-sr"> C</span></button>
+            <button class="btn" type="button" data-page="prova/spel-c.txt?v=c07e247ce1" data-title="Sida C, spel">Prova sidan<span class="pv-sr"> C</span></button>
             <button class="btn" type="button" data-pick aria-pressed="false">Den här gillar jag bäst<span class="pv-sr">, sida C</span></button>
           </div>
           <div class="pv-who"><p class="pv-wait">Vem som byggde den ser du när du har valt.</p><p class="pv-name"><b>Mistral AI</b> <span>Mistral Large 4</span> <a href="https://mistral.ai/products/vibe/" rel="noopener">Öppna Vibe</a></p></div>
@@ -704,7 +705,7 @@ Tekniska regler:
           <img src="prova/spel-d.webp?v=281cbba674" width="800" height="500" loading="lazy" alt="Mörkgrön skog i snö med titeln Stjärnfall, tre sorters poäng och en röd stickad luva som korg.">
           <h3>Sida D <span class="pv-yours" hidden>Ditt val</span></h3>
           <div class="pv-do">
-            <button class="btn" type="button" data-page="prova/spel-d.txt?v=ae8d10afb6" data-title="Sida D, spel">Prova sidan<span class="pv-sr"> D</span></button>
+            <button class="btn" type="button" data-page="prova/spel-d.txt?v=02f7f848c8" data-title="Sida D, spel">Prova sidan<span class="pv-sr"> D</span></button>
             <button class="btn" type="button" data-pick aria-pressed="false">Den här gillar jag bäst<span class="pv-sr">, sida D</span></button>
           </div>
           <div class="pv-who"><p class="pv-wait">Vem som byggde den ser du när du har valt.</p><p class="pv-name"><b>Anthropic</b> <span>Claude Opus 5.6</span> <a href="https://claude.ai" rel="noopener">Öppna Claude</a></p></div>
@@ -720,7 +721,7 @@ Tekniska regler:
 
   <div class="pv-read">
     <p>Ett försök per AI är för lite för att säga vilken som är bäst. Det visar hur olika de kan bli. Vad många tycker, mätt med blindröster, står under <a href="#valj">Vilken AI passar din uppgift?</a></p>
-    <p>Sidorna gjordes 30 december 2026 med bolagens egna kommandoradsverktyg och tänkenivån hög. Det första fullständiga svaret gäller, med ett undantag: Mistrals första kafésida kastades, eftersom verktyget hade läst in egna instruktioner. OpenAI:s verktyg kan ha haft med en allmän regel om att skriva kort. Koden är deras egen. Vi har bara lagt till en spärr mot anrop utåt och hjälp så att länkarna inom sidan fungerar här.</p>
+    <p>Sidorna gjordes 30 december 2026 med bolagens egna kommandoradsverktyg och tänkenivån hög. Det första fullständiga svaret gäller, med ett undantag: Mistrals första kafésida kastades, eftersom verktyget hade läst in egna instruktioner. OpenAI:s verktyg kan ha haft med en allmän regel om att skriva kort. Koden är deras egen. Vi har bara lagt till en spärr mot anrop utåt och hjälp så att länkarna inom sidan och tangenten Esc fungerar här.</p>
   </div>
 
   <dialog class="pv-dialog" aria-labelledby="pv-title">
@@ -728,7 +729,7 @@ Tekniska regler:
     <p class="pv-load" role="status"></p>
   </dialog>
 </section>
-<script src="sections/prova.js?v=c05f9ad701" defer></script>
+<script src="sections/prova.js?v=96d264c8a0" defer></script>
 
 <link rel="stylesheet" href="sections/valj.css?v=9de59ffa6e">
 <section id="valj" class="sec" aria-labelledby="valj-h">

@@ -1,0 +1,65 @@
+/* "Samma uppdrag, fyra AI:er": four saved pages to try, a blind choice, then the names. Without prova.js: pictures, prompts and a fold with the names. */
+#prova .pv-tasks { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
+#prova .pv-tasks legend { padding: 0; margin-bottom: 0.7rem; font-weight: 600; }
+#prova .pv-tasks label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; line-height: 1.25; cursor: pointer; transition: border-color 160ms var(--ease); } /* no background fade, as in valj.css */
+#prova .pv-tasks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#prova .pv-tasks label:has(:checked), #prova [data-pick][aria-pressed="true"] { background: var(--star); border-color: var(--star); color: var(--space); }
+#prova .pv-tasks label:has(:focus-visible) { outline: 2px solid var(--star); outline-offset: 3px; }
+@media (hover: hover) { #prova .pv-tasks label:hover { border-color: var(--text); } }
+@media (forced-colors: active) { #prova :is(.pv-tasks label:has(:checked), [data-pick][aria-pressed="true"]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
+
+/* one line per task in prova.json */
+#prova .pv-for { display: none; }
+#prova:has(#pv-kafe:checked) .pv-kafe,
+#prova:has(#pv-spel:checked) .pv-spel { display: block; }
+
+#prova .pv-cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+@media (min-width: 700px) { #prova .pv-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#prova .pv-card { min-width: 0; padding: 0 1.1rem 1.1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+#prova .pv-card.is-yours { border-color: var(--star); outline: 1px solid var(--star); }
+#prova .pv-card img { display: block; width: calc(100% + 2.2rem); max-width: none; height: auto; margin: 0 -1.1rem; border-bottom: 1px solid var(--line); }
+#prova.has-prova .pv-card img { cursor: pointer; }
+#prova .pv-card h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 1rem 0 0.8rem; }
+#prova .pv-yours { font: 600 0.9375rem/1.2 var(--body); letter-spacing: 0; color: var(--star); }
+#prova .pv-do { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+
+/* both lines lie in the same place, so nothing moves when the names come */
+#prova .pv-who { display: grid; align-items: center; }
+#prova .pv-who p { grid-area: 1 / 1; margin: 0; }
+#prova .pv-wait { color: var(--muted); }
+#prova .pv-name b { font: 700 1.05rem/1.25 var(--display); letter-spacing: -0.01em; margin-right: 0.3rem; }
+#prova .pv-name a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 0.3rem; }
+#prova .pv-for:not(.is-shown) .pv-name, #prova .is-shown .pv-wait { visibility: hidden; }
+
+#prova .pv-end { display: grid; justify-items: start; gap: 0.8rem; margin-top: 1.5rem; }
+#prova .pv-said { margin: 0; font-weight: 600; }
+#prova .pv-said:empty { display: none; }
+#prova .pv-key { width: 100%; }
+
+/* Buttons that need prova.js: gone without scripts, and with scripts their place is kept until it runs (as [data-copy] in index.html). */
+@media (scripting: none) { #prova .pv-do, #prova [data-show], #prova .pv-who { display: none; } }
+@media (scripting: enabled) { #prova:not(.has-prova) :is(.pv-do, [data-show], .pv-who) { visibility: hidden; } #prova:not(.has-prova) .pv-name { visibility: hidden; } }
+#prova.has-prova .pv-key { display: none; }
+
+#prova .pv-read { max-width: 46rem; margin-top: 2.5rem; color: var(--muted); }
+#prova .pv-read p { margin: 0 0 0.8rem; }
+#prova .pv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.pv-dialog { width: calc(100vw - 2rem); max-width: none; height: calc(100dvh - 2rem); max-height: none; padding: 0; background: var(--sheet); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pv-dialog[open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+.pv-dialog::backdrop { background: rgb(5 7 13 / 0.85); }
+.pv-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.5rem 0.5rem 1rem; border-bottom: 1px solid var(--line); }
+.sec .pv-bar h3 { margin: 0; }
+.pv-bar .btn { flex: none; }
+.pv-dialog iframe { grid-area: 2 / 1; width: 100%; height: 100%; border: 0; background: #fff; }
+.pv-load { grid-area: 2 / 1; margin: 0; padding: 1rem; color: var(--muted); }
+html:has(.pv-dialog[open]) { overflow: hidden; } /* the page behind stays put when the open one is scrolled to its end */
+@media (max-width: 700px) { .pv-dialog { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; } }
+
+@media print {
+  #prova .pv-for { display: block; }
+  #prova :is(.pv-tasks, .pv-do, [data-show], .pv-wait) { display: none; }
+  #prova .pv-who { display: grid; }
+  #prova .pv-for .pv-who .pv-name { visibility: visible; }
+  #prova .pv-card { break-inside: avoid; }
+}

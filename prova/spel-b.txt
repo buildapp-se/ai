@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src data:; media-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><script src="prova/lank.js?v=0c9957c49a"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stjärnfångaren</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: #040714;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #spelram {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background: radial-gradient(circle at 50% 30%, #10193b 0%, #050817 70%, #03050e 100%);
+    }
+
+    #spelyta {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      height: 100%;
+      overflow: hidden;
+      touch-action: none;
+      background: #070c22;
+      box-shadow: 0 0 70px rgba(2, 6, 23, 0.95);
+    }
+
+    @media (min-width: 741px) {
+      #spelyta {
+        border-left: 1px solid rgba(148, 163, 184, 0.16);
+        border-right: 1px solid rgba(148, 163, 184, 0.16);
+      }
+    }
+
+    #duk {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    #topp-panel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding:
+        calc(10px + env(safe-area-inset-top, 0px))
+        calc(10px + env(safe-area-inset-right, 0px))
+        6px
+        calc(10px + env(safe-area-inset-left, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .hud-rad {
+      display: grid;
+      grid-template-columns: 1.25fr 0.8fr 0.9fr auto;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .hud-kort {
+      background: rgba(8, 14, 34, 0.72);
+      border: 1px solid rgba(186, 230, 253, 0.18);
+      border-radius: 13px;
+      padding: 5px 9px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .hud-etikett {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      line-height: 1.1;
+    }
+
+    .hud-varde {
+      font-size: clamp(0.98rem, 3.3vw, 1.22rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+      line-height: 1.25;
+      white-space: nowrap;
+      transition: transform 0.14s ease, color 0.18s ease;
+    }
+
+    .hud-varde.puls {
+      transform: scale(1.14);
+      color: #fde047;
+    }
+
+    .hud-varde.svit-aktiv {
+      color: #fde047;
+    }
+
+    .hud-varde.svit-hog {
+      color: #67e8f9;
+    }
+
+    .hud-varde.tid-varning {
+      color: #fda4af;
+      animation: tidPuls 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes tidPuls {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .liv-rad {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      height: 1.25rem;
+    }
+
+    .liv-hjarta {
+      width: 17px;
+      height: 17px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .liv-hjarta.aktiv {
+      color: #fb7185;
+      filter: drop-shadow(0 0 5px rgba(251, 113, 133, 0.55));
+    }
+
+    .liv-hjarta.forlorad {
+      color: rgba(148, 163, 184, 0.28);
+      transform: scale(0.84);
+    }
+
+    #magnet-rad {
+      align-self: center;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 27, 94, 0.78);
+      border: 1px solid rgba(216, 180, 254, 0.42);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #f3e8ff;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.28);
+    }
+
+    .magnet-stapel-ram {
+      width: 64px;
+      height: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #magnet-stapel {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #c084fc, #34d399);
+      border-radius: 999px;
+      transform-origin: left center;
+    }
+
+    .vy-lager {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        calc(16px + env(safe-area-inset-top, 0px))
+        calc(16px + env(safe-area-inset-right, 0px))
+        calc(16px + env(safe-area-inset-bottom, 0px))
+        calc(16px + env(safe-area-inset-left, 0px));
+      background: rgba(4, 8, 22, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .kort {
+      width: 100%;
+      max-width: 410px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background: linear-gradient(165deg, rgba(16, 26, 58, 0.95), rgba(9, 14, 34, 0.97));
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      border-radius: 22px;
+      padding: clamp(18px, 4.5vw, 26px);
+      box-shadow:
+        0 22px 50px rgba(2, 6, 23, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+    }
+
+    .kort-ikon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 8px;
+      display: block;
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.55));
+    }
+
+    .rubrik {
+      font-size: clamp(1.5rem, 5.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fef9c3;
+      margin-bottom: 6px;
+    }
+
+    .ingress {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .forklaring {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      background: rgba(6, 11, 28, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .forklaring-rad {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.3;
+    }
+
+    .liten-ikon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .styr-tips {
+      font-size: 0.8rem;
+      color: #93c5fd;
+      margin-bottom: 15px;
+      line-height: 1.35;
+    }
+
+    .omdome-bricka {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fde047;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .slut-poang-ruta {
+      background: rgba(6, 11, 28, 0.68);
+      border: 1px solid rgba(250, 204, 21, 0.26);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .slut-poang-etikett {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+    }
+
+    #slut-poang {
+      font-size: clamp(2.1rem, 8vw, 2.75rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #fef08a;
+      line-height: 1.1;
+      margin-top: 2px;
+      text-shadow: 0 0 22px rgba(250, 204, 21, 0.35);
+    }
+
+    .stat-rutnat {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-ruta {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+
+    .stat-varde {
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .stat-namn {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .huvudknapp {
+      appearance: none;
+      border: none;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow:
+        0 8px 22px rgba(245, 158, 11, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .huvudknapp:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .huvudknapp:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .huvudknapp:focus-visible {
+      outline: 3px solid #fef9c3;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="spelram">
+    <main id="spelyta" aria-label="Spelyta för Stjärnfångaren">
+      <canvas id="duk"></canvas>
+
+      <header id="topp-panel">
+        <div class="hud-rad">
+          <div class="hud-kort">
+            <span class="hud-etikett">Poäng</span>
+            <span id="poang-varde" class="hud-varde" aria-live="polite">0</span>
+          </div>
+          <div class="hud-kort">
+            <span class="hud-etikett">Svit</span>
+            <span id="svit-varde" class="hud-varde">×1</span>
+          </div>
+          <div class="hud-kort">
+            <span class="hud-etikett">Tid</span>
+            <span id="tid-varde" class="hud-varde">60 s</span>
+          </div>
+          <div class="hud-kort">
+            <span class="hud-etikett">Liv</span>
+            <div id="liv-lista" class="liv-rad" role="img" aria-label="3 av 3 liv kvar">
+              <svg class="liv-hjarta aktiv" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <svg class="liv-hjarta aktiv" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <svg class="liv-hjarta aktiv" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="magnet-rad" hidden>
+          <span>Stjärnmagnet</span>
+          <div class="magnet-stapel-ram">
+            <div id="magnet-stapel"></div>
+          </div>
+        </div>
+      </header>
+
+      <section id="start-vy" class="vy-lager" aria-labelledby="start-rubrik">
+        <div class="kort">
+          <svg class="kort-ikon" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#fde047" d="M24 3l6.1 12.8 14.1 1.9-10.3 9.8 2.6 14-12.5-6.8-12.5 6.8 2.6-14L3.8 17.7l14.1-1.9z"/>
+            <circle cx="24" cy="24" r="6" fill="#fffbeb" opacity="0.8"/>
+          </svg>
+          <h1 id="start-rubrik" class="rubrik">Stjärnfångaren</h1>
+          <p class="ingress">
+            Fånga så många fallande stjärnor du hinner på en minut! Håll sviten vid liv för mångdubbla poäng.
+          </p>
+
+          <div class="forklaring">
+            <div class="forklaring-rad">
+              <svg class="liten-ikon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#facc15" d="M12 2l2.9 6.1 6.7.9-4.9 4.7 1.2 6.7L12 17.2 6.1 20.4l1.2-6.7-4.9-4.7 6.7-.9z"/>
+              </svg>
+              <span><strong>Guldstjärnor och stjärnskott</strong> ger poäng och bygger svit (upp till ×5).</span>
+            </div>
+            <div class="forklaring-rad">
+              <svg class="liten-ikon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+                <path fill="#e879f9" d="M12 4.5l2.1 5.4 5.4 2.1-5.4 2.1-2.1 5.4-2.1-5.4-5.4-2.1 5.4-2.1z"/>
+              </svg>
+              <span><strong>Lila magnetstjärnor</strong> drar stjärnor till korgen i 5 sekunder.</span>
+            </div>
+            <div class="forklaring-rad">
+              <svg class="liten-ikon" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon fill="#3f1d2b" stroke="#fb7185" stroke-width="1.8" points="12,2.5 18.5,5 21,11.5 18,18.5 11.5,21 5,18 2.8,11 6,5.2"/>
+                <circle cx="10" cy="10" r="2" fill="#f97316"/>
+              </svg>
+              <span><strong>Undvik glödande meteorer</strong> – en träff kostar ett liv och bryter sviten.</span>
+            </div>
+          </div>
+
+          <p class="styr-tips">Styr med finger, mus eller piltangenter / A och D</p>
+          <button id="start-knapp" type="button" class="huvudknapp">Starta spelet</button>
+        </div>
+      </section>
+
+      <section id="slut-vy" class="vy-lager" aria-labelledby="slut-rubrik" hidden>
+        <div class="kort">
+          <span id="slut-omdome" class="omdome-bricka">Stjärnjägare</span>
+          <h2 id="slut-rubrik" class="rubrik">Tiden är ute!</h2>
+          <p id="slut-beskrivning" class="ingress">Snyggt fångat under kvällshimlen!</p>
+
+          <div class="slut-poang-ruta">
+            <div class="slut-poang-etikett">Slutpoäng</div>
+            <div id="slut-poang">0</div>
+          </div>
+
+          <div class="stat-rutnat">
+            <div class="stat-ruta">
+              <div id="slut-fangade" class="stat-varde">0</div>
+              <div class="stat-namn">Fångade</div>
+            </div>
+            <div class="stat-ruta">
+              <div id="slut-svit" class="stat-varde">0</div>
+              <div class="stat-namn">Bästa svit</div>
+            </div>
+            <div class="stat-ruta">
+              <div id="slut-stjarnskott" class="stat-varde">0</div>
+              <div class="stat-namn">Stjärnskott</div>
+            </div>
+          </div>
+
+          <button id="borja-om-knapp" type="button" class="huvudknapp">Börja om</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="prova/spel-b.js?v=0e77affd4a"></script>
+</body>
+</html>

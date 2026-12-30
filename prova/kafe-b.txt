@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src data:; media-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><script src="prova/lank.js?v=0c9957c49a"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafé Norrsken i Umeå – kaffe, nybakat och soppa</title>
+<meta name="description" content="Kafé Norrsken i Umeå. Kokkaffe med kaffeost, nybakade bullar och varm soppa. Se menyn och öppettiderna.">
+<meta name="theme-color" content="#14213f">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --natt: #14213f;
+    --natt-djup: #0d1730;
+    --snö: #eef4f6;
+    --vit: #fbfdfd;
+    --dis: #4a5a78;
+    --linje: #c8d6de;
+    --hjortron: #f4a63a;
+    --hjortron-ljus: #ffc56b;
+    --sken: #5fe0b0;
+    --rubrik: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Nimbus Sans Narrow", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif;
+    --text: Seravek, "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    --kant: clamp(1.25rem, 5vw, 4.5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--snö);
+    color: var(--natt);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+
+  h1, h2, h3 {
+    font-family: var(--rubrik);
+    font-weight: 700;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  h2 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); letter-spacing: -0.01em; }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--sken);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  main :is(.meny, .om) :focus-visible { outline-color: var(--natt); }
+
+  .hoppa {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 10;
+    padding: .7rem 1.1rem;
+    background: var(--hjortron);
+    color: var(--natt);
+    border-radius: 6px;
+  }
+  .hoppa:focus { top: 1rem; }
+
+  .ram {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: var(--kant);
+  }
+
+  /* Toppen */
+  .topp {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: min(100vh, 56rem);
+    min-height: min(100svh, 56rem);
+    background: linear-gradient(#0d1730 0%, #16284f 52%, #2c4777 80%);
+    color: var(--vit);
+  }
+
+  .scen {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .scen-puls { opacity: .55; }
+
+  .huvud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem 2rem;
+    padding-block: 1.1rem;
+  }
+
+  .namn {
+    font-family: var(--rubrik);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .huvud ul { display: flex; gap: 1.4rem; }
+
+  .huvud nav a {
+    display: inline-block;
+    padding-block: .65rem;
+    text-decoration: none;
+    text-underline-offset: .35em;
+    text-decoration-thickness: 2px;
+  }
+  .huvud nav a:hover { text-decoration-line: underline; text-decoration-color: var(--hjortron); }
+
+  .budskap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 1.75rem;
+    padding-bottom: 20.5rem;
+  }
+
+  .budskap h1 {
+    font-size: clamp(3rem, 14.5vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .budskap h1 span { display: block; }
+  .budskap h1 span + span { color: var(--hjortron-ljus); }
+
+  .budskap p { max-width: 27rem; margin-top: 1.1rem; font-size: 1.125rem; }
+
+  .budskap .status {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .status[hidden] { display: none; }
+
+  .status::before {
+    content: "";
+    flex: none;
+    width: .7rem;
+    height: .7rem;
+    border: 2px solid #b9c7dc;
+    border-radius: 50%;
+  }
+  .status.oppet::before {
+    border-color: var(--sken);
+    background: var(--sken);
+    box-shadow: 0 0 12px var(--sken);
+  }
+
+  .knappar { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+  .knapp {
+    padding: .75rem 1.4rem;
+    border: 2px solid var(--hjortron);
+    border-radius: 8px;
+    background: var(--hjortron);
+    color: var(--natt);
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color .15s, border-color .15s;
+  }
+  .knapp:hover { background: var(--hjortron-ljus); border-color: var(--hjortron-ljus); }
+
+  .knapp.tunn { background: rgba(13, 23, 48, .55); border-color: #b9c7dc; color: var(--vit); }
+  .knapp.tunn:hover { background: var(--natt-djup); border-color: var(--vit); }
+
+  @media (min-width: 860px) {
+    .budskap { justify-content: center; padding-top: 1rem; padding-bottom: 10rem; }
+    .budskap h1 { font-size: clamp(3.8rem, 7vw, 6.4rem); }
+    .budskap p { font-size: 1.25rem; }
+    .budskap p:not(.status) { max-width: 28rem; }
+  }
+
+  /* Menyn */
+  .meny { padding-block: clamp(4rem, 9vw, 7.5rem); }
+
+  .ingress { max-width: 36rem; margin-top: 1rem; font-size: 1.125rem; color: var(--dis); }
+
+  .grupper {
+    display: grid;
+    gap: 3rem clamp(2rem, 4.5vw, 4.5rem);
+    margin-top: clamp(2.25rem, 5vw, 3.75rem);
+  }
+
+  .grupper h3 {
+    padding-bottom: .8rem;
+    border-bottom: 3px solid var(--natt);
+    font-size: 1.55rem;
+  }
+
+  .grupper li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1.25rem;
+    padding-block: .9rem;
+    border-bottom: 1px solid var(--linje);
+  }
+
+  .ratt { font-weight: 650; font-size: 1.125rem; line-height: 1.4; }
+
+  .pris {
+    font-family: var(--rubrik);
+    font-size: 1.2rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .om-ratt { grid-column: 1; color: var(--dis); font-size: 1rem; line-height: 1.45; }
+
+  .allergi { margin-top: 2.25rem; }
+
+  @media (min-width: 640px) and (max-width: 979px) {
+    .grupper { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 980px) {
+    .grupper { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* Om stället */
+  .om { background: var(--hjortron); padding-block: clamp(3.75rem, 8vw, 6.5rem); }
+
+  .om .ram { display: grid; gap: 2.5rem; align-items: center; }
+
+  .om p { max-width: 35rem; margin-top: 1.25rem; font-size: clamp(1.125rem, 1.7vw, 1.3rem); }
+
+  .vantar { display: block; width: min(100%, 17rem); height: auto; }
+
+  @media (min-width: 860px) {
+    .om .ram { grid-template-columns: 1.5fr 1fr; gap: 4rem; }
+    .vantar { width: min(100%, 25rem); justify-self: end; }
+  }
+
+  /* Öppettider */
+  .tider {
+    padding-block: clamp(4rem, 9vw, 7rem) clamp(3.5rem, 7vw, 5.5rem);
+    background: var(--natt);
+    color: var(--vit);
+  }
+  .tider .ingress { color: #c3cfe2; }
+
+  .vecka { margin-top: clamp(2rem, 5vw, 3.25rem); }
+
+  .vecka li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .5rem 1.5rem;
+    padding-block: .8rem;
+  }
+
+  .dag { font-size: 1.125rem; }
+
+  .klocka {
+    font-family: var(--rubrik);
+    font-size: 1.2rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Skalan går från klockan 7 till klockan 20 */
+  .skala {
+    position: relative;
+    grid-column: 1 / -1;
+    height: .8rem;
+    border-radius: 99px;
+    background: #24365f;
+  }
+
+  .ljus {
+    position: absolute;
+    inset-block: 0;
+    left: calc((var(--fran) - 7) / 13 * 100%);
+    width: calc((var(--till) - var(--fran)) / 13 * 100%);
+    border-radius: 99px;
+    background: var(--hjortron);
+  }
+
+  .idag .dag, .idag .klocka { font-weight: 700; color: var(--hjortron-ljus); }
+  .idag .ljus { background: var(--hjortron-ljus); box-shadow: 0 0 22px rgba(255, 197, 107, .5); }
+
+  .nu {
+    position: absolute;
+    top: -.35rem;
+    bottom: -.35rem;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--vit);
+    box-shadow: 0 0 0 3px var(--natt);
+  }
+
+  .solen { margin-top: .6rem; border-top: 1px solid #34487a; color: #c3cfe2; }
+  .vecka .solen { padding-top: 1.4rem; }
+  .solen .ljus { background: #9db9e6; }
+
+  @media (min-width: 760px) {
+    .vecka li { grid-template-columns: 13rem 1fr 8.5rem; padding-block: .7rem; }
+    .skala { grid-column: 2; grid-row: 1; height: 1.1rem; }
+    .klocka { grid-column: 3; text-align: right; }
+  }
+
+  /* Foten */
+  .fot { background: var(--natt-djup); color: #c3cfe2; padding-block: 2.25rem; }
+  .fot .ram { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; }
+  .fot strong { font-family: var(--rubrik); font-size: 1.25rem; color: var(--vit); }
+  .fot a { display: inline-block; padding-block: .5rem; text-underline-offset: .3em; }
+  .fot a:hover { color: var(--vit); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .scen-puls { animation: puls 9s ease-in-out infinite alternate; will-change: opacity; }
+    @keyframes puls { from { opacity: .12; } to { opacity: .95; } }
+  }
+</style>
+</head>
+<body>
+<a class="hoppa" href="#innehall">Hoppa till innehållet</a>
+
+<header class="topp">
+  <!-- Himlen: ångan från koppen blir norrsken -->
+  <svg class="scen" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="skenfarg" gradientUnits="userSpaceOnUse" x1="0" y1="640" x2="0" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".8"/>
+        <stop offset=".2" stop-color="#b9f5df" stop-opacity=".62"/>
+        <stop offset=".48" stop-color="#3fbf95" stop-opacity=".56"/>
+        <stop offset=".78" stop-color="#5b62b8" stop-opacity=".4"/>
+        <stop offset="1" stop-color="#7a4fa3" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="kantfarg" gradientUnits="userSpaceOnUse" x1="0" y1="640" x2="0" y2="160">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+        <stop offset=".5" stop-color="#8df0cb" stop-opacity=".75"/>
+        <stop offset="1" stop-color="#46c79c" stop-opacity=".45"/>
+      </linearGradient>
+      <linearGradient id="stralar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="130" y2="0" spreadMethod="repeat">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".22" stop-color="#8a8a8a"/>
+        <stop offset=".4" stop-color="#e6e6e6"/>
+        <stop offset=".63" stop-color="#707070"/>
+        <stop offset=".8" stop-color="#c4c4c4"/>
+        <stop offset="1" stop-color="#ffffff"/>
+      </linearGradient>
+      <mask id="stralmask" maskUnits="userSpaceOnUse" x="-80" y="-80" width="1600" height="1060">
+        <rect x="-80" y="-80" width="1600" height="1060" fill="url(#stralar)"/>
+      </mask>
+      <filter id="mjuk" filterUnits="userSpaceOnUse" x="-80" y="-80" width="1600" height="1060">
+        <feGaussianBlur stdDeviation="13"/>
+      </filter>
+      <filter id="mjukare" filterUnits="userSpaceOnUse" x="-80" y="-80" width="1600" height="1060">
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+    </defs>
+
+    <g fill="#e8f0ff">
+      <circle cx="90" cy="330" r="1.8"/><circle cx="210" cy="410" r="1.3"/><circle cx="330" cy="120" r="1.6"/>
+      <circle cx="470" cy="520" r="1.5"/><circle cx="560" cy="380" r="2"/><circle cx="690" cy="470" r="1.4"/>
+      <circle cx="800" cy="390" r="1.8"/><circle cx="880" cy="540" r="1.3"/><circle cx="960" cy="420" r="2.1"/>
+      <circle cx="1030" cy="510" r="1.4"/><circle cx="1085" cy="585" r="1.6"/><circle cx="1320" cy="180" r="2"/>
+      <circle cx="1385" cy="290" r="1.5"/><circle cx="1340" cy="410" r="1.8"/><circle cx="1405" cy="500" r="1.4"/>
+      <circle cx="1310" cy="560" r="1.6"/><circle cx="1290" cy="90" r="1.4"/><circle cx="1410" cy="110" r="1.7"/>
+    </g>
+
+    <g mask="url(#stralmask)">
+      <path filter="url(#mjuk)" fill="url(#skenfarg)" d="M1158 645C1140 575 1212 535 1202 470C1192 410 1110 400 1090 340C1060 250 900 330 760 270C600 200 420 300 -60 180L-60 -20C300 60 560 -40 760 40C960 110 1120 60 1190 200C1230 290 1290 380 1275 470C1262 550 1196 570 1202 645Z"/>
+    </g>
+    <path filter="url(#mjukare)" fill="none" stroke="url(#kantfarg)" stroke-width="11" stroke-linecap="round" d="M1180 645C1160 570 1226 535 1214 468C1202 402 1120 392 1098 336C1066 250 900 326 760 266C600 196 420 296 -60 176"/>
+  </svg>
+
+  <svg class="scen scen-puls" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    <g mask="url(#stralmask)">
+      <path filter="url(#mjuk)" fill="url(#skenfarg)" d="M1172 645C1170 590 1240 560 1238 490C1236 420 1180 390 1200 320C1220 240 1330 250 1500 200L1500 20C1380 60 1240 40 1160 130C1090 210 1130 330 1170 400C1210 470 1150 560 1172 645Z"/>
+      <path filter="url(#mjuk)" fill="url(#skenfarg)" opacity=".6" d="M1100 330C960 390 820 300 640 350C480 390 300 330 120 400L120 210C320 170 480 240 640 180C820 120 980 220 1100 200Z"/>
+    </g>
+  </svg>
+
+  <!-- Förgrunden: älven, bordet, koppen och bullen -->
+  <svg class="scen" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="gran" d="M0 -74L13 -44H7L21 -20H12L27 6H-27L-12 -20H-21L-7 -44H-13Z"/>
+    </defs>
+    <path fill="#0e1a35" d="M0 684C240 664 520 694 820 674C1060 660 1260 680 1440 666V730H0Z"/>
+    <g fill="#0e1a35">
+      <use href="#gran" x="40" y="684"/><use href="#gran" x="84" y="690"/><use href="#gran" x="150" y="682"/>
+      <use href="#gran" x="236" y="686"/><use href="#gran" x="276" y="680"/><use href="#gran" x="372" y="688"/>
+      <use href="#gran" x="452" y="688"/><use href="#gran" x="490" y="682"/><use href="#gran" x="604" y="690"/>
+      <use href="#gran" x="700" y="684"/><use href="#gran" x="738" y="690"/><use href="#gran" x="850" y="680"/>
+      <use href="#gran" x="946" y="684"/><use href="#gran" x="984" y="676"/><use href="#gran" x="1032" y="684"/>
+      <use href="#gran" x="1300" y="682"/><use href="#gran" x="1338" y="674"/><use href="#gran" x="1420" y="680"/>
+    </g>
+    <path fill="#0e1a35" d="M880 698V672L902 656L924 672V698ZM1362 698V670L1382 655L1402 670V698Z"/>
+    <g fill="#ffc56b">
+      <rect x="890" y="676" width="8" height="10"/><rect x="906" y="676" width="8" height="10"/>
+      <rect x="1378" y="674" width="8" height="10"/>
+    </g>
+    <rect y="712" width="1440" height="70" fill="#213b68"/>
+    <g fill="none" stroke-linecap="round" stroke-width="3">
+      <path stroke="#5fe0b0" stroke-opacity=".42" d="M560 730H690M740 742H900M960 728H1070M1290 734H1370M330 744H450M100 732H210M820 756H960M1010 750H1062M1310 752H1420"/>
+      <path stroke="#ffc56b" stroke-opacity=".6" d="M888 722H918M894 733H912M1372 722H1394"/>
+    </g>
+
+    <rect y="770" width="1440" height="130" fill="#a85f2e"/>
+    <rect y="770" width="1440" height="7" fill="#d98a48"/>
+    <path fill="none" stroke="#8d4d24" stroke-width="3" stroke-linecap="round" d="M0 858H380M440 870H900M960 862H1440M120 806H520M600 816H960"/>
+
+    <ellipse cx="1184" cy="812" rx="118" ry="13" fill="#6d3819" opacity=".6"/>
+    <ellipse cx="1180" cy="801" rx="104" ry="14" fill="#cbd9e0"/>
+    <ellipse cx="1180" cy="798" rx="104" ry="13" fill="#eef4f6"/>
+    <path fill="none" stroke="#dde7ec" stroke-width="15" stroke-linecap="round" d="M1102 666C1050 652 1052 738 1120 738"/>
+    <path fill="#fbfdfd" d="M1095 640H1265C1265 728 1242 784 1216 797H1144C1118 784 1095 728 1095 640Z"/>
+    <path fill="#d5e1e7" d="M1265 640C1265 728 1242 784 1216 797H1188C1222 780 1238 720 1238 640Z"/>
+    <path fill="none" stroke="#2b8f73" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" d="M1103 700L1122 684L1141 702L1160 684L1180 702L1200 684L1219 702L1238 684L1256 700"/>
+    <ellipse cx="1180" cy="640" rx="85" ry="17" fill="#e4edf1"/>
+    <ellipse cx="1180" cy="642" rx="75" ry="12.5" fill="#4a2818"/>
+    <path fill="none" stroke="#8a5636" stroke-width="3" stroke-linecap="round" d="M1128 641C1150 634 1184 634 1204 638"/>
+
+    <ellipse cx="1354" cy="834" rx="74" ry="10" fill="#6d3819" opacity=".6"/>
+    <ellipse cx="1350" cy="825" rx="68" ry="12" fill="#cbd9e0"/>
+    <ellipse cx="1350" cy="822" rx="68" ry="11" fill="#eef4f6"/>
+    <path fill="#d58a42" d="M1298 818C1288 772 1318 750 1350 750C1384 750 1412 772 1402 818C1384 827 1316 827 1298 818Z"/>
+    <g fill="none" stroke="#7d4320" stroke-width="6" stroke-linecap="round">
+      <path d="M1303 796C1312 762 1388 758 1398 796"/>
+      <path d="M1319 808C1325 778 1375 776 1382 808"/>
+      <path d="M1337 811C1340 794 1360 794 1364 811"/>
+    </g>
+    <g fill="#fbfdfd">
+      <rect x="1322" y="762" width="7" height="6" rx="1.5"/><rect x="1346" y="754" width="7" height="6" rx="1.5"/>
+      <rect x="1372" y="763" width="7" height="6" rx="1.5"/><rect x="1334" y="774" width="6" height="6" rx="1.5"/>
+      <rect x="1360" y="775" width="7" height="6" rx="1.5"/><rect x="1309" y="782" width="6" height="6" rx="1.5"/>
+      <rect x="1386" y="782" width="6" height="6" rx="1.5"/><rect x="1348" y="790" width="6" height="6" rx="1.5"/>
+    </g>
+  </svg>
+
+  <div class="ram huvud">
+    <span class="namn">Kafé Norrsken</span>
+    <nav aria-label="Huvudmeny">
+      <ul>
+        <li><a href="#meny">Meny</a></li>
+        <li><a href="#om">Om oss</a></li>
+        <li><a href="#tider">Öppettider</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="ram budskap">
+    <h1><span>Mörkt ute.</span> <span>Nybakat inne.</span></h1>
+    <p>I december går solen ner före två i Umeå. Då tänder vi lamporna, häller upp kaffet och ställer fram bullarna.</p>
+    <p class="status" id="status" hidden></p>
+    <div class="knappar">
+      <a class="knapp" href="#meny">Se menyn</a>
+      <a class="knapp tunn" href="#tider">Öppettider</a>
+    </div>
+  </div>
+</header>
+
+<main id="innehall">
+  <section class="meny" id="meny" aria-labelledby="meny-rubrik">
+    <div class="ram">
+      <h2 id="meny-rubrik">Något varmt, något sött, något som mättar</h2>
+      <p class="ingress">Menyn är kort så att vi hinner göra allt ordentligt. Är det första gången du är här? Ta kokkaffet med kaffeost.</p>
+
+      <div class="grupper">
+        <section aria-labelledby="dricka">
+          <h3 id="dricka">Varmt i koppen</h3>
+          <ul>
+            <li><span class="ratt">Bryggkaffe</span><span class="pris">38&nbsp;kr</span><span class="om-ratt">Påtår ingår</span></li>
+            <li><span class="ratt">Kokkaffe med kaffeost</span><span class="pris">62&nbsp;kr</span><span class="om-ratt">Osten läggs i koppen och äts med sked</span></li>
+            <li><span class="ratt">Cappuccino</span><span class="pris">48&nbsp;kr</span><span class="om-ratt">Med mjölk eller havredryck</span></li>
+            <li><span class="ratt">Te i kanna</span><span class="pris">42&nbsp;kr</span><span class="om-ratt">Svart, grönt eller rooibos</span></li>
+            <li><span class="ratt">Varm choklad</span><span class="pris">52&nbsp;kr</span><span class="om-ratt">Med ett berg av vispgrädde</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="ugnen">
+          <h3 id="ugnen">Från ugnen</h3>
+          <ul>
+            <li><span class="ratt">Kanelbulle</span><span class="pris">36&nbsp;kr</span><span class="om-ratt">Mycket smör, mycket pärlsocker</span></li>
+            <li><span class="ratt">Kardemummabulle</span><span class="pris">38&nbsp;kr</span><span class="om-ratt">Med grovstött kardemumma</span></li>
+            <li><span class="ratt">Hjortronpaj</span><span class="pris">64&nbsp;kr</span><span class="om-ratt">Serveras ljummen med vaniljsås</span></li>
+            <li><span class="ratt">Kladdkaka</span><span class="pris">52&nbsp;kr</span><span class="om-ratt">Seg kant, kladdig mitt, vispad grädde</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="matigt">
+          <h3 id="matigt">När magen kurrar</h3>
+          <ul>
+            <li><span class="ratt">Havregrynsgröt</span><span class="pris">58&nbsp;kr</span><span class="om-ratt">Med lingonsylt och mjölk</span></li>
+            <li><span class="ratt">Dagens soppa</span><span class="pris">109&nbsp;kr</span><span class="om-ratt">Alltid vegetarisk, med bröd och vispat smör</span></li>
+            <li><span class="ratt">Västerbottensostpaj</span><span class="pris">118&nbsp;kr</span><span class="om-ratt">Med grönsallad och picklad rödlök</span></li>
+            <li><span class="ratt">Mjukkaka med rökt ren</span><span class="pris">98&nbsp;kr</span><span class="om-ratt">Med pepparrotskräm och rårörda lingon</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="allergi">Har du en allergi? Fråga oss i kassan, så berättar vi vad som ingår.</p>
+    </div>
+  </section>
+
+  <section class="om" id="om" aria-labelledby="om-rubrik">
+    <div class="ram">
+      <div>
+        <h2 id="om-rubrik">Stanna tills fingrarna har tinat</h2>
+        <p>Kafé Norrsken är ett litet kafé i Umeå för dig som vill komma in från kylan en stund. Vi bakar på morgonen, brygger kaffe hela dagen och har alltid en soppa på spisen.</p>
+        <p>Ta med en bok, en vän eller bara dig själv. Häng jackan över stolen och sitt kvar så länge du vill. Och syns det norrsken på himlen säger vi till, så går vi ut och tittar tillsammans.</p>
+      </div>
+      <svg class="vantar" viewBox="0 0 420 330" role="img" aria-label="Ett par stickade vantar som hänger på tork">
+        <path d="M0 34C130 58 290 58 420 34" fill="none" stroke="#14213f" stroke-width="5"/>
+        <g id="vante">
+          <path fill="#14213f" d="M48 100H152V160C166 138 200 140 202 166C204 194 164 214 152 236V244C152 316 48 316 48 244Z"/>
+          <rect x="40" y="62" width="120" height="48" rx="12" fill="#fbfdfd"/>
+          <path fill="none" stroke="#c8d6de" stroke-width="4" stroke-linecap="round" d="M60 72V100M80 72V100M100 72V100M120 72V100M140 72V100"/>
+          <path fill="none" stroke="#5fe0b0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M58 138L72 126L86 138L100 126L114 138L128 126L142 138"/>
+          <path fill="none" stroke="#fbfdfd" stroke-width="7" stroke-linecap="round" d="M100 168V240M69 186L131 222M131 186L69 222"/>
+          <path fill="none" stroke="#f4a63a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M66 262L83 252L100 264L117 252L134 262"/>
+          <rect x="92" y="34" width="16" height="44" rx="5" fill="#a85f2e"/>
+        </g>
+        <use href="#vante" transform="translate(420 0) scale(-1 1)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="tider" id="tider" aria-labelledby="tider-rubrik">
+    <div class="ram">
+      <h2 id="tider-rubrik">Öppet längre än solen</h2>
+      <p class="ingress">Vi har öppet alla dagar i veckan. Längst ner ser du hur länge solen är uppe när det är som mörkast.</p>
+
+      <ul class="vecka" id="vecka">
+        <li data-dag="Mon" style="--fran:7.5;--till:18"><span class="dag">Måndag</span><span class="klocka">07.30–18.00</span><span class="skala" aria-hidden="true"><span class="ljus"></span></span></li>
+        <li data-dag="Tue" style="--fran:7.5;--till:18"><span class="dag">Tisdag</span><span class="klocka">07.30–18.00</span><span class="skala" aria-hidden="true"><span class="ljus"></span></span></li>
+        <li data-dag="Wed" style="--fran:7.5;--till:18"><span class="dag">Onsdag</span><span class="klocka">07.30–18.00</span><span class="skala" aria-hidden="true"><span class="ljus"></span></span></li>
+        <li data-dag="Thu" style="--fran:7.5;--till:18"><span class="dag">Torsdag</span><span class="klocka">07.30–18.00</span><span class="skala" aria-hidden="true"><span class="ljus"></span></span></li>
+        <li data-dag="Fri" style="--fran:7.5;--till:20"><span class="dag">Fredag</span><span class="klocka">07.30–20.00</span><span class="skala" aria-hidden="true"><span class="ljus"></span></span></li>
+        <li data-dag="Sat" style="--fran:10;--till:18"><span class="dag">Lördag</span><span class="klocka">10.00–18.00</span><span class="skala" aria-hidden="true"><span class="ljus"></span></span></li>
+        <li data-dag="Sun" style="--fran:10;--till:16"><span class="dag">Söndag</span><span class="klocka">10.00–16.00</span><span class="skala" aria-hidden="true"><span class="ljus"></span></span></li>
+        <li class="solen" style="--fran:9.5;--till:13.75"><span class="dag">Solen i slutet av december</span><span class="klocka">ca 09.30–13.45</span><span class="skala" aria-hidden="true"><span class="ljus"></span></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="fot">
+  <div class="ram">
+    <p><strong>Kafé Norrsken</strong><br>Välkommen in i värmen i Umeå.</p>
+    <a href="#meny">Titta på menyn igen</a>
+  </div>
+</footer>
+
+<script src="prova/kafe-b.js?v=0e1cef91fd"></script>
+</body>
+</html>

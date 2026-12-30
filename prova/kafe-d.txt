@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src data:; media-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><script src="prova/lank.js?v=0c9957c49a"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafé Norrsken · Umeå</title>
+  <style>
+    :root {
+      --bg: #f6efe3;
+      --bg-soft: #ede3d1;
+      --surface: #fffcf7;
+      --surface-tint: #f9f3e7;
+      --ink: #18232d;
+      --ink-muted: #4a5864;
+      --border: #dfd2bc;
+      --border-strong: #c8b699;
+      --accent: #983f1a;
+      --accent-soft: #f5e3d6;
+      --aurora: #166253;
+      --aurora-soft: #dff1ec;
+      --gold: #c9852e;
+      --shadow: 0 18px 42px -18px rgba(24, 35, 45, 0.16);
+      --shadow-sm: 0 6px 18px -8px rgba(24, 35, 45, 0.12);
+      --topbar-bg: rgba(246, 239, 227, 0.88);
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    :root[data-theme="kvall"] {
+      --bg: #0c151e;
+      --bg-soft: #12202d;
+      --surface: #162635;
+      --surface-tint: #1b2e40;
+      --ink: #f3ece0;
+      --ink-muted: #b7c4cf;
+      --border: #283d51;
+      --border-strong: #39546d;
+      --accent: #f0a45d;
+      --accent-soft: rgba(240, 164, 93, 0.16);
+      --aurora: #62ebd2;
+      --aurora-soft: rgba(98, 235, 210, 0.14);
+      --gold: #f5be6b;
+      --shadow: 0 22px 48px -18px rgba(2, 8, 14, 0.65);
+      --shadow-sm: 0 8px 22px -8px rgba(2, 8, 14, 0.5);
+      --topbar-bg: rgba(12, 21, 30, 0.88);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(98, 235, 210, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(201, 133, 46, 0.1), transparent 45%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 100;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--surface);
+      text-decoration: none;
+      font-weight: 600;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 2.6rem;
+      height: 2.6rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-city {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--bg-soft);
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-btn:hover,
+    .theme-btn:focus-visible {
+      border-color: var(--accent);
+    }
+
+    .theme-btn svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--aurora-soft);
+      border-color: var(--aurora);
+      color: var(--aurora);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      background: linear-gradient(145deg, #0b1622 0%, #122536 55%, #192f3d 100%);
+      color: #f6efe4;
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 72% 18%, rgba(77, 232, 194, 0.18), transparent 55%),
+        radial-gradient(ellipse at 82% 78%, rgba(242, 166, 84, 0.18), transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.75rem;
+      }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 1.15rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #e9f5f1;
+    }
+
+    .status-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: #55e6be;
+      box-shadow: 0 0 10px rgba(85, 230, 190, 0.8);
+      flex-shrink: 0;
+    }
+
+    .status-dot.is-closed {
+      background: #f2b366;
+      box-shadow: 0 0 8px rgba(242, 179, 102, 0.65);
+    }
+
+    .hero-kicker {
+      margin: 0 0 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8ee8d1;
+    }
+
+    .hero h1 {
+      margin: 0 0 1.1rem;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: #fffaf0;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.75rem;
+      max-width: 34rem;
+      font-size: clamp(1.02rem, 1.5vw, 1.14rem);
+      line-height: 1.65;
+      color: #d7e2ea;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.95rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #e99a49;
+      color: #151e26;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: #f4ac61;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f7f1e6;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .hero-scene-wrap {
+      border-radius: 1.35rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #08121c;
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-scene {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @keyframes auroraDriftOne {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scaleY(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate3d(-14px, 6px, 0) scaleY(1.06);
+        opacity: 1;
+      }
+    }
+
+    @keyframes auroraDriftTwo {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scaleY(1);
+        opacity: 0.72;
+      }
+      50% {
+        transform: translate3d(16px, -7px, 0) scaleY(1.08);
+        opacity: 0.95;
+      }
+    }
+
+    @keyframes starPulse {
+      0%, 100% {
+        opacity: 0.45;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes steamRise {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.65;
+      }
+      50% {
+        transform: translateY(-5px);
+        opacity: 0.95;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .aurora-band-1 {
+        animation: auroraDriftOne 9s ease-in-out infinite;
+        transform-origin: center;
+      }
+      .aurora-band-2 {
+        animation: auroraDriftTwo 12s ease-in-out infinite;
+        transform-origin: center;
+      }
+      .twinkle-star {
+        animation: starPulse 4.5s ease-in-out infinite;
+      }
+      .steam-wisp {
+        animation: steamRise 4s ease-in-out infinite;
+      }
+    }
+
+    /* Sections */
+    .section {
+      margin-top: clamp(3rem, 6vw, 4.75rem);
+      scroll-margin-top: 5.5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--aurora);
+    }
+
+    .section-title {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .section-intro {
+      margin: 0;
+      max-width: 38rem;
+      color: var(--ink-muted);
+      font-size: 1.03rem;
+    }
+
+    /* Om stället */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (min-width: 840px) {
+      .about-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2.5rem;
+      }
+    }
+
+    .about-prose p {
+      margin: 0 0 1.05rem;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .about-prose p:last-child {
+      margin-bottom: 0;
+      color: var(--ink-muted);
+    }
+
+    .still-life-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.35rem;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .still-life-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.9rem;
+      background: var(--surface-tint);
+    }
+
+    .still-life-caption {
+      margin: 0.9rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .pillars {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.15rem;
+      padding: 1.25rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-icon {
+      width: 2.35rem;
+      height: 2.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-icon svg {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Meny */
+    .menu-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.6rem;
+      padding: clamp(1.35rem, 3.5vw, 2.6rem);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 820px) {
+      .menu-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      min-height: 2.5rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn:focus-visible {
+      border-color: var(--accent);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+
+    .pairing-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: 1.1rem;
+      background: var(--surface-tint);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .pairing-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pairing-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 0.25rem;
+    }
+
+    .mood-btn {
+      min-height: 2.25rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mood-btn:hover,
+    .mood-btn:focus-visible {
+      border-color: var(--aurora);
+    }
+
+    .mood-btn[aria-pressed="true"] {
+      background: var(--aurora);
+      border-color: var(--aurora);
+      color: #ffffff;
+    }
+
+    :root[data-theme="kvall"] .mood-btn[aria-pressed="true"] {
+      color: #0b1620;
+    }
+
+    .pairing-result {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink);
+      padding-top: 0.25rem;
+    }
+
+    .pairing-result strong {
+      color: var(--accent);
+    }
+
+    .menu-columns {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 860px) {
+      .menu-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.25rem 2.75rem;
+      }
+
+      .menu-group-wide {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .menu-group[hidden] {
+      display: none;
+    }
+
+    .menu-group-title {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+    }
+
+    .menu-group-title svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.05rem;
+    }
+
+    .menu-group-wide .menu-list {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 860px) {
+      .menu-group-wide .menu-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem 2.75rem;
+      }
+    }
+
+    .menu-item {
+      padding: 0.7rem 0.85rem;
+      margin: -0.7rem -0.85rem;
+      border-radius: 0.9rem;
+      border: 1px solid transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-item.is-paired {
+      background: var(--aurora-soft);
+      border-color: var(--aurora);
+    }
+
+    .menu-item-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .menu-item-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .menu-badge {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      vertical-align: middle;
+    }
+
+    .menu-dots {
+      flex: 1 1 1.5rem;
+      border-bottom: 1px dotted var(--border-strong);
+      transform: translateY(-0.25rem);
+      min-width: 0.75rem;
+    }
+
+    .menu-price {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--accent);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .menu-desc {
+      margin: 0.28rem 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .menu-footnote {
+      margin: 1.85rem 0 0;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+    }
+
+    /* Öppettider */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 840px) {
+      .hours-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2rem;
+      }
+    }
+
+    .hours-card,
+    .visit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.4rem;
+      padding: clamp(1.35rem, 3vw, 2.1rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hours-live {
+      margin: 0 0 1.15rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.85rem;
+      background: var(--aurora-soft);
+      color: var(--aurora);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 0.68rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.98rem;
+    }
+
+    .hours-table tr:last-child th,
+    .hours-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hours-table th {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hours-table td {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .hours-table tr.is-today th,
+    .hours-table tr.is-today td {
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .hours-table tr.is-today th {
+      border-top-left-radius: 0.6rem;
+      border-bottom-left-radius: 0.6rem;
+      padding-left: 0.75rem;
+    }
+
+    .hours-table tr.is-today td {
+      border-top-right-radius: 0.6rem;
+      border-bottom-right-radius: 0.6rem;
+      padding-right: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .today-tag {
+      display: inline-block;
+      margin-left: 0.5rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fffaf2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    :root[data-theme="kvall"] .today-tag {
+      color: #101a24;
+    }
+
+    .hours-note {
+      margin: 1rem 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .visit-list {
+      list-style: none;
+      margin: 1.1rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .visit-list li {
+      padding-left: 1rem;
+      border-left: 3px solid var(--gold);
+    }
+
+    .visit-list strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      margin-bottom: 0.18rem;
+      color: var(--ink);
+    }
+
+    .visit-list span {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 4rem;
+      padding: 2.25rem 1.25rem 2.75rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      max-width: 36rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-mark {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+
+    .footer-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .footer-tagline {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .back-top {
+      margin-top: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-top:hover,
+    .back-top:focus-visible {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 0.65rem 1rem;
+      }
+
+      .nav-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .nav-links a {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.88rem;
+      }
+
+      .container {
+        padding: 1rem 1rem 3rem;
+      }
+
+      .hero {
+        border-radius: 1.35rem;
+        padding: 1.4rem 1.2rem;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#innehall">Hoppa till innehåll</a>
+
+  <header class="topbar" id="topp">
+    <div class="topbar-inner">
+      <a class="brand" href="#topp" aria-label="Kafé Norrsken i Umeå, till sidans början">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="logo-sky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f2233"/>
+              <stop offset="100%" stop-color="#1c3b47"/>
+            </linearGradient>
+            <linearGradient id="logo-aurora" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#53e6be"/>
+              <stop offset="60%" stop-color="#37b9c7"/>
+              <stop offset="100%" stop-color="#a589f2"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#logo-sky)" stroke="#c9852e" stroke-width="1.5"/>
+          <path d="M13 24 C17 16, 23 19, 26 12 C29 18, 34 15, 36 9" fill="none" stroke="url(#logo-aurora)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M19 25 C22 20, 27 21, 31 15" fill="none" stroke="#85f4d5" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="15" cy="12" r="1.3" fill="#fff6db"/>
+          <path d="M14 28 H31 V31 C31 35.4 27.4 39 23 39 H22 C17.6 39 14 35.4 14 31 Z" fill="#f5be6b"/>
+          <path d="M31 29.5 H33.5 C35.2 29.5 36.5 30.8 36.5 32.5 C36.5 34.2 35.2 35.5 33.5 35.5 H30.5" fill="none" stroke="#f5be6b" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="13" y1="40.5" x2="32" y2="40.5" stroke="#e39d49" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Kafé Norrsken</span>
+          <span class="brand-city">Umeå</span>
+        </span>
+      </a>
+
+      <div class="nav-group">
+        <nav aria-label="Huvudmeny">
+          <ul class="nav-links">
+            <li><a href="#om">Om stället</a></li>
+            <li><a href="#meny">Meny</a></li>
+            <li><a href="#oppettider">Öppettider</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+          <span>Kvällsljus</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="innehall">
+    <section class="hero" aria-labelledby="hero-rubrik">
+      <div class="hero-grid">
+        <div>
+          <p class="status-pill">
+            <span class="status-dot" id="hero-status-dot" aria-hidden="true"></span>
+            <span id="hero-status-text">Öppet alla dagar i Umeå</span>
+          </p>
+          <p class="hero-kicker">Kafé Norrsken · Umeå</p>
+          <h1 id="hero-rubrik">Varmt kaffe och nygräddat bröd under norrskenshimlen.</h1>
+          <p class="hero-lead">
+            Kliv in från den friska Umeåluften till doften av grovstött kardemumma, brynt smör och mörkrostat kaffe. Här får samtalen ta tid medan ljuset skiftar utanför fönstren.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#meny">Utforska menyn</a>
+            <a class="btn-secondary" href="#oppettider">Se öppettider</a>
+          </div>
+        </div>
+
+        <div class="hero-scene-wrap">
+          <svg class="hero-scene" viewBox="0 0 580 430" role="img" aria-labelledby="scen-titel">
+            <title id="scen-titel">Illustration av Kafé Norrskens upplysta träfasad bland björkar under ett grönt och violett norrsken</title>
+            <defs>
+              <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#060e17"/>
+                <stop offset="55%" stop-color="#0e2031"/>
+                <stop offset="100%" stop-color="#193347"/>
+              </linearGradient>
+              <linearGradient id="aurora-green" x1="0" y1="1" x2="0.8" y2="0">
+                <stop offset="0%" stop-color="#4ef0c3" stop-opacity="0"/>
+                <stop offset="38%" stop-color="#4ef0c3" stop-opacity="0.55"/>
+                <stop offset="75%" stop-color="#2bb8c9" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#8b6ef6" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="aurora-violet" x1="0.2" y1="1" x2="0.9" y2="0">
+                <stop offset="0%" stop-color="#58ebd0" stop-opacity="0"/>
+                <stop offset="45%" stop-color="#3cd2c5" stop-opacity="0.42"/>
+                <stop offset="82%" stop-color="#9e7af8" stop-opacity="0.36"/>
+                <stop offset="100%" stop-color="#9e7af8" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="window-glow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff0bc"/>
+                <stop offset="55%" stop-color="#f5b85e"/>
+                <stop offset="100%" stop-color="#d4762a"/>
+              </linearGradient>
+              <radialGradient id="snow-glow" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#f7b763" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#f7b763" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Natthimmel -->
+            <rect width="580" height="430" fill="url(#night-sky)"/>
+
+            <!-- Stjärnor -->
+            <g fill="#fff8e3">
+              <circle class="twinkle-star" cx="62" cy="48" r="1.5"/>
+              <circle cx="118" cy="30" r="1.1"/>
+              <circle class="twinkle-star" cx="194" cy="56" r="1.6"/>
+              <circle cx="262" cy="26" r="1.2"/>
+              <circle class="twinkle-star" cx="342" cy="42" r="1.5"/>
+              <circle cx="424" cy="28" r="1.2"/>
+              <circle class="twinkle-star" cx="508" cy="52" r="1.6"/>
+              <circle cx="536" cy="96" r="1.1"/>
+              <circle cx="44" cy="112" r="1.2"/>
+              <path class="twinkle-star" d="M150 22 L152 27 L157 29 L152 31 L150 36 L148 31 L143 29 L148 27 Z" fill="#fff4cf"/>
+              <path class="twinkle-star" d="M466 36 L467.5 40 L471.5 41.5 L467.5 43 L466 47 L464.5 43 L460.5 41.5 L464.5 40 Z" fill="#d9fff3"/>
+            </g>
+
+            <!-- Norrskensslöjor -->
+            <g class="aurora-band-1">
+              <path d="M-20 175 C85 95, 195 190, 315 110 C415 45, 505 120, 605 70 L605 15 C495 60, 405 -5, 295 55 C185 115, 80 45, -20 115 Z" fill="url(#aurora-green)"/>
+            </g>
+            <g class="aurora-band-2">
+              <path d="M-10 215 C110 140, 235 215, 360 140 C455 85, 520 145, 595 115 L595 55 C510 85, 435 30, 335 85 C220 150, 105 90, -10 155 Z" fill="url(#aurora-violet)"/>
+            </g>
+
+            <!-- Bakre skogsilhuett -->
+            <path d="M0 292 Q90 268 185 284 T390 278 T580 290 L580 340 L0 340 Z" fill="#0b1a28"/>
+
+            <!-- Skorstensrök / varm ånga -->
+            <g class="steam-wisp" fill="none" stroke="#dce9f0" stroke-linecap="round" opacity="0.55">
+              <path d="M388 164 C384 150, 396 142, 392 126 C389 114, 400 106, 398 95" stroke-width="3"/>
+              <path d="M396 160 C394 148, 404 140, 401 128" stroke-width="1.8"/>
+            </g>
+
+            <!-- Kafébyggnad -->
+            <g>
+              <!-- Skorsten -->
+              <rect x="378" y="166" width="22" height="44" rx="2" fill="#231a18"/>
+              <rect x="375" y="164" width="28" height="6" rx="2" fill="#dce7ee"/>
+
+              <!-- Tak med snötäcke -->
+              <polygon points="118,224 290,152 462,224" fill="#1b2836"/>
+              <path d="M112 226 L290 150 L468 226 Q456 233 442 228 L290 163 L138 228 Q124 233 112 226 Z" fill="#e5eff5"/>
+
+              <!-- Träfasad -->
+              <rect x="138" y="224" width="304" height="118" fill="#3a241c" stroke="#241510" stroke-width="2"/>
+
+              <!-- Skylt ovanför dörren -->
+              <rect x="236" y="196" width="108" height="22" rx="4" fill="#172634" stroke="#d59a4a" stroke-width="1.4"/>
+              <line x1="252" y1="207" x2="328" y2="207" stroke="#f5cfa0" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Vänster välvt fönster -->
+              <path d="M164 312 V264 A24 24 0 0 1 212 264 V312 Z" fill="url(#window-glow)"/>
+              <circle cx="188" cy="262" r="5" fill="#fff8dc"/>
+              <line x1="188" y1="241" x2="188" y2="257" stroke="#5b3419" stroke-width="1.6"/>
+              <path d="M164 312 V264 A24 24 0 0 1 212 264 V312 Z" fill="none" stroke="#22140f" stroke-width="3"/>
+              <line x1="188" y1="240" x2="188" y2="312" stroke="#22140f" stroke-width="2.2"/>
+              <line x1="164" y1="282" x2="212" y2="282" stroke="#22140f" stroke-width="2.2"/>
+
+              <!-- Entrédörr med varmt glas -->
+              <rect x="264" y="246" width="52" height="96" rx="4" fill="#261610" stroke="#1b0f0b" stroke-width="2"/>
+              <path d="M273 292 V264 A17 17 0 0 1 307 264 V292 Z" fill="url(#window-glow)"/>
+              <line x1="290" y1="247" x2="290" y2="292" stroke="#261610" stroke-width="2"/>
+              <circle cx="308" cy="300" r="2.3" fill="#f3be6d"/>
+
+              <!-- Liten vägglykta -->
+              <circle cx="250" cy="264" r="9" fill="#ffcf75" opacity="0.35"/>
+              <circle cx="250" cy="264" r="4" fill="#fff3c4"/>
+
+              <!-- Höger välvt fönster -->
+              <path d="M368 312 V264 A24 24 0 0 1 416 264 V312 Z" fill="url(#window-glow)"/>
+              <circle cx="392" cy="262" r="5" fill="#fff8dc"/>
+              <line x1="392" y1="241" x2="392" y2="257" stroke="#5b3419" stroke-width="1.6"/>
+              <path d="M368 312 V264 A24 24 0 0 1 416 264 V312 Z" fill="none" stroke="#22140f" stroke-width="3"/>
+              <line x1="392" y1="240" x2="392" y2="312" stroke="#22140f" stroke-width="2.2"/>
+              <line x1="368" y1="282" x2="416" y2="282" stroke="#22140f" stroke-width="2.2"/>
+            </g>
+
+            <!-- Snötäcke och varmt ljussken på snön -->
+            <path d="M0 338 Q145 325 290 336 T580 332 L580 430 L0 430 Z" fill="#13283a"/>
+            <path d="M0 356 Q170 342 330 355 T580 348 L580 430 L0 430 Z" fill="#1a3449"/>
+            <ellipse cx="290" cy="378" rx="195" ry="44" fill="url(#snow-glow)"/>
+
+            <!-- Umeåbjörkar i förgrunden -->
+            <g>
+              <!-- Vänster björk -->
+              <path d="M44 430 L52 130 L66 130 L60 430 Z" fill="#e6edf2"/>
+              <path d="M53 195 L22 145" stroke="#dce6ec" stroke-width="4" stroke-linecap="round"/>
+              <path d="M63 230 L94 185" stroke="#dce6ec" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="50" y="175" width="9" height="4" rx="1.5" fill="#23313d"/>
+              <rect x="53" y="218" width="10" height="4.5" rx="1.5" fill="#23313d"/>
+              <rect x="48" y="268" width="11" height="5" rx="1.5" fill="#23313d"/>
+              <rect x="51" y="325" width="10" height="5" rx="1.5" fill="#23313d"/>
+              <rect x="46" y="378" width="12" height="6" rx="2" fill="#1c2730"/>
+
+              <!-- Höger björk -->
+              <path d="M512 430 L518 110 L533 110 L528 430 Z" fill="#e6edf2"/>
+              <path d="M519 180 L485 136" stroke="#dce6ec" stroke-width="3.8" stroke-linecap="round"/>
+              <path d="M530 218 L560 176" stroke="#dce6ec" stroke-width="3.2" stroke-linecap="round"/>
+              <rect x="518" y="160" width="9" height="4" rx="1.5" fill="#23313d"/>
+              <rect x="520" y="206" width="11" height="4.5" rx="1.5" fill="#23313d"/>
+              <rect x="515" y="262" width="10" height="5" rx="1.5" fill="#23313d"/>
+              <rect x="519" y="318" width="11" height="5" rx="1.5" fill="#23313d"/>
+              <rect x="514" y="372" width="13" height="6" rx="2" fill="#1c2730"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Om stället -->
+    <section class="section" id="om" aria-labelledby="om-rubrik">
+      <div class="about-grid">
+        <div class="about-prose">
+          <p class="eyebrow">Om Kafé Norrsken</p>
+          <h2 class="section-title" id="om-rubrik">En varm vrå i björkarnas stad</h2>
+          <p>
+            Kafé Norrsken föddes ur längtan efter en stilla plats att kliva in på när luften biter i kinderna eller vårsolen glittrar över Umeå. Hos oss gräddas surdegsbröd och snurrade kardemummabullar i små omgångar under hela dagen, så att plåtarna sällan hinner svalna innan de når disken.
+          </p>
+          <p>
+            Slå dig ner vid ett fönsterbord i ljus björk med en nybryggd kopp eller en rykande kåsa kokkaffe. Kom själv med en bok, värm händerna efter promenaden eller stanna kvar i sällskap tills kvällslyktorna tänds.
+          </p>
+        </div>
+
+        <aside class="still-life-card" aria-label="Illustration av fika">
+          <svg class="still-life-svg" viewBox="0 0 360 220" aria-hidden="true">
+            <!-- Bricka i björk -->
+            <ellipse cx="180" cy="176" rx="138" ry="26" fill="#d9be96"/>
+            <ellipse cx="180" cy="172" rx="132" ry="22" fill="#ebd6b5"/>
+
+            <!-- Kardemummabulle på linneservett -->
+            <path d="M72 170 L132 152 L176 174 L114 190 Z" fill="#faf5ec"/>
+            <ellipse cx="122" cy="158" rx="36" ry="23" fill="#b96829"/>
+            <path d="M98 156 C104 142, 138 142, 145 156 C138 168, 106 168, 98 156 Z" fill="none" stroke="#8a4414" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M107 151 C116 145, 130 147, 136 155" fill="none" stroke="#dfa05c" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="116" cy="148" r="1.4" fill="#3a2314"/>
+            <circle cx="127" cy="152" r="1.4" fill="#3a2314"/>
+            <circle cx="121" cy="159" r="1.5" fill="#fff9ee"/>
+            <circle cx="132" cy="158" r="1.5" fill="#fff9ee"/>
+            <circle cx="110" cy="156" r="1.5" fill="#fff9ee"/>
+
+            <!-- Kaffekopp i stengods -->
+            <ellipse cx="236" cy="172" rx="44" ry="10" fill="#c7b59d"/>
+            <path d="M198 122 H274 V144 C274 162 257 174 236 174 C215 174 198 162 198 144 Z" fill="#29484c"/>
+            <path d="M274 130 H284 C291 130 296 135 296 142 C296 149 291 154 284 154 H271" fill="none" stroke="#29484c" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="236" cy="122" rx="38" ry="9" fill="#e8dfd1"/>
+            <ellipse cx="236" cy="123" rx="33" ry="6.5" fill="#3b2012"/>
+
+            <!-- Kaffeånga -->
+            <path class="steam-wisp" d="M226 104 C221 92, 232 84, 227 70" fill="none" stroke="#b99c78" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="steam-wisp" d="M244 100 C240 88, 250 80, 246 64" fill="none" stroke="#b99c78" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Liten hjortronkvist -->
+            <path d="M158 182 Q176 176 192 180" fill="none" stroke="#4f6d44" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="192" cy="178" r="4.2" fill="#e68d2e"/>
+            <circle cx="196" cy="181" r="3.8" fill="#f0a646"/>
+            <circle cx="191" cy="183" r="3.6" fill="#dc7d22"/>
+          </svg>
+          <p class="still-life-caption">Nystött kardemumma, brynt smör och nybryggt kaffe — varje dag.</p>
+        </aside>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 16c0-4.5 3.2-8 7-8s7 3.5 7 8H5Z"/>
+              <path d="M3 16h18"/>
+              <path d="M9 12c.8-1.5 2-2.5 3-2.5"/>
+            </svg>
+          </div>
+          <h3>Gräddat i små satser</h3>
+          <p>Bullar på brynt smör och segt surdegsbröd gräddas löpande från morgon till sen eftermiddag.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Z"/>
+              <path d="M7 3v2"/>
+              <path d="M11 3v2"/>
+            </svg>
+          </div>
+          <h3>Bryggt för kalla dagar</h3>
+          <p>Handbryggt filterkaffe, balanserad espresso och klassiskt norrländskt kokkaffe med mjuk eftersmak.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v4"/>
+              <path d="M7 13a5 5 0 0 1 10 0H7Z"/>
+              <path d="M9 17h6"/>
+              <path d="M10 20h4"/>
+            </svg>
+          </div>
+          <h3>Ro utan brådska</h3>
+          <p>Mjuka fönsterbänkar, dämpat lyktsken och en varm atmosfär där du gärna dröjer kvar en timme till.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Meny -->
+    <section class="section" id="meny" aria-labelledby="meny-rubrik">
+      <div class="menu-sheet">
+        <div class="menu-header">
+          <div>
+            <p class="eyebrow">Från stenugn &amp; kaffebar</p>
+            <h2 class="section-title" id="meny-rubrik">Vår meny</h2>
+            <p class="section-intro">Ett litet, omsorgsfullt urval som bakas och bryggs från grunden. Alla priser anges i kronor.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrera menyn efter kategori">
+            <button type="button" class="filter-btn" data-filter="alla" aria-pressed="true">Alla</button>
+            <button type="button" class="filter-btn" data-filter="kaffe" aria-pressed="false">Kaffe &amp; varmt</button>
+            <button type="button" class="filter-btn" data-filter="bakverk" aria-pressed="false">Söta bakverk</button>
+            <button type="button" class="filter-btn" data-filter="matigt" aria-pressed="false">Smörgås &amp; soppa</button>
+          </div>
+        </div>
+
+        <div class="pairing-box">
+          <div class="pairing-row" role="group" aria-label="Fikaförslag för olika stunder på dagen">
+            <span class="pairing-label">Tips för stunden:</span>
+            <button type="button" class="mood-btn" data-mood="morgon" aria-pressed="false">Morgonstund</button>
+            <button type="button" class="mood-btn" data-mood="eftermiddag" aria-pressed="false">Klassisk fika</button>
+            <button type="button" class="mood-btn" data-mood="kvall" aria-pressed="false">Kvällsvärme</button>
+          </div>
+          <p class="pairing-result" id="pairing-text" hidden></p>
+        </div>
+
+        <div class="menu-columns">
+          <!-- Kaffe & varmt -->
+          <div class="menu-group" data-category="kaffe">
+            <h3 class="menu-group-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Z"/>
+              </svg>
+              Kaffe &amp; varmt
+            </h3>
+            <ul class="menu-list">
+              <li class="menu-item" data-item="norrskensbrygg">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Norrskensbrygg<span class="menu-badge">Påtår ingår</span></span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">42 kr</span>
+                </div>
+                <p class="menu-desc">Fylligt bryggkaffe med toner av mörk kakao och rostade hasselnötter.</p>
+              </li>
+
+              <li class="menu-item" data-item="kokkaffe">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Kokkaffe i kåsa</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">46 kr</span>
+                </div>
+                <p class="menu-desc">Sakta draget på norrländskt vis — runt, mjukt och helt utan bitterhet.</p>
+              </li>
+
+              <li class="menu-item" data-item="cappuccino">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Cappuccino</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">52 kr</span>
+                </div>
+                <p class="menu-desc">Dubbel espresso med sammetslen ångad gårdsmjölk eller havremjölk.</p>
+              </li>
+
+              <li class="menu-item" data-item="lingonmust">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Varm lingon- &amp; kryddmust</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">48 kr</span>
+                </div>
+                <p class="menu-desc">Ångande bärmust kryddad med kanelstång, stjärnanis och färsk apelsin.</p>
+              </li>
+
+              <li class="menu-item" data-item="varmchoklad">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Mörk varm choklad</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">56 kr</span>
+                </div>
+                <p class="menu-desc">Smält mörk choklad i varm mjölk, toppad med ett moln av lättvispad grädde.</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Söta bakverk -->
+          <div class="menu-group" data-category="bakverk">
+            <h3 class="menu-group-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8a4 4 0 0 0 0 8 2.5 2.5 0 0 0 0-5"/>
+              </svg>
+              Söta bakverk
+            </h3>
+            <ul class="menu-list">
+              <li class="menu-item" data-item="kardemummabulle">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Snurrad kardemummabulle<span class="menu-badge">Husets favorit</span></span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">45 kr</span>
+                </div>
+                <p class="menu-desc">Kavlad med brynt smör, nystött grön kardemumma och en nypa flingsalt.</p>
+              </li>
+
+              <li class="menu-item" data-item="hjortronkaka">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Hjortron- &amp; mandelkaka</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">58 kr</span>
+                </div>
+                <p class="menu-desc">Saftig mandelkaka med syrlig hjortronkompott och len vaniljgrädde.</p>
+              </li>
+
+              <li class="menu-item" data-item="kanelknut">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Kanelknut från stenugnen</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">44 kr</span>
+                </div>
+                <p class="menu-desc">Mjuk veteknut med äkta ceylonkanel, råsocker och knaprigt pärlsocker.</p>
+              </li>
+
+              <li class="menu-item" data-item="chokladbit">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Seg chokladruta med valnöt</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">49 kr</span>
+                </div>
+                <p class="menu-desc">Bakad på brynt smör och mörk choklad med knäckig kant och rostade valnötter.</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Smörgås & soppa -->
+          <div class="menu-group menu-group-wide" data-category="matigt">
+            <h3 class="menu-group-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 11h16a1 1 0 0 1 1 1v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-2a1 1 0 0 1 1-1Z"/>
+                <path d="M8 7c0-1.5 1.5-2.5 1.5-4"/>
+                <path d="M14 7c0-1.5 1.5-2.5 1.5-4"/>
+              </svg>
+              Smörgås &amp; soppa
+            </h3>
+            <ul class="menu-list">
+              <li class="menu-item" data-item="surdegssmorgas">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Surdegssmörgås med Västerbottensost</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">88 kr</span>
+                </div>
+                <p class="menu-desc">Nybakat rågsurdegsbröd, vispat smör, vällagrad ost, syrad rödlök och krasse.</p>
+              </li>
+
+              <li class="menu-item" data-item="rotfruktssoppa">
+                <div class="menu-item-top">
+                  <span class="menu-item-name">Rostad rotfruktssoppa med varmt bröd</span>
+                  <span class="menu-dots" aria-hidden="true"></span>
+                  <span class="menu-price">115 kr</span>
+                </div>
+                <p class="menu-desc">Krämig soppa på palsternacka och morot med örtolja, rostade frön och en rejäl skiva surdegsbröd.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="menu-footnote">
+          <span>Havremjölk ingår alltid utan extra kostnad.</span>
+          <span>Samtliga priser är i svenska kronor (kr).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öppettider -->
+    <section class="section" id="oppettider" aria-labelledby="oppettider-rubrik">
+      <p class="eyebrow">Välkommen in i värmen</p>
+      <h2 class="section-title" id="oppettider-rubrik">Öppettider</h2>
+
+      <div class="hours-grid">
+        <div class="hours-card">
+          <p class="hours-live" id="hours-status-text">Vi har öppet alla dagar i veckan.</p>
+
+          <table class="hours-table">
+            <caption class="visually-hidden">Veckans öppettider för Kafé Norrsken i Umeå</caption>
+            <tbody>
+              <tr data-day="1">
+                <th scope="row">Måndag</th>
+                <td>07.30 – 18.00</td>
+              </tr>
+              <tr data-day="2">
+                <th scope="row">Tisdag</th>
+                <td>07.30 – 18.00</td>
+              </tr>
+              <tr data-day="3">
+                <th scope="row">Onsdag</th>
+                <td>07.30 – 18.30</td>
+              </tr>
+              <tr data-day="4">
+                <th scope="row">Torsdag</th>
+                <td>07.30 – 18.30</td>
+              </tr>
+              <tr data-day="5">
+                <th scope="row">Fredag</th>
+                <td>07.30 – 20.00</td>
+              </tr>
+              <tr data-day="6">
+                <th scope="row">Lördag</th>
+                <td>08.30 – 19.00</td>
+              </tr>
+              <tr data-day="0">
+                <th scope="row">Söndag</th>
+                <td>09.00 – 17.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="hours-note">Första plåten bullar tas ur ugnen strax före öppning varje morgon.</p>
+        </div>
+
+        <div class="visit-card">
+          <h3 class="menu-group-title">Inför ditt besök</h3>
+          <ul class="visit-list">
+            <li>
+              <strong>Fredagskvällar i lyktsken</strong>
+              <span>På fredagar håller vi öppet till klockan 20 med dämpad belysning, tända ljus på borden och nykokt soppa.</span>
+            </li>
+            <li>
+              <strong>Slå dig ner direkt</strong>
+              <span>Vi har inga bordsbokningar — titta förbi precis som du är, på egen hand eller med vänner.</span>
+            </li>
+            <li>
+              <strong>Bakat för fler</strong>
+              <span>Varje dag finns växtbaserade bakverk samt alternativ utan gluten eller laktos framme på disken.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <svg class="footer-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="3" y="3" width="42" height="42" rx="12" fill="#132535" stroke="#c9852e" stroke-width="1.5"/>
+        <path d="M13 24 C18 16, 24 19, 27 12 C30 18, 34 15, 36 10" fill="none" stroke="#53e6be" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M15 28 H31 V31 C31 35 27.5 38.5 23.5 38.5 H22.5 C18.5 38.5 15 35 15 31 Z" fill="#f5be6b"/>
+      </svg>
+      <p class="footer-title">Kafé Norrsken · Umeå</p>
+      <p class="footer-tagline">Stenugnsbakat bröd, nybryggt kaffe och en lugn stund i Umeå — året om.</p>
+      <a class="back-top" href="#topp">Till toppen av sidan ↑</a>
+    </div>
+  </footer>
+
+  <script src="prova/kafe-d.js?v=141cee3c4d"></script>
+</body>
+</html>

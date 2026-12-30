@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src data:; media-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><script src="prova/lank.js?v=0c9957c49a"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f2e">
+<title>Stjärnfångaren</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #070b1d;
+    touch-action: none;
+    overscroll-behavior: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #spel { position: fixed; inset: 0; display: block; }
+  .skärm {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; text-align: center; padding: 24px;
+    background: rgba(4, 7, 20, 0.74);
+    color: #eef2ff;
+    z-index: 10;
+  }
+  .skärm.dold { display: none; }
+  h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    letter-spacing: 0.04em;
+    color: #ffd76a;
+    text-shadow: 0 0 24px rgba(255, 215, 106, 0.45);
+  }
+  h2 {
+    font-size: clamp(1.6rem, 7vw, 2.6rem);
+    color: #ffd76a;
+    text-shadow: 0 0 20px rgba(255, 215, 106, 0.4);
+  }
+  p { font-size: clamp(1rem, 4vw, 1.2rem); max-width: 34em; line-height: 1.5; color: #c7d0f5; }
+  .stat { font-size: clamp(1.05rem, 4.5vw, 1.35rem); color: #eef2ff; max-width: none; }
+  .stat b { color: #ffd76a; }
+  button {
+    font: inherit;
+    font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+    font-weight: 700;
+    color: #1a1206;
+    background: linear-gradient(180deg, #ffe08a, #f5b73c);
+    border: none;
+    border-radius: 999px;
+    padding: 14px 38px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(245, 183, 60, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+  }
+  button:active { transform: translateY(2px); box-shadow: 0 3px 12px rgba(245, 183, 60, 0.4); }
+  .tips { font-size: 0.95rem; color: #8f9bd6; }
+</style>
+</head>
+<body>
+<canvas id="spel"></canvas>
+
+<div id="startSkärm" class="skärm">
+  <h1>Stjärnfångaren</h1>
+  <p>Fånga de fallande stjärnorna i din korg! Gyllene stjärnor är värda mycket mer. Undvik stenarna — tre träffar och spelet är slut. Samla så många stjärnor du kan på 60 sekunder.</p>
+  <button id="startKnapp" type="button">Starta spelet</button>
+  <p class="tips">Styr korgen med fingret, musen eller piltangenterna (A/D).</p>
+</div>
+
+<div id="slutSkärm" class="skärm dold">
+  <h2 id="slutRubrik">Tiden är slut!</h2>
+  <p class="stat" id="slutPoäng"></p>
+  <p class="stat" id="slutAntal"></p>
+  <p class="stat" id="slutKombo"></p>
+  <p id="slutOmdöme"></p>
+  <button id="igenKnapp" type="button">Spela igen</button>
+</div>
+
+<script src="prova/spel-c.js?v=09abdea52b"></script>
+</body>
+</html>

@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src data:; media-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><script src="prova/lank.js?v=0c9957c49a"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2333">
+  <meta name="description" content="Välkommen till Kafé Norrsken i Umeå. Nybryggt kaffe, nygräddade bullar och en stund i värmen. Se vår meny och våra öppettider.">
+  <title>Kafé Norrsken · Umeå</title>
+  <style>
+    :root {
+      --night: #0b2333;
+      --ink: #122f35;
+      --paper: #faf6ea;
+      --gold: #f7c66e;
+      --rust: #a64b2e;
+      --sage: #dcebe1;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 30px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p, dl, dd {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #e89c38;
+      outline-offset: 6px;
+      border-radius: 4px;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .wrap {
+      width: min(86%, 1240px);
+      margin-inline: auto;
+    }
+
+    .symbols {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--night);
+      color: var(--paper);
+    }
+
+    .sky,
+    .grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .sky {
+      z-index: -2;
+    }
+
+    .grain {
+      z-index: 3;
+      opacity: .105;
+      mix-blend-mode: soft-light;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: clamp(80px, 6.8vw, 100px);
+      border-bottom: 1px solid rgba(255, 246, 220, .2);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      font: 400 26px/1 var(--serif);
+      letter-spacing: -.9px;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(28px, 3.2vw, 50px);
+    }
+
+    nav a {
+      position: relative;
+      padding-block: 12px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      position: relative;
+    }
+
+    .intro {
+      position: relative;
+      z-index: 1;
+      padding-block: clamp(52px, 4.6vw, 74px) clamp(82px, 6.6vw, 110px);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font: 650 13px/1.3 var(--sans);
+      text-transform: uppercase;
+      letter-spacing: .27em;
+    }
+
+    .location {
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .location svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .location::after {
+      content: "";
+      width: 53px;
+      height: 1px;
+      background: currentColor;
+      opacity: .76;
+    }
+
+    h1 {
+      font-size: clamp(78px, 8.65vw, 126px);
+      line-height: .94;
+      letter-spacing: -.058em;
+    }
+
+    h1 span {
+      display: block;
+    }
+
+    .lead {
+      max-width: 22em;
+      margin-top: 28px;
+      font-size: clamp(17px, 1.43vw, 21px);
+      line-height: 1.55;
+      color: #e4ede7;
+    }
+
+    .lead span {
+      display: block;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 32px;
+      padding: 16px 27px 17px 30px;
+      border-radius: 100px;
+      background: var(--gold);
+      color: #102b32;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.4;
+      transition: background .2s, transform .2s;
+    }
+
+    .button:hover {
+      background: #ffda92;
+      transform: translateY(-3px);
+    }
+
+    .button svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .illustration {
+      position: relative;
+      min-width: 0;
+    }
+
+    .still-life {
+      position: absolute;
+      bottom: 1.5%;
+      left: -6%;
+      width: 112%;
+      max-width: none;
+      height: auto;
+      max-height: 105%;
+      overflow: visible;
+    }
+
+    .paper-edge {
+      position: absolute;
+      z-index: 4;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      color: var(--paper);
+      pointer-events: none;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
+      gap: clamp(46px, 6vw, 92px);
+      padding-block: clamp(64px, 6vw, 94px);
+      align-items: start;
+    }
+
+    h2 {
+      font-size: clamp(45px, 4.5vw, 67px);
+      letter-spacing: -.047em;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .heading-stars {
+      width: 43px;
+      height: 48px;
+      color: #c17a31;
+      transform: translateY(-6px);
+    }
+
+    .menu-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(30px, 3.6vw, 58px);
+      margin-top: 40px;
+    }
+
+    .menu-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(26px, 2.15vw, 32px);
+      letter-spacing: -.035em;
+    }
+
+    .menu-icon {
+      width: 37px;
+      height: 37px;
+      flex-shrink: 0;
+      color: var(--rust);
+    }
+
+    .menu-group dl {
+      margin-top: 21px;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-block: 10px;
+      font-size: clamp(16px, 1.2vw, 18px);
+      line-height: 1.4;
+    }
+
+    .menu-row::before {
+      content: "";
+      flex: 1;
+      order: 2;
+      min-width: 8px;
+      height: 2px;
+      background: radial-gradient(circle, #9fa99a 1px, transparent 1.2px) left center / 6px 2px repeat-x;
+    }
+
+    .menu-row dt {
+      order: 1;
+    }
+
+    .menu-row dd {
+      order: 3;
+      white-space: nowrap;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hours {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 3vw, 44px) clamp(25px, 2.8vw, 42px) 0;
+      border-radius: 25px;
+      background: var(--sage);
+    }
+
+    .hours-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hours h2 {
+      font-size: clamp(33px, 3vw, 45px);
+      letter-spacing: -.045em;
+    }
+
+    .clock-icon {
+      flex-shrink: 0;
+      width: 37px;
+      height: 37px;
+      color: #2f625b;
+    }
+
+    .hours dl {
+      margin-top: 23px;
+    }
+
+    .hours-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      padding-block: 14px;
+      font-size: clamp(16px, 1.2vw, 18px);
+      line-height: 1.35;
+    }
+
+    .hours-row + .hours-row {
+      border-top: 1px solid #b6cdc1;
+    }
+
+    .hours-row dd {
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hours-landscape {
+      width: calc(100% + clamp(50px, 5.6vw, 84px));
+      max-width: none;
+      margin: 9px calc(-1 * clamp(25px, 2.8vw, 42px)) -1px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(54px, 8vw, 125px);
+      align-items: center;
+      border-top: 1px solid #d5d6c6;
+      padding-block: clamp(62px, 7vw, 110px);
+    }
+
+    .cabin {
+      width: 100%;
+      height: auto;
+    }
+
+    .about .eyebrow {
+      color: var(--rust);
+      margin-bottom: 19px;
+    }
+
+    .about .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .about h2 {
+      max-width: 9em;
+    }
+
+    .about p:not(.eyebrow) {
+      max-width: 29em;
+      margin-top: 22px;
+      font-size: clamp(17px, 1.35vw, 20px);
+      color: #3a514e;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: var(--night);
+      color: var(--paper);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 32px;
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #e4ede7;
+      font-size: 15px;
+    }
+
+    .back-top:hover {
+      color: var(--gold);
+    }
+
+    .back-top svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 1100px) {
+      .wrap {
+        width: 89%;
+      }
+
+      .details {
+        grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+        gap: 36px;
+      }
+
+      .menu-columns {
+        gap: 24px;
+      }
+
+      .menu-group h3 {
+        gap: 8px;
+      }
+
+      .menu-icon {
+        width: 31px;
+        height: 31px;
+      }
+
+      .menu-row {
+        gap: 7px;
+      }
+
+      .intro {
+        padding-bottom: 77px;
+      }
+
+      .lead span {
+        display: inline;
+      }
+    }
+
+    @media (max-width: 940px) {
+      .details {
+        grid-template-columns: 1fr;
+        gap: 54px;
+      }
+
+      .menu-columns {
+        gap: 60px;
+      }
+
+      .hours {
+        padding: 36px 40px;
+        min-height: 270px;
+      }
+
+      .hours dl,
+      .hours-heading {
+        position: relative;
+        z-index: 1;
+        width: 52%;
+        min-width: 290px;
+      }
+
+      .hours-landscape {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 52%;
+        margin: 0;
+      }
+
+      .intro {
+        padding-block: 50px 72px;
+      }
+
+      h1 {
+        font-size: 8.9vw;
+      }
+
+      .still-life {
+        width: 116%;
+        left: -8%;
+        bottom: 5%;
+      }
+
+      .lead {
+        margin-top: 22px;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .wrap {
+        width: 88%;
+      }
+
+      .topbar {
+        min-height: 74px;
+      }
+
+      .brand {
+        font-size: 23px;
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+      }
+
+      nav {
+        gap: 23px;
+      }
+
+      nav a {
+        font-size: 15px;
+      }
+
+      .stage {
+        grid-template-columns: 1fr;
+      }
+
+      .intro {
+        padding: 44px 0 0;
+        text-align: center;
+      }
+
+      .location {
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+
+      .location::before {
+        content: "";
+        width: 36px;
+        height: 1px;
+        background: currentColor;
+        opacity: .76;
+      }
+
+      .location::after {
+        width: 36px;
+      }
+
+      .location svg {
+        display: none;
+      }
+
+      h1 {
+        font-size: clamp(67px, 12.4vw, 90px);
+        line-height: .96;
+      }
+
+      h1 span {
+        display: inline;
+      }
+
+      .lead {
+        margin: 22px auto 0;
+        max-width: 23em;
+        font-size: 18px;
+      }
+
+      .lead span {
+        display: block;
+      }
+
+      .button {
+        margin-top: 24px;
+        padding: 14px 25px 15px 28px;
+        font-size: 16px;
+      }
+
+      .illustration {
+        width: min(108%, 490px);
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: -6px;
+      }
+
+      .still-life {
+        position: relative;
+        width: 100%;
+        left: auto;
+        bottom: auto;
+        max-height: none;
+      }
+
+      .sky {
+        inset: auto -12% 0 auto;
+        width: 194%;
+        max-width: none;
+        height: 64%;
+        mask-image: linear-gradient(transparent, black 23%);
+      }
+
+      .hero {
+        background:
+          radial-gradient(ellipse at 90% 30%, #123a43 0%, transparent 58%),
+          var(--night);
+      }
+
+      .menu-columns {
+        gap: 32px;
+        margin-top: 32px;
+      }
+
+      .menu-row {
+        font-size: 16px;
+      }
+
+      .hours {
+        padding: 30px 32px;
+      }
+
+      .hours-landscape {
+        width: 48%;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .about-copy {
+        grid-row: 1;
+      }
+
+      .about h2,
+      .about p:not(.eyebrow) {
+        max-width: none;
+      }
+
+      .cabin {
+        max-width: 490px;
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 570px) {
+      .topbar .brand-name {
+        display: none;
+      }
+
+      .topbar {
+        min-height: 68px;
+      }
+
+      nav {
+        gap: clamp(17px, 5.5vw, 28px);
+      }
+
+      nav a {
+        font-size: 15px;
+      }
+
+      .intro {
+        padding-top: 38px;
+      }
+
+      .location {
+        font-size: 12px;
+      }
+
+      h1 {
+        font-size: clamp(66px, 18vw, 88px);
+      }
+
+      h1 span {
+        display: block;
+      }
+
+      .lead {
+        font-size: 16px;
+        margin-top: 20px;
+        max-width: 21em;
+      }
+
+      .lead span {
+        display: inline;
+      }
+
+      .button {
+        margin-top: 22px;
+      }
+
+      .illustration {
+        width: 112%;
+        margin-top: -3px;
+      }
+
+      .sky {
+        width: 210%;
+        right: -16%;
+        height: 55%;
+      }
+
+      .paper-edge {
+        height: 11px;
+      }
+
+      .details {
+        gap: 44px;
+        padding-block: 48px;
+      }
+
+      .menu-columns {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      h2 {
+        font-size: 45px;
+      }
+
+      .heading-stars {
+        width: 34px;
+        height: 39px;
+      }
+
+      .menu-group h3 {
+        font-size: 28px;
+        gap: 11px;
+      }
+
+      .menu-group dl {
+        margin-top: 12px;
+      }
+
+      .menu-row {
+        font-size: 17px;
+        padding-block: 9px;
+        gap: 12px;
+      }
+
+      .hours {
+        padding: 28px 25px 0;
+        border-radius: 21px;
+      }
+
+      .hours h2 {
+        font-size: 36px;
+      }
+
+      .hours dl,
+      .hours-heading {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .hours dl {
+        margin-top: 19px;
+      }
+
+      .hours-row {
+        padding-block: 13px;
+      }
+
+      .hours-landscape {
+        position: relative;
+        width: calc(100% + 50px);
+        margin: 6px -25px -1px;
+      }
+
+      .about {
+        padding-block: 48px 56px;
+        gap: 30px;
+      }
+
+      .about p:not(.eyebrow) {
+        margin-top: 17px;
+      }
+
+      .footer-inner {
+        padding-block: 25px;
+      }
+
+      footer .brand {
+        font-size: 19px;
+      }
+
+      footer .brand-mark {
+        width: 35px;
+        height: 35px;
+      }
+
+      .back-top {
+        gap: 6px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 365px) {
+      .wrap {
+        width: 90%;
+      }
+
+      .topbar .brand-mark {
+        width: 36px;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      nav a {
+        font-size: 14px;
+      }
+
+      .hours {
+        padding-inline: 19px;
+      }
+
+      .hours-landscape {
+        width: calc(100% + 38px);
+        margin-inline: -19px;
+      }
+
+      .hours h2 {
+        font-size: 32px;
+      }
+
+      .hours-row {
+        font-size: 15px;
+        gap: 5px;
+      }
+
+      footer .brand-mark {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="toppen">
+  <svg class="symbols" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="spark" d="M0-15C1.5-4 3-1.5 12 0 3 1.5 1.5 4 0 15-1.5 4-3 1.5-12 0-3-1.5-1.5-4 0-15Z"/>
+      <g id="brand-symbol" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 25h30c0 11-5.8 17-15 17S7 36 7 25Z"/>
+        <path d="M37 27c10-4 11 10-3 10M5 46h34"/>
+        <path d="M13 20c-4-7 6-7 3-15M24 20c-5-7 7-8 3-17"/>
+        <path d="M38 5c.6 6 2 7.5 7 8-5 .7-6.4 2-7 8-.5-6-2-7.3-7-8 5-.5 6.5-2 7-8Z" fill="currentColor" stroke="none"/>
+      </g>
+      <g id="fir">
+        <path d="M-2 1-1-58 2-58 3 1Z"/>
+        <path d="M0-112-5-92-2-94-10-79-5-81-15-64-9-67-19-50-12-52-24-34-16-37-29-17-19-20-32-4-15-9-22-2-8-6 0-4 11-6 23-2 17-9 31-4 19-20 27-16 15-36 23-33 11-53 19-50 9-67 15-64 5-81 10-78 3-94 6-92Z"/>
+      </g>
+      <g id="tree-line">
+        <use href="#fir" transform="translate(0 0) scale(.47 .66)"/>
+        <use href="#fir" transform="translate(21 0) scale(.7 .93)"/>
+        <use href="#fir" transform="translate(46 0) scale(.47 .58)"/>
+        <use href="#fir" transform="translate(64 0) scale(.67 .82)"/>
+        <use href="#fir" transform="translate(89 0) scale(.57 .7)"/>
+        <use href="#fir" transform="translate(119 0) scale(.8 1.12)"/>
+        <use href="#fir" transform="translate(145 0) scale(.4 .64)"/>
+        <use href="#fir" transform="translate(161 0) scale(.55 .77)"/>
+        <use href="#fir" transform="translate(184 0) scale(.73 .94)"/>
+        <use href="#fir" transform="translate(207 0) scale(.46 .56)"/>
+        <use href="#fir" transform="translate(229 0) scale(.79 1.02)"/>
+        <use href="#fir" transform="translate(252 0) scale(.58 .81)"/>
+        <use href="#fir" transform="translate(273 0) scale(.5 .68)"/>
+        <use href="#fir" transform="translate(296 0) scale(.7 .9)"/>
+      </g>
+      <g id="cup-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 17h27c0 10-5 16-13.5 16S5 27 5 17ZM32 19c10-4 10 10-3 9M3 37h31M12 12c-4-5 5-6 2-11M22 12c-5-5 6-6 2-11"/>
+      </g>
+      <g id="bun-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 23C1 16 6 8 15 6c8-3 17 0 20 6 5 4 6 12 1 17-6 7-23 8-30 2-3-2-4-5-2-8Z"/>
+        <path d="M4 23c2 6 11 9 21 6 9-3 12-10 8-16-4-5-14-6-20-2-8 5-7 13 1 15 7 2 16-3 14-9-2-5-13-4-14 1-1 4 6 5 8 1M9 29l2 5M29 27l1 5"/>
+        <path d="m8 13 2 1m11-6 2 1m11 10 2 1M17 29l2 1"/>
+      </g>
+      <g id="arrow" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v16m-7-7 7 7 7-7"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="hero">
+    <svg class="sky" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#081d30"/>
+          <stop offset=".32" stop-color="#103746"/>
+          <stop offset=".64" stop-color="#286264"/>
+          <stop offset=".8" stop-color="#6b9885"/>
+          <stop offset="1" stop-color="#0b2433"/>
+        </linearGradient>
+        <linearGradient id="night-shade">
+          <stop stop-color="#0a2132" stop-opacity=".99"/>
+          <stop offset=".25" stop-color="#0a2132" stop-opacity=".97"/>
+          <stop offset=".4" stop-color="#0a2132" stop-opacity=".8"/>
+          <stop offset=".62" stop-color="#0a2132" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#0a2132" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="aurora-color">
+          <stop stop-color="#43b4a1" stop-opacity=".2"/>
+          <stop offset=".33" stop-color="#59caad"/>
+          <stop offset=".65" stop-color="#89e0b2"/>
+          <stop offset="1" stop-color="#46b6a7"/>
+        </linearGradient>
+        <linearGradient id="aurora-second">
+          <stop stop-color="#51b29a" stop-opacity="0"/>
+          <stop offset=".44" stop-color="#6bcfb3" stop-opacity=".9"/>
+          <stop offset=".8" stop-color="#9adbb0"/>
+          <stop offset="1" stop-color="#5abbb1"/>
+        </linearGradient>
+        <linearGradient id="top-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#081d30" stop-opacity=".8"/>
+          <stop offset=".2" stop-color="#081d30" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#183a40"/>
+          <stop offset=".48" stop-color="#102c36"/>
+          <stop offset="1" stop-color="#0a2230"/>
+        </linearGradient>
+        <pattern id="stars" width="279" height="191" patternUnits="userSpaceOnUse">
+          <g fill="#e1f3da">
+            <circle cx="23" cy="27" r="1.1" opacity=".8"/>
+            <circle cx="82" cy="49" r=".75" opacity=".65"/>
+            <circle cx="117" cy="15" r="1.4"/>
+            <circle cx="174" cy="61" r="1" opacity=".8"/>
+            <circle cx="251" cy="37" r=".8"/>
+            <circle cx="213" cy="98" r="1.3" opacity=".55"/>
+            <circle cx="41" cy="135" r="1.5" opacity=".7"/>
+            <circle cx="108" cy="102" r=".8"/>
+            <circle cx="153" cy="155" r="1.1"/>
+            <circle cx="245" cy="169" r="1.2" opacity=".6"/>
+            <circle cx="69" cy="175" r=".8" opacity=".6"/>
+            <circle cx="18" cy="82" r=".7"/>
+            <circle cx="199" cy="13" r=".7"/>
+            <circle cx="135" cy="74" r=".7" opacity=".5"/>
+            <circle cx="91" cy="148" r=".8"/>
+          </g>
+        </pattern>
+        <pattern id="rays" width="47" height="300" patternUnits="userSpaceOnUse" patternTransform="skewX(-13)">
+          <path d="M0 0v300M12 0v300M34 0v300" stroke="#d2ffce" stroke-width="2" opacity=".15"/>
+          <path d="M7 0v300M23 0v300M41 0v300" stroke="#d2ffce" stroke-width="5" opacity=".08"/>
+        </pattern>
+        <filter id="soft-sky" x="-35%" y="-70%" width="170%" height="240%">
+          <feGaussianBlur stdDeviation="30"/>
+        </filter>
+        <filter id="glow" x="-30%" y="-60%" width="160%" height="220%">
+          <feGaussianBlur stdDeviation="8"/>
+        </filter>
+        <path id="veil-one" d="M370 480C546 246 718 327 895 233S1120 36 1320-26L1490-100H370Z"/>
+        <path id="veil-two" d="M538 460C693 342 811 346 988 285S1229 89 1515 152V-120H538Z"/>
+        <mask id="veil-mask-one" maskUnits="userSpaceOnUse" x="250" y="-180" width="1350" height="750">
+          <use href="#veil-one" fill="white"/>
+          <use href="#veil-one" fill="black" transform="translate(0 -89)" filter="url(#soft-sky)"/>
+        </mask>
+        <mask id="veil-mask-two" maskUnits="userSpaceOnUse" x="300" y="-150" width="1350" height="750">
+          <use href="#veil-two" fill="white"/>
+          <use href="#veil-two" fill="black" transform="translate(0 -65)" filter="url(#soft-sky)"/>
+        </mask>
+      </defs>
+
+      <path fill="url(#night-sky)" d="M0 0h1440v680H0z"/>
+      <path fill="url(#stars)" opacity=".8" d="M0 0h1440v500H0z"/>
+
+      <g mask="url(#veil-mask-one)" opacity=".53">
+        <path fill="url(#aurora-color)" d="M350-50h1200v580H350z"/>
+        <path fill="url(#rays)" d="M350-50h1200v580H350z"/>
+      </g>
+      <path d="M370 480C546 246 718 327 895 233S1120 36 1320-26" fill="none" stroke="#75dfb2" stroke-width="21" opacity=".24" filter="url(#glow)"/>
+      <path d="M398 451C546 260 719 324 895 233S1120 36 1320-26" fill="none" stroke="#a1e5bc" stroke-width="2.3" opacity=".32"/>
+      <g mask="url(#veil-mask-two)" opacity=".54">
+        <path fill="url(#aurora-second)" d="M470 0h1050v500H470z"/>
+        <path fill="url(#rays)" d="M470 0h1050v500H470z"/>
+      </g>
+      <path d="M560 444C710 340 818 344 988 285S1229 89 1515 152" fill="none" stroke="#83dfb4" stroke-width="17" opacity=".28" filter="url(#glow)"/>
+      <path d="M725 371C990 331 1033 316 1155 248S1358 166 1475 188" fill="none" stroke="#85d4b8" stroke-width="2" opacity=".37"/>
+      <path d="M843 402C1123 322 1260 365 1492 198" fill="none" stroke="#7abca7" stroke-width="42" opacity=".2" filter="url(#soft-sky)"/>
+      <path fill="url(#top-fade)" d="M0 0h1440v680H0z"/>
+
+      <g fill="#f9da8d">
+        <use href="#spark" transform="translate(630 160) scale(.72)"/>
+        <use href="#spark" transform="translate(779 117) scale(.5)"/>
+        <use href="#spark" transform="translate(1309 264) scale(.92)"/>
+        <use href="#spark" transform="translate(1367 98) scale(.52)"/>
+        <use href="#spark" transform="translate(1020 131) scale(.54)"/>
+        <use href="#spark" transform="translate(566 315) scale(.52)"/>
+      </g>
+      <g fill="#ebf5dc">
+        <use href="#spark" transform="translate(729 221) scale(.33)"/>
+        <use href="#spark" transform="translate(1190 311) scale(.48)"/>
+        <use href="#spark" transform="translate(1357 233) scale(.35)"/>
+        <use href="#spark" transform="translate(891 105) scale(.42)"/>
+        <use href="#spark" transform="translate(955 175) scale(.3)"/>
+      </g>
+
+      <path d="M0 467Q184 380 342 448T680 438Q758 412 851 434C945 462 1036 389 1120 394S1256 427 1440 355V565H0Z" fill="#39716d"/>
+      <path d="M0 510Q178 466 365 470T680 475Q813 423 932 470T1177 454Q1332 434 1440 414V572H0Z" fill="#25565a"/>
+      <g fill="#205056" opacity=".9">
+        <use href="#tree-line" transform="translate(443 485) scale(.69 .55)"/>
+        <use href="#tree-line" transform="translate(649 484) scale(.7 .54)"/>
+        <use href="#tree-line" transform="translate(863 495) scale(.94 .7)"/>
+        <use href="#tree-line" transform="translate(1135 478) scale(.7 .58)"/>
+        <use href="#tree-line" transform="translate(1344 459) scale(.72 .65)"/>
+      </g>
+      <path d="M0 516Q250 485 526 499T1009 506Q1230 457 1440 473V581H0Z" fill="#163e47"/>
+      <g fill="#163e47">
+        <use href="#tree-line" transform="translate(196 527) scale(1.05 .83)"/>
+        <use href="#tree-line" transform="translate(493 531) scale(.86 .8)"/>
+        <use href="#tree-line" transform="translate(757 535) scale(.9 .74)"/>
+        <use href="#tree-line" transform="translate(1040 521) scale(.85 .9)"/>
+        <use href="#tree-line" transform="translate(1280 523) scale(.91 1.12)"/>
+      </g>
+      <g fill="#0c2c37">
+        <use href="#fir" transform="translate(535 558) scale(1.05 1.33)"/>
+        <use href="#fir" transform="translate(592 558) scale(1.4 1.75)"/>
+        <use href="#fir" transform="translate(640 556) scale(.84 1.15)"/>
+        <use href="#fir" transform="translate(685 559) scale(1.04 1.4)"/>
+        <use href="#fir" transform="translate(1265 556) scale(.9 1.14)"/>
+        <use href="#fir" transform="translate(1322 557) scale(1.32 1.76)"/>
+        <use href="#fir" transform="translate(1388 557) scale(1.75 2.32)"/>
+        <use href="#fir" transform="translate(1442 551) scale(1.03 1.55)"/>
+      </g>
+      <path d="M0 526Q339 518 643 540T1100 536Q1257 518 1440 539V680H0Z" fill="#0c2b36"/>
+      <path d="M0 552Q443 554 791 542T1440 548V680H0Z" fill="url(#table)"/>
+      <g fill="none" stroke-linecap="round" opacity=".35">
+        <path d="M548 580q116-3 242-1m469-4q81-2 159 0M491 606q90-4 164-1m637 12h126M669 650q138-3 214-1m164 12q58-3 146-1" stroke="#40716c" stroke-width="2"/>
+        <path d="M495 591h80m45 44h137m451 4h162M702 560h123m-196 62h60m574-31h104" stroke="#b09a6b" stroke-width="1.4"/>
+      </g>
+      <path fill="url(#night-shade)" d="M0 0h1440v680H0z"/>
+      <g fill="#ead49a" opacity=".6">
+        <circle cx="68" cy="154" r="1.4"/>
+        <circle cx="388" cy="133" r="1.1"/>
+        <circle cx="507" cy="198" r="1.2"/>
+        <circle cx="71" cy="419" r="1"/>
+        <circle cx="460" cy="518" r="1.4"/>
+        <circle cx="332" cy="601" r=".9"/>
+      </g>
+    </svg>
+
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="#toppen" aria-label="Kafé Norrsken, startsidan">
+          <svg class="brand-mark" viewBox="0 0 50 50" aria-hidden="true"><use href="#brand-symbol"/></svg>
+          <span class="brand-name">Kafé Norrsken</span>
+        </a>
+        <nav aria-label="Huvudmeny">
+          <a href="#meny">Meny</a>
+          <a href="#oppettider">Öppettider</a>
+          <a href="#om-oss">Om oss</a>
+        </nav>
+      </div>
+
+      <div class="stage">
+        <div class="intro">
+          <p class="eyebrow location">
+            <svg viewBox="-15 -15 30 30" fill="currentColor" aria-hidden="true"><use href="#spark"/></svg>
+            Umeå
+          </p>
+          <h1><span>Kafé</span> <span>Norrsken</span></h1>
+          <p class="lead">
+            <span>Nybryggt kaffe och nygräddade bullar.</span>
+            <span>Kom in i värmen en stund.</span>
+          </p>
+          <a class="button" href="#meny">
+            Se menyn
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+
+        <div class="illustration">
+          <svg class="still-life" viewBox="0 0 720 580" role="img" aria-labelledby="fika-title">
+            <title id="fika-title">En rykande kopp kaffe i en röd, stjärnmönstrad kopp och en nygräddad kanelbulle med pärlsocker.</title>
+            <defs>
+              <linearGradient id="steam" x1="0" y1="1" x2=".2" y2="0">
+                <stop stop-color="#fff5d5" stop-opacity=".32"/>
+                <stop offset=".5" stop-color="#fff5d5" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#fff5d5" stop-opacity=".04"/>
+              </linearGradient>
+              <linearGradient id="porcelain" x1=".03" y1=".15" x2=".94" y2=".81">
+                <stop stop-color="#ef9651"/>
+                <stop offset=".22" stop-color="#e7773f"/>
+                <stop offset=".55" stop-color="#cc5431"/>
+                <stop offset=".83" stop-color="#a93f29"/>
+                <stop offset="1" stop-color="#7e3026"/>
+              </linearGradient>
+              <linearGradient id="cup-handle" x1=".2" y1="0" x2=".65" y2="1">
+                <stop stop-color="#f8a35d"/>
+                <stop offset=".45" stop-color="#da6339"/>
+                <stop offset="1" stop-color="#873225"/>
+              </linearGradient>
+              <linearGradient id="saucer" x1=".1" y1="0" x2=".6" y2="1">
+                <stop stop-color="#b6d6c1"/>
+                <stop offset=".45" stop-color="#83b5a6"/>
+                <stop offset=".87" stop-color="#548d86"/>
+                <stop offset="1" stop-color="#316266"/>
+              </linearGradient>
+              <linearGradient id="rim" x1="0" y1=".2" x2=".8" y2="1">
+                <stop stop-color="#fff0c8"/>
+                <stop offset=".6" stop-color="#ffd18a"/>
+                <stop offset="1" stop-color="#eb9858"/>
+              </linearGradient>
+              <radialGradient id="coffee" cx=".59" cy=".35" r=".68">
+                <stop stop-color="#251820"/>
+                <stop offset=".64" stop-color="#3f211e"/>
+                <stop offset=".88" stop-color="#713a24"/>
+                <stop offset="1" stop-color="#b86432"/>
+              </radialGradient>
+              <linearGradient id="bread-side" x1=".2" y1="0" x2=".4" y2="1">
+                <stop stop-color="#ffca6c"/>
+                <stop offset=".3" stop-color="#db7b32"/>
+                <stop offset=".7" stop-color="#b85625"/>
+                <stop offset="1" stop-color="#7e331f"/>
+              </linearGradient>
+              <radialGradient id="bread-top" cx=".42" cy=".24" r=".82">
+                <stop stop-color="#ffdc87"/>
+                <stop offset=".54" stop-color="#e9943a"/>
+                <stop offset=".85" stop-color="#c66428"/>
+                <stop offset="1" stop-color="#9e4121"/>
+              </radialGradient>
+              <linearGradient id="bread-ridge" x1="0" y1="0" x2=".3" y2="1">
+                <stop stop-color="#ffdb83"/>
+                <stop offset=".46" stop-color="#f5ab4d"/>
+                <stop offset="1" stop-color="#ce6e2c"/>
+              </linearGradient>
+              <linearGradient id="bean" x1="0" y1="0" x2=".9" y2=".8">
+                <stop stop-color="#b96e3e"/>
+                <stop offset=".55" stop-color="#7a3d27"/>
+                <stop offset="1" stop-color="#42241e"/>
+              </linearGradient>
+              <filter id="soft-shadow" x="-25%" y="-70%" width="150%" height="240%">
+                <feGaussianBlur stdDeviation="8"/>
+              </filter>
+              <g id="coffee-bean">
+                <path d="M-20 0c-1-10 11-16 23-15C15-14 23-8 21 2S9 17-3 15-20 10-20 0Z" fill="url(#bean)" stroke="#251e20" stroke-width="2"/>
+                <path d="M-16-4C-8-13 9 9 17 3 9 13-9-7-16-4Z" fill="#35201f"/>
+                <path d="M-15-7q8-7 17-4" fill="none" stroke="#dd9c65" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g id="sugar">
+                <path d="M-4-3 2-5 5-1 3 4-3 4-5 1Z" fill="#fff1ce" stroke="#a85a2c" stroke-width=".7"/>
+                <path d="M-3-2 1-4 3-2-1 0Z" fill="#fffdf2"/>
+              </g>
+              <g id="petal">
+                <path d="M0-6-11-29 0-50 11-29Z"/>
+                <path d="M0-25-3-30 0-36 3-30Z" fill="#cb5832"/>
+              </g>
+              <g id="folk-star" fill="#ffe5ae">
+                <use href="#petal"/>
+                <use href="#petal" transform="rotate(45)"/>
+                <use href="#petal" transform="rotate(90)"/>
+                <use href="#petal" transform="rotate(135)"/>
+                <use href="#petal" transform="rotate(180)"/>
+                <use href="#petal" transform="rotate(225)"/>
+                <use href="#petal" transform="rotate(270)"/>
+                <use href="#petal" transform="rotate(315)"/>
+                <path d="M0-8 8 0 0 8-8 0Z"/>
+              </g>
+              <clipPath id="cup-clip">
+                <path d="M119 235C122 350 166 431 239 459 278 474 353 474 392 459 462 432 505 359 510 235Z"/>
+              </clipPath>
+            </defs>
+
+            <g fill="#f9d58b">
+              <use href="#spark" transform="translate(181 148) scale(.9)"/>
+              <use href="#spark" transform="translate(206 118) scale(.36)"/>
+              <use href="#spark" transform="translate(439 105) scale(1.05)"/>
+              <use href="#spark" transform="translate(460 133) scale(.42)"/>
+              <use href="#spark" transform="translate(581 187) scale(.77)"/>
+              <use href="#spark" transform="translate(77 302) scale(.52)"/>
+              <circle cx="146" cy="178" r="2.3"/>
+              <circle cx="544" cy="138" r="2.1"/>
+              <circle cx="409" cy="152" r="1.8"/>
+            </g>
+
+            <g fill="url(#steam)">
+              <path d="M245 207C211 174 266 154 262 123 260 106 230 96 242 68 247 55 265 42 263 23 281 46 248 68 257 85 265 100 284 106 282 128 279 158 234 169 245 207Z"/>
+              <path d="M313 210C264 178 324 150 318 127 315 111 289 99 297 75 305 51 347 42 336 7 367 45 314 61 315 82 316 102 342 109 339 132 336 162 288 175 313 210Z"/>
+              <path d="M373 215C342 187 386 169 378 146 375 132 358 124 359 106 361 86 382 80 385 56 400 80 370 95 377 111 386 130 405 141 392 165 384 181 366 191 373 215Z"/>
+            </g>
+            <g fill="none" stroke="#fcf1d2" stroke-linecap="round" opacity=".45">
+              <path d="M233 182c1-21 26-30 27-50" stroke-width="1.4"/>
+              <path d="M306 75c5-18 25-23 30-39" stroke-width="1.3"/>
+              <path d="M369 188c4-13 18-21 21-33" stroke-width="1.6"/>
+            </g>
+
+            <ellipse cx="361" cy="503" rx="310" ry="43" fill="#061a26" opacity=".65" filter="url(#soft-shadow)"/>
+            <ellipse cx="334" cy="493" rx="269" ry="41" fill="#071c27" opacity=".76"/>
+
+            <path d="M48 453C47 489 112 521 211 535 303 548 436 542 506 520 557 504 590 482 594 454L586 443 58 441Z" fill="#24505a" stroke="#0a252f" stroke-width="4"/>
+            <path d="M53 456C76 497 208 518 323 518S558 497 589 456" fill="none" stroke="#5a9690" stroke-width="6"/>
+            <ellipse cx="321" cy="450" rx="273" ry="76" fill="url(#saucer)" stroke="#112f36" stroke-width="4"/>
+            <ellipse cx="321" cy="450" rx="264" ry="69" fill="none" stroke="#d1e2c5" stroke-width="3"/>
+            <path d="M82 447C89 412 218 392 326 393 438 391 550 415 562 447 553 475 435 501 322 500 215 500 89 478 82 447Z" fill="#62958b"/>
+            <path d="M99 463Q158 495 283 498M79 435q31-26 99-32" fill="none" stroke="#d6e4c6" stroke-width="3.3" stroke-linecap="round"/>
+            <path d="M72 472Q97 487 142 494M188 510q75 14 146 12" fill="none" stroke="#f0e9c7" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+            <ellipse cx="329" cy="452" rx="184" ry="40" fill="#254e50" opacity=".6"/>
+            <ellipse cx="322" cy="450" rx="147" ry="32" fill="#173a42" opacity=".65"/>
+
+            <path d="M482 254C522 217 592 235 609 273 632 325 579 395 465 408L450 373C517 370 581 326 573 288 567 264 527 266 505 289Z" fill="url(#cup-handle)" stroke="#4b2824" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M507 256C542 234 589 251 596 280 603 306 577 345 545 359" fill="none" stroke="#ffb778" stroke-width="5" stroke-linecap="round"/>
+            <path d="M576 286C581 324 530 365 480 373L477 391C548 380 594 328 587 293Z" fill="#973e2b" opacity=".7"/>
+            <path d="M507 284C532 263 565 268 572 286" fill="none" stroke="#813126" stroke-width="4" stroke-linecap="round"/>
+
+            <path d="M218 439 226 465C239 488 381 488 402 464L409 439Z" fill="#8b382b" stroke="#38262a" stroke-width="4"/>
+            <path d="M236 466Q313 483 392 465" fill="none" stroke="#e28c4c" stroke-width="3" stroke-linecap="round"/>
+
+            <path d="M119 235C122 350 166 431 239 459 278 474 353 474 392 459 462 432 505 359 510 235Z" fill="url(#porcelain)" stroke="#40252a" stroke-width="4"/>
+            <g clip-path="url(#cup-clip)">
+              <path d="M118 245Q146 416 259 452C302 465 374 455 421 433L400 474 240 487 124 375Z" fill="#883427" opacity=".35"/>
+              <path d="M468 264C476 349 440 421 387 446 449 432 514 362 530 257Z" fill="#6d2b29" opacity=".37"/>
+              <path d="M137 274C139 319 159 375 187 401 156 341 160 311 157 281Z" fill="#ffb468" opacity=".64"/>
+              <path d="M162 299Q169 344 185 365" fill="none" stroke="#ffc37c" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+              <path d="M116 268C187 320 436 323 511 267M133 290C214 334 429 337 497 291" fill="none" stroke="#f9bc73" stroke-width="2.6" opacity=".8"/>
+              <path d="M174 397Q306 471 457 396" fill="none" stroke="#f5b272" stroke-width="3" opacity=".87"/>
+              <path d="M184 410Q303 480 449 408" fill="none" stroke="#f5b272" stroke-width="1.6" opacity=".68"/>
+
+              <use href="#folk-star" transform="translate(313 377) scale(.94)"/>
+              <use href="#folk-star" transform="translate(200 355) rotate(-14) scale(.53 .68)"/>
+              <use href="#folk-star" transform="translate(426 355) rotate(14) scale(.53 .68)"/>
+              <g fill="#ffdaa0">
+                <path d="M253 348 261 365 253 382 245 365Z"/>
+                <path d="M373 348 381 365 373 382 365 365Z"/>
+                <path d="M153 315 159 330 155 345 149 330Z"/>
+                <path d="M473 315 479 330 475 345 469 330Z"/>
+                <circle cx="251" cy="392" r="3.1"/>
+                <circle cx="375" cy="392" r="3.1"/>
+                <circle cx="253" cy="339" r="3"/>
+                <circle cx="373" cy="339" r="3"/>
+                <path d="M223 319l4 7-4 7-4-7ZM402 319l4 7-4 7-4-7Z"/>
+                <path d="M224 389l4 7-4 7-4-7ZM401 389l4 7-4 7-4-7Z"/>
+              </g>
+            </g>
+
+            <ellipse cx="314.5" cy="235" rx="195.5" ry="60.5" fill="#d87942" stroke="#48272a" stroke-width="4"/>
+            <ellipse cx="314.5" cy="231.5" rx="194.5" ry="58" fill="url(#rim)" stroke="#f8bd7b" stroke-width="2.5"/>
+            <ellipse cx="314.5" cy="231.5" rx="179" ry="46.5" fill="#96492d"/>
+            <ellipse cx="314.5" cy="236" rx="177.5" ry="43" fill="url(#coffee)"/>
+            <path d="M140 230C153 201 254 186 347 192 245 180 157 198 140 230Z" fill="#ffdfa1" opacity=".78"/>
+            <path d="M155 243C178 265 251 271 312 273 401 273 454 257 474 243" fill="none" stroke="#c57e3f" stroke-width="3.2" opacity=".88" stroke-linecap="round"/>
+            <path d="M173 233C199 211 254 213 277 217 219 215 207 231 233 234 261 238 285 225 321 228 284 226 259 246 212 241 191 239 193 232 203 226 192 226 182 229 173 233Z" fill="#a56337" opacity=".62"/>
+            <path d="M386 212Q447 216 456 232M420 241q-20 11-58 13" fill="none" stroke="#e3a65b" stroke-width="2.2" stroke-linecap="round" opacity=".62"/>
+            <g fill="#e4a866" opacity=".8">
+              <ellipse cx="176" cy="242" rx="5.2" ry="2.5"/>
+              <ellipse cx="190" cy="246" rx="2.8" ry="1.5"/>
+              <ellipse cx="205" cy="251" rx="3.8" ry="1.7"/>
+              <ellipse cx="385" cy="263" rx="4" ry="1.8"/>
+              <ellipse cx="405" cy="257" rx="2.4" ry="1.4"/>
+              <ellipse cx="412" cy="259" rx="3" ry="1.6"/>
+              <ellipse cx="455" cy="239" rx="3.2" ry="1.6"/>
+              <ellipse cx="293" cy="262" rx="3.2" ry="1.5"/>
+              <ellipse cx="280" cy="261" rx="2.4" ry="1.1"/>
+            </g>
+            <path d="M137 221C155 196 218 184 266 182M149 255q48 26 150 29" fill="none" stroke="#fff1c8" stroke-width="3.4" stroke-linecap="round"/>
+
+            <g transform="translate(423 367) rotate(-8 124 85)">
+              <ellipse cx="132" cy="147" rx="134" ry="26" fill="#071c25" opacity=".69" filter="url(#soft-shadow)"/>
+              <path d="M7 63C8 42 29 24 51 21 65 7 92 3 119 7 148-1 178 6 191 15 227 15 246 38 246 55 264 69 268 99 251 119 237 141 208 155 172 157 144 168 115 164 93 160 68 164 36 150 25 134 4 124-9 91 7 63Z" fill="url(#bread-side)" stroke="#44241e" stroke-width="4.3" stroke-linejoin="round"/>
+              <path d="M13 77C8 102 24 127 41 130 57 146 69 145 87 150M196 146Q235 139 249 112" fill="none" stroke="#e08a3b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M23 89Q14 111 32 132M66 103C54 120 67 145 81 153M115 113Q108 144 132 158M163 114Q172 143 154 159M210 103Q229 117 208 146M238 82Q257 106 239 130" fill="none" stroke="#81371e" stroke-width="5" stroke-linecap="round" opacity=".84"/>
+              <path d="M28 94Q22 112 36 122M76 118Q77 137 91 144M123 130Q126 144 137 148M185 123Q190 137 179 147M227 104Q235 118 226 129" fill="none" stroke="#f0aa51" stroke-width="4" stroke-linecap="round"/>
+              <path d="M9 65C9 42 28 25 53 24 66 8 93 7 118 10 146 1 180 7 191 19 222 18 250 42 248 63 254 86 226 111 201 114 179 130 148 127 124 121 102 130 72 122 58 112 32 110 5 91 9 65Z" fill="url(#bread-top)" stroke="#9e431f" stroke-width="3"/>
+              <path d="M27 86C5 60 39 29 78 22 135 5 211 23 228 52 251 90 192 118 137 113 86 112 40 95 48 67 56 40 105 27 148 35 191 40 213 65 189 82 167 100 123 98 99 87 72 74 87 55 114 52 139 48 164 55 165 66 166 76 144 82 127 75" fill="none" stroke="#87351d" stroke-width="12.5" stroke-linecap="round"/>
+              <path d="M25 81C6 52 50 22 92 17 148 7 211 26 226 52 245 85 188 108 138 104 94 103 47 88 54 64 61 43 106 32 147 40 186 46 201 64 184 77 163 94 126 90 104 80 85 70 99 56 119 55 140 53 160 58 160 66 159 72 144 76 130 71" fill="none" stroke="url(#bread-ridge)" stroke-width="12" stroke-linecap="round"/>
+              <path d="M29 53Q42 33 73 27M92 20Q134 11 167 24M185 31Q218 42 222 61M216 78Q201 95 172 99M121 105Q85 100 69 86M60 66Q67 48 97 44M125 41Q163 40 182 58M161 84Q140 90 113 80M111 62q13-8 28-4" fill="none" stroke="#ffe096" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M10 72Q24 103 57 99M69 114Q96 124 117 116M199 108Q230 101 243 79" fill="none" stroke="#ffbd5b" stroke-width="4" stroke-linecap="round"/>
+              <g>
+                <use href="#sugar" transform="translate(42 46) rotate(17) scale(1 .75)"/>
+                <use href="#sugar" transform="translate(51 36) rotate(-18) scale(.75 .65)"/>
+                <use href="#sugar" transform="translate(75 27) rotate(22) scale(.72 .84)"/>
+                <use href="#sugar" transform="translate(103 18) rotate(-26) scale(.96 .74)"/>
+                <use href="#sugar" transform="translate(146 20) rotate(8) scale(.75 .64)"/>
+                <use href="#sugar" transform="translate(159 24) rotate(-10) scale(.85 .9)"/>
+                <use href="#sugar" transform="translate(193 38) rotate(28) scale(1 .7)"/>
+                <use href="#sugar" transform="translate(206 48) rotate(-24) scale(.67)"/>
+                <use href="#sugar" transform="translate(220 69) rotate(13) scale(.94 .74)"/>
+                <use href="#sugar" transform="translate(192 91) rotate(-28) scale(.86 .7)"/>
+                <use href="#sugar" transform="translate(176 98) rotate(22) scale(.7)"/>
+                <use href="#sugar" transform="translate(145 104) rotate(-36) scale(.94 .7)"/>
+                <use href="#sugar" transform="translate(94 97) rotate(13) scale(.9 .76)"/>
+                <use href="#sugar" transform="translate(68 85) rotate(-17) scale(.65)"/>
+                <use href="#sugar" transform="translate(60 62) rotate(30) scale(.8 .7)"/>
+                <use href="#sugar" transform="translate(88 49) rotate(-24) scale(.88 .72)"/>
+                <use href="#sugar" transform="translate(128 42) rotate(-37) scale(.7)"/>
+                <use href="#sugar" transform="translate(165 52) rotate(14) scale(.95 .75)"/>
+                <use href="#sugar" transform="translate(177 72) rotate(-10) scale(.74 .8)"/>
+                <use href="#sugar" transform="translate(139 85) rotate(26) scale(.8 .7)"/>
+                <use href="#sugar" transform="translate(109 73) rotate(-24) scale(.9 .77)"/>
+                <use href="#sugar" transform="translate(130 60) rotate(-8) scale(.72 .7)"/>
+                <use href="#sugar" transform="translate(30 82) rotate(-38) scale(.86 .67)"/>
+                <use href="#sugar" transform="translate(57 105) rotate(22) scale(.78 .6)"/>
+                <use href="#sugar" transform="translate(233 88) rotate(25) scale(.84 .7)"/>
+              </g>
+            </g>
+
+            <g>
+              <ellipse cx="64" cy="518" rx="26" ry="8" fill="#071d26" opacity=".67"/>
+              <ellipse cx="102" cy="538" rx="27" ry="7" fill="#071d26" opacity=".67"/>
+              <use href="#coffee-bean" transform="translate(63 509) rotate(-26) scale(.94)"/>
+              <use href="#coffee-bean" transform="translate(105 528) rotate(25) scale(1 .95)"/>
+              <use href="#coffee-bean" transform="translate(375 539) rotate(-13) scale(.84 .76)"/>
+              <path d="M20 530h36m86 9h33m222-3h37m182 7h60" fill="none" stroke="#758778" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+              <g fill="#dc9b52">
+                <path d="m441 527 6-3 4 5-4 3Z"/>
+                <path d="m468 538 4-3 5 3-3 3Z"/>
+                <path d="m672 496 6-1 3 5-5 2Z"/>
+                <circle cx="659" cy="514" r="2.8"/>
+                <circle cx="452" cy="541" r="1.9"/>
+                <circle cx="688" cy="505" r="2"/>
+              </g>
+              <use href="#sugar" transform="translate(643 531) rotate(26) scale(.76)"/>
+              <use href="#sugar" transform="translate(421 533) rotate(-12) scale(.59)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <svg class="grain" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <pattern id="grain-tile" width="180" height="180" patternUnits="userSpaceOnUse">
+          <path d="M0 0h180v180H0z" filter="url(#paper-grain)"/>
+        </pattern>
+      </defs>
+      <path fill="url(#grain-tile)" d="M0 0H4000V2000H0Z"/>
+    </svg>
+    <svg class="paper-edge" viewBox="0 0 1440 18" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 7Q132 1 249 7T511 8Q660 3 810 8T1082 7Q1243 1 1440 8V18H0Z"/>
+    </svg>
+  </header>
+
+  <main>
+    <div class="wrap details">
+      <section id="meny" aria-labelledby="menyrubrik">
+        <div class="section-heading">
+          <h2 id="menyrubrik">Vår meny</h2>
+          <svg class="heading-stars" viewBox="0 0 45 48" fill="currentColor" aria-hidden="true">
+            <use href="#spark" transform="translate(15 27) scale(1.1)"/>
+            <use href="#spark" transform="translate(34 10) scale(.58)"/>
+            <use href="#spark" transform="translate(36 36) scale(.35)"/>
+          </svg>
+        </div>
+
+        <div class="menu-columns">
+          <div class="menu-group">
+            <h3>
+              <svg class="menu-icon" viewBox="0 0 42 42" aria-hidden="true"><use href="#cup-icon"/></svg>
+              I koppen
+            </h3>
+            <dl>
+              <div class="menu-row">
+                <dt>Bryggkaffe</dt>
+                <dd>32 kr</dd>
+              </div>
+              <div class="menu-row">
+                <dt>Cappuccino</dt>
+                <dd>45 kr</dd>
+              </div>
+              <div class="menu-row">
+                <dt>Kaffe latte</dt>
+                <dd>48 kr</dd>
+              </div>
+              <div class="menu-row">
+                <dt>Varm choklad</dt>
+                <dd>46 kr</dd>
+              </div>
+              <div class="menu-row">
+                <dt>Te</dt>
+                <dd>32 kr</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="menu-group">
+            <h3>
+              <svg class="menu-icon" viewBox="0 0 42 42" aria-hidden="true"><use href="#bun-icon"/></svg>
+              Till kaffet
+            </h3>
+            <dl>
+              <div class="menu-row">
+                <dt>Kanelbulle</dt>
+                <dd>36 kr</dd>
+              </div>
+              <div class="menu-row">
+                <dt>Kardemummabulle</dt>
+                <dd>38 kr</dd>
+              </div>
+              <div class="menu-row">
+                <dt>Chokladboll</dt>
+                <dd>28 kr</dd>
+              </div>
+              <div class="menu-row">
+                <dt>Blåbärspaj</dt>
+                <dd>55 kr</dd>
+              </div>
+              <div class="menu-row">
+                <dt>Ostfralla</dt>
+                <dd>45 kr</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="hours" id="oppettider" aria-labelledby="tidsrubrik">
+        <div class="hours-heading">
+          <svg class="clock-icon" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="21" cy="21" r="17"/>
+            <path d="M21 11v10l7 5M21 5v2M21 35v2M5 21h2M35 21h2"/>
+            <circle cx="21" cy="21" r="1.4" fill="currentColor"/>
+          </svg>
+          <h2 id="tidsrubrik">Öppettider</h2>
+        </div>
+        <dl>
+          <div class="hours-row">
+            <dt>Måndag–fredag</dt>
+            <dd><time datetime="07:30">07.30</time>–<time datetime="18:00">18.00</time></dd>
+          </div>
+          <div class="hours-row">
+            <dt>Lördag</dt>
+            <dd><time datetime="09:00">09.00</time>–<time datetime="17:00">17.00</time></dd>
+          </div>
+          <div class="hours-row">
+            <dt>Söndag</dt>
+            <dd><time datetime="10:00">10.00</time>–<time datetime="16:00">16.00</time></dd>
+          </div>
+        </dl>
+        <svg class="hours-landscape" viewBox="0 0 410 108" aria-hidden="true">
+          <circle cx="286" cy="51" r="29" fill="#f1c276"/>
+          <g stroke="#d7a75c" stroke-width="1.7" stroke-linecap="round">
+            <path d="M286 10V3M309 16l5-7M324 33l8-3M261 17l-5-7M248 33l-8-3"/>
+          </g>
+          <path d="M0 67Q53 31 119 55T241 59Q288 40 330 55T410 46V108H0Z" fill="#b5d1be"/>
+          <path d="M0 78Q65 58 125 73C193 90 248 42 312 63T410 59V108H0Z" fill="#8db5a3"/>
+          <path d="M0 76Q76 73 127 86T243 82Q313 68 410 77V108H0Z" fill="#709d8e"/>
+          <g fill="#568579">
+            <use href="#tree-line" transform="translate(14 86) scale(.46 .36)"/>
+            <use href="#tree-line" transform="translate(258 88) scale(.51 .4)"/>
+          </g>
+          <path d="M0 83Q83 77 169 88T320 87Q375 77 410 80V108H0Z" fill="#426d65"/>
+          <path d="M118 88Q151 83 180 87T272 87Q222 91 232 95T317 102L288 108H153Q177 101 206 98T164 92Z" fill="#c6dfce"/>
+          <g fill="#28554f">
+            <use href="#fir" transform="translate(1 105) scale(.65 .75)"/>
+            <use href="#fir" transform="translate(24 101) scale(.46 .52)"/>
+            <use href="#fir" transform="translate(48 105) scale(.54 .7)"/>
+            <use href="#fir" transform="translate(76 104) scale(.37 .45)"/>
+            <use href="#fir" transform="translate(96 106) scale(.44 .56)"/>
+            <use href="#fir" transform="translate(339 105) scale(.45 .58)"/>
+            <use href="#fir" transform="translate(365 104) scale(.58 .78)"/>
+            <use href="#fir" transform="translate(393 104) scale(.44 .54)"/>
+            <use href="#fir" transform="translate(409 102) scale(.68 .83)"/>
+            <path d="M0 97Q87 90 148 108H0ZM307 108Q360 95 410 95V108Z"/>
+          </g>
+          <g fill="none" stroke="#416c61" stroke-width="1.8" stroke-linecap="round">
+            <path d="M126 33q5-2 10 4 4-7 10-7M161 23q4-1 7 3 4-5 8-5M196 46q4-2 8 3 4-6 8-5"/>
+          </g>
+        </svg>
+      </section>
+    </div>
+
+    <section class="wrap about" id="om-oss" aria-labelledby="omrubrik">
+      <svg class="cabin" viewBox="0 0 540 355" role="img" aria-labelledby="cabin-title">
+        <title id="cabin-title">Ett litet rött kafé med lysande fönster bland snötäckta granar under norrskenet.</title>
+        <defs>
+          <clipPath id="cabin-frame">
+            <path d="M13 322V219C13 93 119 9 270 9s257 84 257 210v103Q272 367 13 322Z"/>
+          </clipPath>
+          <linearGradient id="cabin-sky" x1="0" y1="0" x2=".15" y2="1">
+            <stop stop-color="#102f40"/>
+            <stop offset=".6" stop-color="#276060"/>
+            <stop offset="1" stop-color="#8eb6a5"/>
+          </linearGradient>
+          <linearGradient id="window-light" x1="0" y1="0" x2=".3" y2="1">
+            <stop stop-color="#fff1ac"/>
+            <stop offset="1" stop-color="#e9a549"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#cabin-frame)">
+          <path fill="url(#cabin-sky)" d="M0 0h540v355H0z"/>
+          <path d="M-10 191Q88 95 236 96T472 8" fill="none" stroke="#77c7a9" stroke-width="44" opacity=".2"/>
+          <path d="M-10 213Q84 118 231 113T487 20" fill="none" stroke="#83d5af" stroke-width="13" opacity=".42"/>
+          <path d="M-10 223Q85 125 239 119T504 24" fill="none" stroke="#a3d8b8" stroke-width="2.5" opacity=".6"/>
+          <path d="M141 192Q238 115 350 109T539 39" fill="none" stroke="#79c9ab" stroke-width="25" opacity=".25"/>
+          <path d="M154 199Q261 122 379 116T539 54" fill="none" stroke="#96d5b9" stroke-width="3" opacity=".5"/>
+          <g fill="#ffe0a2">
+            <use href="#spark" transform="translate(208 47) scale(.6)"/>
+            <use href="#spark" transform="translate(327 75) scale(.67)"/>
+            <use href="#spark" transform="translate(148 132) scale(.49)"/>
+            <use href="#spark" transform="translate(414 132) scale(.5)"/>
+            <use href="#spark" transform="translate(106 85) scale(.36)"/>
+            <circle cx="128" cy="111" r="1.8"/>
+            <circle cx="245" cy="67" r="1.7"/>
+            <circle cx="199" cy="119" r="1.5"/>
+            <circle cx="279" cy="42" r="1.5"/>
+            <circle cx="311" cy="119" r="1.9"/>
+            <circle cx="369" cy="99" r="1.5"/>
+            <circle cx="384" cy="46" r="1.5"/>
+            <circle cx="78" cy="142" r="1.7"/>
+            <circle cx="460" cy="159" r="2"/>
+            <circle cx="425" cy="82" r="1.7"/>
+          </g>
+          <path d="M0 225Q90 150 174 186T341 180Q451 136 540 191V355H0Z" fill="#467e75"/>
+          <g fill="#255651">
+            <use href="#tree-line" transform="translate(0 255) scale(.94 .77)"/>
+            <use href="#tree-line" transform="translate(260 250) scale(.95 .83)"/>
+          </g>
+          <path d="M0 247Q146 221 263 251T540 230V355H0Z" fill="#bdd5c5"/>
+          <g fill="#153f40">
+            <use href="#fir" transform="translate(35 271) scale(1.2 1.46)"/>
+            <use href="#fir" transform="translate(80 267) scale(.76 1.14)"/>
+            <use href="#fir" transform="translate(119 267) scale(1.03 1.4)"/>
+            <use href="#fir" transform="translate(415 263) scale(.91 1.25)"/>
+            <use href="#fir" transform="translate(463 261) scale(1.22 1.54)"/>
+            <use href="#fir" transform="translate(506 278) scale(1.12 1.25)"/>
+          </g>
+          <g fill="none" stroke="#d4e4d3" stroke-width="3" stroke-linecap="round" opacity=".7">
+            <path d="m20 180 14-7 13 6M12 204l20-8 23 9M22 228l13-6 22 8M104 182l15-6 10 6M99 206l20-7 15 7M449 156l14-6 11 5M439 186l21-9 24 8M435 213l26-10 23 9"/>
+          </g>
+          <path d="M0 258Q99 234 203 263T411 260Q474 242 540 258V355H0Z" fill="#e1e9d8"/>
+          <path d="M121 281Q248 249 427 274 324 304 121 281Z" fill="#94b7a9"/>
+          <path d="M321 164V124H346V186Z" fill="#733d31" stroke="#183b3b" stroke-width="3"/>
+          <path d="M316 121h34v9h-34z" fill="#e0e6ce" stroke="#183b3b" stroke-width="3"/>
+          <path d="M333 116C310 94 360 92 347 73 336 57 362 45 373 42 362 54 348 58 357 70 372 94 329 98 333 116Z" fill="#e2ece0" opacity=".52"/>
+          <path d="M149 193H381V273H149Z" fill="#a74632" stroke="#183b3b" stroke-width="3"/>
+          <path d="M149 193 220 130 293 193V274H149Z" fill="#c25c3d" stroke="#183b3b" stroke-width="3"/>
+          <g fill="none" stroke="#873929" stroke-width="1.5" opacity=".7">
+            <path d="M161 191v79M175 178v94M189 169v104M203 157v117M217 143v130M231 147v125M245 156v118M259 168v105M273 182v91M307 192v80M322 192v80M337 192v80M352 192v80M367 192v80"/>
+          </g>
+          <path d="M220 130H336L402 195H285Z" fill="#254a48" stroke="#183b3b" stroke-width="3"/>
+          <path d="M131 197 219 119Q275 116 339 121L404 188Q409 197 398 197L288 198 220 138 142 206Q130 211 131 197Z" fill="#eaf0dc" stroke="#183b3b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M222 136 337 133 391 188H287Z" fill="#b9d1c1"/>
+          <path d="M297 196H393" fill="none" stroke="#f7f2dc" stroke-width="5" stroke-linecap="round"/>
+          <path d="M153 200V274M287 199V274M379 198V272" fill="none" stroke="#edc48b" stroke-width="5"/>
+          <path d="M151 273H384" fill="none" stroke="#5b3e31" stroke-width="7"/>
+          <path d="M205 212H239V273H205Z" fill="#234948" stroke="#f0d7a0" stroke-width="4"/>
+          <path d="M212 220h20v23h-20z" fill="url(#window-light)"/>
+          <path d="M222 220v23M212 232h20" stroke="#634331" stroke-width="2"/>
+          <circle cx="232" cy="254" r="2.3" fill="#f1bf69"/>
+          <g fill="url(#window-light)" stroke="#f1d8a1" stroke-width="4">
+            <path d="M165 214h27v34h-27zM251 214h24v34h-24zM305 213h55v35h-55z"/>
+            <circle cx="220" cy="173" r="12"/>
+          </g>
+          <g fill="none" stroke="#774431" stroke-width="2.5">
+            <path d="M178 214v34M165 231h27M263 214v34M251 231h24M332 213v35M305 231h55M220 161v24M208 173h24"/>
+          </g>
+          <path d="M160 251h38M247 251h32M300 251h65M198 275h48" fill="none" stroke="#e9e9cf" stroke-width="5" stroke-linecap="round"/>
+          <path d="M200 278Q177 287 203 296T165 321Q146 328 142 352H281Q247 330 259 314T241 277Z" fill="#b3cdbf"/>
+          <path d="M174 319Q227 304 216 295M193 342q-2-12 24-19" fill="none" stroke="#f1f1dc" stroke-width="3" stroke-linecap="round"/>
+          <path d="M0 292Q77 264 167 287Q89 286 36 322ZM540 275Q456 260 359 285T294 307Q371 286 540 303Z" fill="#c2d7c8"/>
+          <g fill="#173f3f">
+            <use href="#fir" transform="translate(7 329) scale(1.16 1.32)"/>
+            <use href="#fir" transform="translate(66 322) scale(.9 .95)"/>
+            <use href="#fir" transform="translate(95 334) scale(.6 .72)"/>
+            <use href="#fir" transform="translate(446 325) scale(.7 .9)"/>
+            <use href="#fir" transform="translate(495 333) scale(1.09 1.19)"/>
+            <use href="#fir" transform="translate(528 330) scale(.78 .91)"/>
+          </g>
+          <path d="M0 318Q80 296 137 330L145 355H0ZM345 355Q398 312 448 316T540 305V355Z" fill="#8ab09f"/>
+        </g>
+        <g fill="#c47b36">
+          <use href="#spark" transform="translate(48 91) scale(.9)"/>
+          <use href="#spark" transform="translate(72 68) scale(.42)"/>
+          <use href="#spark" transform="translate(485 74) scale(.85)"/>
+          <use href="#spark" transform="translate(503 99) scale(.43)"/>
+        </g>
+      </svg>
+
+      <div class="about-copy">
+        <p class="eyebrow">Om oss</p>
+        <h2 id="omrubrik">En stund i värmen</h2>
+        <p>Hos oss i Umeå börjar morgonen med doften av nymalet kaffe och kardemumma. Vi bakar i små omgångar under dagen, så det finns ofta en ljummen bulle till kaffet.</p>
+        <p>Slå dig ner med en vän, en bok eller bara dina egna tankar. Här får fikat ta sin tid.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#toppen" aria-label="Kafé Norrsken, tillbaka till början">
+        <svg class="brand-mark" viewBox="0 0 50 50" aria-hidden="true"><use href="#brand-symbol"/></svg>
+        <span class="brand-name">Kafé Norrsken</span>
+      </a>
+      <a class="back-top" href="#toppen">
+        Till toppen
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow" transform="rotate(180 12 12)"/></svg>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

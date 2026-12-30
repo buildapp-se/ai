@@ -1,0 +1,59 @@
+// "Samma uppdrag, fyra AI:er": opens a saved page in a sandboxed frame, and shows the names once the reader has chosen. Nothing is stored or sent.
+(() => {
+  const sec = document.getElementById('prova');
+  const box = sec.querySelector('dialog');
+  const load = box.querySelector('.pv-load');
+  sec.classList.add('has-prova');
+
+  // The page runs without this site's origin: no storage, no cookies, no way out. Why srcdoc and not src: prova.mjs.
+  let turn = 0;
+  async function open(btn) {
+    const mine = ++turn;
+    box.querySelector('h3').textContent = btn.dataset.title;
+    load.textContent = 'Hämtar sidan …';
+    box.showModal();
+    box.querySelector('[data-close]').focus();
+    try {
+      const res = await fetch(btn.dataset.page);
+      if (!res.ok) throw new Error(`${res.status}`);
+      const html = await res.text();
+      if (mine !== turn) return; // closed meanwhile
+      const frame = document.createElement('iframe');
+      frame.setAttribute('sandbox', 'allow-scripts');
+      frame.title = btn.dataset.title;
+      frame.srcdoc = html;
+      load.textContent = '';
+      box.append(frame);
+    } catch {
+      if (mine === turn) load.textContent = 'Sidan gick inte att hämta. Kontrollera nätet, stäng och försök igen.';
+    }
+  }
+  box.addEventListener('close', () => { turn++; box.querySelector('iframe')?.remove(); }); // a game must not keep running
+  box.querySelector('[data-close]').addEventListener('click', () => box.close());
+
+  function choose(task, card) {
+    task.classList.toggle('is-shown', card !== null);
+    for (const c of task.querySelectorAll('.pv-card')) {
+      c.classList.toggle('is-yours', c === card);
+      c.querySelector('.pv-yours').hidden = c !== card;
+      c.querySelector('[data-pick]').setAttribute('aria-pressed', String(c === card));
+    }
+    const text = (s) => card.querySelector(s).textContent;
+    task.querySelector('.pv-said').textContent = card ? `Du valde ${card.querySelector('h3').firstChild.textContent.trim()}, byggd av ${text('.pv-name b')} med ${text('.pv-name span')}.` : '';
+    task.querySelector('[data-show]').textContent = card ? 'Dölj namnen och börja om' : 'Visa namnen utan att välja';
+  }
+
+  for (const task of sec.querySelectorAll('.pv-for')) {
+    task.addEventListener('click', (e) => {
+      const card = e.target.closest('.pv-card');
+      if (e.target.closest('[data-page], .pv-card img')) open(card.querySelector('[data-page]'));
+      else if (e.target.closest('[data-pick]')) choose(task, card);
+      else if (e.target.closest('[data-show]')) {
+        if (task.classList.contains('is-shown')) return choose(task, null);
+        task.classList.add('is-shown');
+        task.querySelector('.pv-said').textContent = 'Nu står namnen under varje sida.';
+        task.querySelector('[data-show]').textContent = 'Dölj namnen och börja om';
+      }
+    });
+  }
+})();

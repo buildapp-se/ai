@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src data:; media-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><script src="prova/lank.js?v=0c9957c49a"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafé Norrsken i Umeå – kaffe, fika och öppettider</title>
+<meta name="description" content="Kafé Norrsken är ett litet kafé i Umeå. Här hittar du meny med priser i kronor, öppettider och berättelsen om stället.">
+<style>
+:root{
+  --natt:#0c1626;
+  --natt2:#14273f;
+  --cream:#faf5ec;
+  --papper:#fffdf8;
+  --ink:#24313d;
+  --ink-soft:#5d6b77;
+  --gron:#2fbf8f;
+  --gron-mork:#1c7a5b;
+  --lila:#8b6fd8;
+  --linje:#e9dfcd;
+  --skugga:0 12px 32px rgba(12,22,38,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--cream);color:var(--ink);line-height:1.6;
+}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:var(--natt)}
+svg{display:block}
+a:focus-visible{outline:3px solid var(--gron);outline-offset:2px;border-radius:6px}
+
+/* Sidhuvud */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(12,22,38,.94);
+}
+.nav{
+  max-width:1100px;margin:0 auto;
+  padding:.7rem clamp(1rem,4vw,2rem);
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#f4efe4}
+.brand .namn{font-family:Georgia,serif;font-size:1.2rem;font-weight:700;letter-spacing:.02em;display:block;line-height:1.1}
+.brand .stad{font-size:.7rem;color:#9fb4c6;text-transform:uppercase;letter-spacing:.16em;display:block;line-height:1.4}
+nav ul{display:flex;flex-wrap:wrap;gap:.15rem;list-style:none}
+nav a{
+  color:#d7e0e9;text-decoration:none;font-size:.95rem;
+  padding:.45rem .85rem;border-radius:999px;display:inline-block;
+}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  background:var(--natt);color:#f6f2e7;
+  padding:clamp(4.5rem,12vw,8rem) 1.25rem clamp(6.5rem,16vw,10rem);
+}
+.hero::before{
+  content:"";position:absolute;inset:-25%;
+  background:
+    radial-gradient(38% 30% at 22% 30%,rgba(47,191,143,.38),transparent 70%),
+    radial-gradient(34% 28% at 72% 22%,rgba(139,111,216,.42),transparent 70%),
+    radial-gradient(46% 34% at 52% 48%,rgba(63,184,175,.30),transparent 72%),
+    radial-gradient(26% 22% at 40% 62%,rgba(244,184,96,.16),transparent 70%);
+  filter:blur(28px);
+  animation:aurora 16s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+  from{transform:translate3d(-4%,-2%,0) rotate(-2deg) scale(1)}
+  to{transform:translate3d(4%,3%,0) rotate(2deg) scale(1.06)}
+}
+.hero-innehall{position:relative;max-width:44rem;margin:0 auto}
+.overline{
+  text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;
+  color:var(--gron);font-weight:700;margin-bottom:1rem;
+}
+.hero h1{
+  color:#fdfaf2;font-size:clamp(2.7rem,9vw,4.6rem);
+  text-shadow:0 4px 30px rgba(0,0,0,.35);
+}
+.hero .ingress{
+  font-size:clamp(1.05rem,3vw,1.3rem);color:#cfd9e2;
+  max-width:33rem;margin:1.1rem auto 2.2rem;
+}
+.knappar{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.85rem 1.7rem;border-radius:999px;
+  font-weight:700;text-decoration:none;font-size:1rem;
+}
+.btn-primar{background:var(--gron);color:#06281c}
+.btn-primar:hover{background:#3fd3a1}
+.btn-sekundar{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn-sekundar:hover{background:rgba(255,255,255,.12)}
+.hero-vagg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(40px,7vw,90px)}
+
+/* Sektioner */
+section{scroll-margin-top:86px}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(3rem,8vw,5.5rem) clamp(1rem,4vw,2rem)}
+.rubrik{font-size:clamp(1.9rem,4.5vw,2.6rem);text-align:center}
+.rubrik::after{
+  content:"";display:block;width:70px;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--gron),var(--lila));
+  margin:.7rem auto 0;
+}
+.under-rubrik{text-align:center;color:var(--ink-soft);max-width:36rem;margin:.9rem auto 2.6rem}
+
+/* Om */
+.om-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(1.5rem,5vw,3.5rem);align-items:center}
+.om-text p{font-size:1.05rem}
+.om-text p + p{margin-top:1rem}
+.om-bild{
+  background:linear-gradient(160deg,var(--natt2),#0a1220);
+  border-radius:24px;padding:clamp(1.5rem,4vw,2.5rem);
+  box-shadow:var(--skugga);
+}
+.om-bild svg{width:100%;max-width:260px;margin:0 auto;height:auto}
+
+/* Meny */
+.meny-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
+.kort{
+  background:var(--papper);border:1px solid var(--linje);
+  border-radius:18px;padding:1.6rem 1.6rem 1.1rem;box-shadow:var(--skugga);
+}
+.kort h3{font-size:1.35rem;display:flex;align-items:center;gap:.55rem;margin-bottom:.9rem;color:var(--natt)}
+.kort h3 svg{color:var(--gron-mork);flex:none}
+.ratt{display:flex;align-items:baseline;gap:.6rem;padding:.5rem 0}
+.ratt .namn{font-weight:600}
+.ratt .beskrivning{display:block;font-size:.85rem;color:var(--ink-soft);font-weight:400}
+.ratt .streck{flex:1;min-width:1.2rem;border-bottom:2px dotted #d9cdb6;transform:translateY(-4px)}
+.ratt .pris{font-weight:700;color:var(--gron-mork);white-space:nowrap}
+
+/* Öppettider */
+.tider-kort{
+  max-width:30rem;margin:0 auto;background:var(--papper);
+  border:1px solid var(--linje);border-radius:18px;
+  box-shadow:var(--skugga);padding:1.6rem 1.6rem 1.2rem;
+}
+.status{
+  width:fit-content;max-width:100%;margin:0 auto 1.2rem;padding:.5rem 1.1rem;
+  border-radius:999px;font-weight:700;font-size:.95rem;text-align:center;
+  background:#e8f4ee;color:var(--gron-mork);
+}
+.status.stangd{background:#f8ecea;color:#a04434}
+.hour-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:.55rem .7rem;border-radius:10px;
+}
+.hour-row .tid{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.hour-row.dag-idag{background:#e6f6ef;outline:2px solid var(--gron)}
+.hour-row.dag-idag .dag{font-weight:800}
+.hour-row.dag-idag .dag::after{
+  content:"Idag";font-size:.68rem;font-weight:700;letter-spacing:.05em;
+  background:var(--gron);color:#06281c;border-radius:999px;
+  padding:.12rem .5rem;margin-left:.55rem;vertical-align:2px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+.tider-note{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:1.1rem}
+
+/* Sidfot */
+footer{background:var(--natt);color:#c3cfdb;text-align:center;padding:2.6rem 1.25rem}
+footer .brand{justify-content:center;margin:0 auto .6rem;width:fit-content}
+footer p{font-size:.95rem}
+footer .ses{margin-top:.3rem;color:#8fa1b3;font-size:.88rem}
+
+@media (max-width:720px){
+  .om-grid{grid-template-columns:1fr}
+  .nav{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#hem" aria-label="Kafé Norrsken i Umeå – till toppen av sidan">
+      <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-bakgrund" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b3a5c"/>
+            <stop offset="1" stop-color="#0c1626"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#logo-bakgrund)"/>
+        <circle cx="33" cy="15" r="5" fill="#f4b860"/>
+        <path d="M5 27 C 13 19, 20 31, 28 24 S 40 21, 44 26" fill="none" stroke="#2fbf8f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M5 34 C 14 27, 22 37, 30 31 S 40 28, 44 33" fill="none" stroke="#8b6fd8" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      </svg>
+      <span>
+        <span class="namn">Kafé Norrsken</span>
+        <span class="stad">Umeå</span>
+      </span>
+    </a>
+    <nav aria-label="Huvudmeny">
+      <ul>
+        <li><a href="#hem">Hem</a></li>
+        <li><a href="#om">Om oss</a></li>
+        <li><a href="#meny">Meny</a></li>
+        <li><a href="#oppettider">Öppettider</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hem">
+    <div class="hero-innehall">
+      <p class="overline">Kafé · Umeå</p>
+      <h1>Kafé Norrsken</h1>
+      <p class="ingress">Ett litet kafé med stort hjärta – kom in för nybryggt kaffe, hembakat fika och en stund i lugn och ro.</p>
+      <div class="knappar">
+        <a class="btn btn-primar" href="#meny">Se menyn</a>
+        <a class="btn btn-sekundar" href="#oppettider">Öppettider</a>
+      </div>
+    </div>
+    <svg class="hero-vagg" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,52 C240,92 480,8 720,42 C960,74 1200,18 1440,56 L1440,90 L0,90 Z" fill="#faf5ec"/>
+    </svg>
+  </section>
+
+  <section id="om">
+    <div class="wrap">
+      <h2 class="rubrik">Om Kafé Norrsken</h2>
+      <p class="under-rubrik">En plats att andas på, mitt i vardagen.</p>
+      <div class="om-grid">
+        <div class="om-text">
+          <p>Kafé Norrsken ligger i Umeå och drivs av en enkel idé: riktigt gott kaffe, hembakat fika och ett varmt välkomnande till alla som kliver innanför dörren.</p>
+          <p>Här kan du landa i en fåtölj mellan jobb och studier, eller bara stanna till på promenaden. Vi bakar bullarna själva varje morgon och brygger kaffet på färska bönor. Hos oss får du ta plats – precis som du är.</p>
+        </div>
+        <figure class="om-bild">
+          <svg viewBox="0 0 220 170" role="img" aria-label="Illustration av en ångande kaffekopp under norrsken">
+            <circle cx="30" cy="30" r="2" fill="#f6f2e7" opacity=".8"/>
+            <circle cx="190" cy="24" r="1.6" fill="#f6f2e7" opacity=".7"/>
+            <circle cx="164" cy="50" r="1.3" fill="#f6f2e7" opacity=".6"/>
+            <path d="M28 66 C 60 48, 90 78, 120 60 S 180 48, 196 62" fill="none" stroke="#2fbf8f" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+            <path d="M24 80 C 62 64, 96 92, 130 74 S 182 64, 198 78" fill="none" stroke="#8b6fd8" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+            <path d="M88 56 c -6 -8, 6 -12, 0 -20" fill="none" stroke="#d8c9a8" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M108 52 c -6 -9, 6 -13, 0 -22" fill="none" stroke="#d8c9a8" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M128 56 c -6 -8, 6 -12, 0 -20" fill="none" stroke="#d8c9a8" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <path d="M156 84 C 188 86, 188 114, 154 118" fill="none" stroke="#e0d4bd" stroke-width="11" stroke-linecap="round"/>
+            <path d="M156 84 C 188 86, 188 114, 154 118" fill="none" stroke="#fffdf8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M62 72 h96 v16 c0 26 -21 40 -48 40 s -48 -14 -48 -40 z" fill="#fffdf8" stroke="#e0d4bd" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M66 96 q 11 -7 22 0 t 22 0 t 22 0 t 20 0" fill="none" stroke="#2fbf8f" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+            <ellipse cx="110" cy="150" rx="72" ry="9" fill="#e7ddcc"/>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="meny">
+    <div class="wrap">
+      <h2 class="rubrik">Meny</h2>
+      <p class="under-rubrik">En kort meny med det bästa – alla priser i svenska kronor.</p>
+      <div class="meny-grid">
+        <article class="kort">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5q1 1.25 0 2.5"/><path d="M12 3.5q1 1.25 0 2.5"/></svg>
+            Kaffe &amp; te
+          </h3>
+          <div class="ratt"><span class="namn">Bryggkaffe<span class="beskrivning">påfyllning ingår</span></span><span class="streck"></span><span class="pris">32 kr</span></div>
+          <div class="ratt"><span class="namn">Espresso</span><span class="streck"></span><span class="pris">30 kr</span></div>
+          <div class="ratt"><span class="namn">Cappuccino</span><span class="streck"></span><span class="pris">42 kr</span></div>
+          <div class="ratt"><span class="namn">Caffè latte<span class="beskrivning">valfri mjölk</span></span><span class="streck"></span><span class="pris">44 kr</span></div>
+          <div class="ratt"><span class="namn">Te<span class="beskrivning">valfri sort</span></span><span class="streck"></span><span class="pris">30 kr</span></div>
+        </article>
+        <article class="kort">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13h12l-1.8 7H7.8z"/><path d="M5 13a7 5.5 0 0 1 14 0"/><circle cx="12" cy="6.5" r="1.2"/></svg>
+            Fika
+          </h3>
+          <div class="ratt"><span class="namn">Kanelbulle<span class="beskrivning">nybakad varje morgon</span></span><span class="streck"></span><span class="pris">36 kr</span></div>
+          <div class="ratt"><span class="namn">Kardemummabulle</span><span class="streck"></span><span class="pris">38 kr</span></div>
+          <div class="ratt"><span class="namn">Kladdkaka<span class="beskrivning">med vispad grädde</span></span><span class="streck"></span><span class="pris">45 kr</span></div>
+          <div class="ratt"><span class="namn">Morotskaka<span class="beskrivning">med färskostkräm</span></span><span class="streck"></span><span class="pris">42 kr</span></div>
+        </article>
+        <article class="kort">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg>
+            Mat
+          </h3>
+          <div class="ratt"><span class="namn">Ostsmörgås på levain<span class="beskrivning">med gurka och örtsalt</span></span><span class="streck"></span><span class="pris">58 kr</span></div>
+          <div class="ratt"><span class="namn">Dagens soppa<span class="beskrivning">med nybakat bröd</span></span><span class="streck"></span><span class="pris">78 kr</span></div>
+          <div class="ratt"><span class="namn">Frukosttallrik<span class="beskrivning">ägg, ost, skinka och bröd</span></span><span class="streck"></span><span class="pris">89 kr</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="oppettider">
+    <div class="wrap">
+      <h2 class="rubrik">Öppettider</h2>
+      <p class="under-rubrik">Vi håller öppet alla dagar – välkommen när det passar dig.</p>
+      <div class="tider-kort">
+        <p class="status" id="oppna-status">Se dagens öppettid i listan nedan.</p>
+        <div class="hour-row" data-open="450" data-close="1080"><span class="dag">Måndag</span><span class="tid">07:30–18:00</span></div>
+        <div class="hour-row" data-open="450" data-close="1080"><span class="dag">Tisdag</span><span class="tid">07:30–18:00</span></div>
+        <div class="hour-row" data-open="450" data-close="1080"><span class="dag">Onsdag</span><span class="tid">07:30–18:00</span></div>
+        <div class="hour-row" data-open="450" data-close="1080"><span class="dag">Torsdag</span><span class="tid">07:30–18:00</span></div>
+        <div class="hour-row" data-open="450" data-close="1140"><span class="dag">Fredag</span><span class="tid">07:30–19:00</span></div>
+        <div class="hour-row" data-open="540" data-close="1020"><span class="dag">Lördag</span><span class="tid">09:00–17:00</span></div>
+        <div class="hour-row" data-open="600" data-close="960"><span class="dag">Söndag</span><span class="tid">10:00–16:00</span></div>
+        <p class="tider-note">Tips: på helgerna är kardemummabullen extra värd ett stopp.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#hem" aria-label="Kafé Norrsken i Umeå – till toppen av sidan">
+    <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="logo-bakgrund-2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b3a5c"/>
+          <stop offset="1" stop-color="#0c1626"/>
+        </linearGradient>
+      </defs>
+      <rect width="48" height="48" rx="13" fill="url(#logo-bakgrund-2)"/>
+      <circle cx="33" cy="15" r="5" fill="#f4b860"/>
+      <path d="M5 27 C 13 19, 20 31, 28 24 S 40 21, 44 26" fill="none" stroke="#2fbf8f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M5 34 C 14 27, 22 37, 30 31 S 40 28, 44 33" fill="none" stroke="#8b6fd8" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    </svg>
+    <span>
+      <span class="namn">Kafé Norrsken</span>
+      <span class="stad">Umeå</span>
+    </span>
+  </a>
+  <p>Vi ses till fikat!</p>
+  <p class="ses">Kaffe · Hembakat · Umeå</p>
+</footer>
+
+<script src="prova/kafe-a.js?v=dbe257d1d3"></script>
+
+</body>
+</html>

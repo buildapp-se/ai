@@ -212,3 +212,10 @@ Varje rättning har ett test i webbverkstad som föll mot den förra versionen o
 - [x] `[P3]` Med en planet öppen bytte Alt+pil (webbläsarens Bakåt och Framåt) också planet och adress. Rättat 2026-12-23 (webbverkstad 14318f2): tangenter med Alt, Ctrl eller Cmd lämnas åt webbläsaren. `map-keys.test.mjs`.
 - [x] Nytt test `sections/benchmarks.test.mjs` (webbverkstad 75a6d4a): diagrammet och tabellen skrivs för hand var för sig, och testet kräver samma namn, poäng och kostnad i båda (21 modeller lika), och provar filterknapparna, vald rad och sorteringen. Tre avsiktliga fel fällde det.
 - Provat utan fel, i Chromium vid 393 px (tryck) och 1 280 px (mus och tangentbord): engelska med planet, lista och tillbaka, adressfältet med en lång svensk adress, hjulet in och ut ur en planet, filter som överlever ett byte av bredd, sortering av webbläsartabellen.
+
+## Samma uppdrag, fyra AI:er 2026-12-30
+
+- [x] `[P2]` Funktion: nytt första avsnitt `#prova`. Sidan sa vilken AI som är bäst bara med siffror, nu går det att se och prova. Bevis: webbverkstads `sections/prova.test.mjs` föll mot den förra livesidan och går igenom efter; axe 0 före val, efter val och med en sida öppen; korten flyttar sig 0 px när namnen kommer; spelen spelade med mus, finger och tangenter.
+- [ ] `[P3]` `[ready-for-human]` Smak: är valet utan namn roligt, eller för likt quizet som togs bort 2026-10-27? Reserven är samma kort med namnen synliga från början.
+- [ ] `[P3]` `[needs-triage]` Sidorna åldras: nästa modell gör dem inaktuella. Datumet står på sidan, omkörning sker för hand (webbverkstads `prova/sources.md`).
+- Fyra idéer valdes bort `[needs-triage]` och står redan ovan med hinder: jämföra två bolag på kartan (kräver två val innan det ger något), knappen "Gratis" (gränserna ändras ofta och syns delvis bara för inloggade), bäst på svenska enligt EuroEval (villkor och datum okontrollerade, och ännu en rangordning), och att hämta Arenas siffror varje vecka (märks inte av besökaren).

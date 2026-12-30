@@ -32,3 +32,20 @@
     });
   }
 })();
+
+// "Se en sida bli till": the button checks the next radio, start.css does the rest. "Prova sidan": prova.js.
+(() => {
+  const box = document.getElementById('vaxer');
+  const steps = [...box.querySelectorAll('[name="vx"]')];
+  const now = document.getElementById('vx-now');
+  // Pictures wait until the reader starts, then all are fetched, so a step never opens on an empty frame.
+  const fetchAll = () => { for (const img of box.querySelectorAll('.vx-pic img')) img.loading = 'eager'; };
+  box.querySelector('.vx-steps').addEventListener('change', fetchAll);
+  box.querySelector('.vx-next').addEventListener('click', () => {
+    fetchAll();
+    const n = (steps.findIndex((s) => s.checked) + 1) % steps.length;
+    steps[n].checked = true;
+    now.textContent = `Steg ${n + 1} av ${steps.length}. Du skrev: ${box.querySelector(`.vx-step.vx-${n + 1} .vx-text`).textContent}`;
+  });
+  box.classList.add('has-next');
+})();

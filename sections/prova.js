@@ -1,4 +1,4 @@
-// "Samma uppdrag, fyra AI:er": opens a saved page in a sandboxed frame, and shows the names once the reader has chosen. Nothing is stored or sent.
+// "Samma uppdrag, fyra AI:er": opens a saved page in a sandboxed frame (for #vaxer in Kom igång too), and shows the names once the reader has chosen. Nothing is stored or sent.
 (() => {
   const sec = document.getElementById('prova');
   const box = sec.querySelector('dialog');
@@ -11,6 +11,7 @@
     const mine = ++turn;
     box.querySelector('h3').textContent = btn.dataset.title;
     load.textContent = 'Hämtar sidan …';
+    btn.focus({ preventScroll: true }); // a dialog gives focus back to where it was, and Safari does not focus a clicked button
     box.showModal();
     box.querySelector('[data-close]').focus();
     try {
@@ -33,6 +34,13 @@
   box.querySelector('[data-close]').addEventListener('click', () => box.close());
   // Escape pressed inside the frame never reaches this page: lank.js passes it on.
   addEventListener('message', (e) => { if (e.data === 'prova-close' && e.source === box.querySelector('iframe')?.contentWindow) box.close(); });
+
+  // "Se en sida bli till" in Kom igång opens its versions here too.
+  const vaxer = document.getElementById('vaxer');
+  vaxer.classList.add('has-prova');
+  vaxer.addEventListener('click', (e) => {
+    if (e.target.closest('.vx-open, .vx-pic')) open(vaxer.querySelector(`.vx-open.${vaxer.querySelector('[name="vx"]:checked').id}`));
+  });
 
   function choose(task, card) {
     task.classList.toggle('is-shown', card !== null);

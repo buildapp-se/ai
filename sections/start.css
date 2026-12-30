@@ -25,6 +25,64 @@
 #start td:first-child { font-weight: 600; }
 #start .note, #start .cost > .note { font-size: 0.875rem; color: var(--muted); margin: 0.8rem 0 0; }
 
+/* "Se en sida bli till": five radios, each with its message, takeaway and picture. All messages lie in one cell, so the longest sets the height and nothing moves. */
+#start .vx { margin: 0 0 3rem; scroll-margin-top: 1rem; }
+#start .vx h3 { margin: 0 0 0.3rem; }
+#start .vx-intro { margin: 0 0 1rem; color: var(--muted); max-width: 46rem; }
+#start .vx-grid { display: grid; grid-template: "steps" "say" "do" "pic" "turn" / minmax(0, 1fr); gap: 0.9rem; }
+#start .vx-steps { grid-area: steps; display: flex; gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+#start .vx-steps label { position: relative; flex: 0 1 3.2rem; display: grid; place-items: center; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius); font: 700 1rem/1 var(--display); cursor: pointer; transition: border-color 160ms var(--ease); } /* no background fade, as in valj.css */
+#start .vx-steps input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#start .vx-steps label:has(:checked) { background: var(--star); border-color: var(--star); color: var(--space); }
+#start .vx-steps label:has(:focus-visible) { outline: 2px solid var(--star); outline-offset: 3px; }
+@media (hover: hover) { #start .vx-steps label:hover { border-color: var(--text); } }
+@media (forced-colors: active) { #start .vx-steps label:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
+
+#start .vx-step { display: contents; }
+#start .vx-say { grid-area: say; visibility: hidden; }
+#start .vx-me { width: fit-content; max-width: 100%; margin: 0 0 0.7rem auto; padding: 0.65rem 0.9rem 0.7rem; border-radius: 16px 16px 4px; background: color-mix(in srgb, var(--text) 12%, transparent); line-height: 1.42; } /* the reader's bubble in Grilla */
+#start .vx-who { display: block; margin-bottom: 0.15rem; font-size: 0.875rem; font-weight: 600; opacity: 0.75; }
+#start .vx-learn { margin: 0; color: var(--muted); text-wrap: pretty; }
+#start .vx-pic { grid-area: pic; display: none; }
+#start .vx-pic img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+#start .vx.has-prova .vx-pic img { cursor: pointer; }
+#start .vx-do { grid-area: do; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#start .vx-next { display: grid; place-items: center; border-color: var(--text); }
+#start .vx-next > span { grid-area: 1 / 1; } /* both names in one place: the button keeps its width */
+#start .vx-open { display: none; }
+#start .vx-turn { grid-area: turn; margin: 0; visibility: hidden; }
+
+#start .vx:has(#vx-1:checked) .vx-1 .vx-say,
+#start .vx:has(#vx-2:checked) .vx-2 .vx-say,
+#start .vx:has(#vx-3:checked) .vx-3 .vx-say,
+#start .vx:has(#vx-4:checked) .vx-4 .vx-say,
+#start .vx:has(#vx-5:checked) :is(.vx-5 .vx-say, .vx-turn) { visibility: visible; }
+#start .vx:has(#vx-1:checked) :is(.vx-1 .vx-pic, .vx-open.vx-1),
+#start .vx:has(#vx-2:checked) :is(.vx-2 .vx-pic, .vx-open.vx-2),
+#start .vx:has(#vx-3:checked) :is(.vx-3 .vx-pic, .vx-open.vx-3),
+#start .vx:has(#vx-4:checked) :is(.vx-4 .vx-pic, .vx-open.vx-4),
+#start .vx:has(#vx-5:checked) :is(.vx-5 .vx-pic, .vx-open.vx-5) { display: block; }
+#start .vx:not(:has(#vx-5:checked)) .vx-again, #start .vx:has(#vx-5:checked) .vx-more { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { #start .vx-pic { animation: vx-in 240ms var(--ease); } }
+@keyframes vx-in { from { opacity: 0.3; } }
+
+@media (min-width: 900px) {
+  #start .vx-grid { grid-template: "steps pic" auto "say pic" auto "do pic" auto "turn pic" 1fr / minmax(0, 1fr) minmax(0, 2fr); gap: 1.2rem clamp(2rem, 4vw, 3.5rem); }
+}
+/* Buttons that need start.js and prova.js: as in prova.css */
+@media (scripting: none) { #start .vx-do { display: none; } }
+@media (scripting: enabled) { #start .vx:not(.has-next) .vx-next, #start .vx:not(.has-prova) .vx-open { visibility: hidden; } }
+#start .vx-how { margin-top: 1.5rem; }
+#start .vx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media print {
+  #start .vx .vx-grid { display: block; }
+  #start .vx .vx-step { display: block; margin-bottom: 1.5rem; break-inside: avoid; }
+  #start .vx .vx-step .vx-say { visibility: visible; margin-bottom: 0.7rem; }
+  #start .vx .vx-step .vx-pic { display: block; max-width: 30rem; animation: none; }
+  #start .vx :is(.vx-steps, .vx-do, .vx-turn) { display: none; }
+}
+
 /* "Vilken väg passar dig?": three native radio groups; the checked ones pick which lines of the suggestion show. No script. */
 #start .pick { margin: 0; }
 #start .pick h3 { margin: 0 0 0.5rem; }

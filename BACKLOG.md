@@ -223,3 +223,11 @@ Varje rättning har ett test i webbverkstad som föll mot den förra versionen o
 - [ ] `[P3]` `[ready-for-human]` Smak: är valet utan namn roligt, eller för likt quizet som togs bort 2026-10-27? Reserven är samma kort med namnen synliga från början.
 - [ ] `[P3]` `[needs-triage]` Sidorna åldras: nästa modell gör dem inaktuella. Datumet står på sidan, omkörning sker för hand (webbverkstads `prova/sources.md`).
 - Fyra idéer valdes bort `[needs-triage]` och står redan ovan med hinder: jämföra två bolag på kartan (kräver två val innan det ger något), knappen "Gratis" (gränserna ändras ofta och syns delvis bara för inloggade), bäst på svenska enligt EuroEval (villkor och datum okontrollerade, och ännu en rangordning), och att hämta Arenas siffror varje vecka (märks inte av besökaren).
+
+## Se en sida bli till 2026-12-30
+
+- [x] `[P2]` Funktion: nytt block `#vaxer` i Kom igång, länkat från ingressen. Sidan berättade om vägen från idé till sida men visade aldrig vad man skriver efter det första svaret. Nu trycker besökaren på "Skicka nästa meddelande" och ser en sida växa i fem steg, och kan öppna varje version. Bevis: webbverkstads `sections/vaxer.test.mjs` föll mot den förra livesidan ("no block #vaxer") och ger PASS efter; axe 0 fel i 393 och 1 280 px i steg 1, steg 5 och med en sida öppen; ingressen är inte högre än förut i 188, 320, 360, 393, 852x393 och 1 280 px, på svenska och engelska, och inga fler planetnamn saknas.
+- [ ] `[P3]` `[ready-for-human]` Smak: exemplet (en påhittad loppis), rubriken, de fem meddelandena, raderna under dem och ingressens tre länkar är skrivna av Claude, och exemplet är byggt av Claude. Meddelanden och rader ligger i webbverkstads `prova/vaxer.json`; ett nytt exempel kräver fem nya körningar.
+- [ ] `[P3]` `[needs-triage]` En knapp vid de fyra idéerna i Kom igång som öppnar Lovable med texten ifylld. Hinder: lyfter fram ett enskilt bolag, syns först när en idé är utfälld, och länkformatet är inte provat.
+- [ ] `[P3]` `[needs-triage]` Bygga klart exemplet i Grilla (samåkning till bortamatcher), så att planen får en färdig sida. Hinder: visar bara slutet, och idén kräver egentligen databas och mejl.
+- Två idéer till valdes bort `[needs-triage]` och står redan ovan med hinder: knappen "Gratis" på kartan och att jämföra två bolag sida vid sida.

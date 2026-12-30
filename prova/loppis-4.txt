@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; font-src data:; media-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><script src="prova/lank.js?v=3c12cf7663"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loppis i bygdegården lördag 13 mars</title>
+<meta name="description" content="Loppis i bygdegården lördag 13 mars klockan 10 till 15. Fri entré, våfflor och kaffe. Eget bord kostar 100 kr.">
+<style>
+  :root {
+    color-scheme: light;
+    --ockra: #ecb54a;
+    --falu: #9c2f1f;
+    --mork: #2f4a3a;
+    --blek: #2b1a14;
+    --papper: #f8ead0;
+    --bla: #3c5f78;
+    --kant: clamp(1.1rem, 5vw, 4.5rem);
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--papper);
+    color: var(--blek);
+    font: 1.125rem/1.55 "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", P052, Georgia, serif;
+  }
+  h1, h2, h3, p, dl, dd, ul { margin: 0; }
+  h2, h3 { line-height: 1.12; text-wrap: balance; font-style: italic; }
+  h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); letter-spacing: -.01em; }
+  h3 { font-size: 1.65rem; color: var(--falu); }
+  svg { display: block; }
+  :focus-visible { outline: 3px solid var(--falu); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .dold {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .farger { position: absolute; width: 0; height: 0; }
+
+  /* Ojämn penselkant mellan färgfälten */
+  .penselkant { position: relative; }
+  .penselkant::before {
+    content: "";
+    position: absolute; top: -12px; left: -30px; right: -30px;
+    height: 26px;
+    background: inherit;
+    filter: url(#grov);
+    pointer-events: none;
+  }
+
+  /* Affischens överdel */
+  .affisch {
+    position: relative;
+    isolation: isolate;
+    background: var(--ockra);
+    padding-top: clamp(1.75rem, 4vw, 3.5rem);
+  }
+  .affisch::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background: var(--ockra);
+    filter: url(#stryk);
+  }
+  .topp {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+    gap: 3rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding: 0 var(--kant);
+    max-width: 88rem;
+    margin: 0 auto;
+  }
+  .bokstaver { width: 100%; height: auto; overflow: visible; }
+  .plats {
+    display: block;
+    margin-top: .1rem;
+    font-size: clamp(2.2rem, 6.2vw, 4.9rem);
+    font-style: italic;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    transform: rotate(-2deg);
+    transform-origin: left center;
+  }
+  .lockrop {
+    margin-top: 1.1rem;
+    max-width: 35rem;
+    font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+    line-height: 1.45;
+  }
+  .bygd {
+    width: 100%;
+    height: max(200px, 25vw);
+    margin-top: clamp(.5rem, 1vw, 1rem);
+  }
+
+  /* Anslaget */
+  .anslag {
+    position: relative;
+    isolation: isolate;
+    margin-top: 2rem;
+    padding: 3rem 1.9rem 1.5rem;
+  }
+  .anslag::before, .anslag::after {
+    content: "";
+    position: absolute; z-index: -1;
+    filter: url(#kant);
+  }
+  .anslag::before { inset: 0; background: var(--papper); border: 7px solid var(--falu); }
+  .anslag::after { inset: 13px; border: 2px solid var(--bla); }
+  .anslag .kurbits {
+    position: absolute; top: -2.6rem; left: 50%;
+    width: 16rem; max-width: 86%; height: auto;
+    transform: translateX(-50%);
+    color: #3f6b52;
+  }
+  .nar {
+    font-size: clamp(1.8rem, 2.9vw, 2.45rem);
+    font-weight: 700;
+    line-height: 1.12;
+    text-align: center;
+    color: var(--falu);
+    padding-bottom: 1rem;
+  }
+  .nar span { display: block; }
+  .anslag dl div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: .75rem;
+    padding: .5rem 0;
+    border-top: 2px solid #2b1a1455;
+  }
+  .anslag dt { font-weight: 700; font-style: italic; }
+
+  /* Bordet med fynden */
+  .fynd { background: var(--mork); color: var(--papper); }
+  .introduktion {
+    padding: clamp(1.75rem, 4vw, 3rem) var(--kant) 1.25rem;
+    max-width: 88rem;
+    margin: 0 auto;
+  }
+  .introduktion p { margin-top: .5rem; max-width: 36rem; }
+  .saker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sak {
+    appearance: none;
+    border: 0; padding: 0; margin: 0;
+    background: none;
+    color: inherit; font: inherit;
+    cursor: pointer;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .sak svg {
+    width: min(86%, 12rem);
+    height: auto;
+    margin: 1rem auto -2px;
+    overflow: visible;
+    transition: transform .2s ease-out;
+  }
+  .sak span {
+    width: 100%;
+    background: #6b3a20;
+    border-top: 5px solid #8d5230;
+    color: var(--papper);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1.2rem;
+    padding: .55rem .25rem .7rem;
+    text-align: center;
+  }
+  .sak:hover svg { transform: translateY(-5px) rotate(-1.5deg); }
+  .sak[aria-pressed="true"] svg { transform: translateY(-10px); }
+  .sak[aria-pressed="true"] span {
+    background: var(--ockra);
+    border-top-color: #f8d98f;
+    color: var(--blek);
+  }
+  .sak:focus-visible { outline-color: var(--papper); outline-offset: -5px; }
+
+  /* Den vävda duken och prislappen */
+  .duk {
+    background: repeating-linear-gradient(90deg,
+      #b23c25 0 26px, #f3e0b8 26px 38px, #3c5f78 38px 44px, #f3e0b8 44px 56px,
+      #dc9f35 56px 76px, #f3e0b8 76px 88px, #3f6b52 88px 94px, #f3e0b8 94px 106px);
+    padding: clamp(2rem, 5vw, 3.75rem) var(--kant) clamp(2.5rem, 6vw, 4.25rem);
+  }
+  .lapp {
+    position: relative;
+    isolation: isolate;
+    max-width: 47rem;
+    margin: 0 auto;
+    padding: 2rem 2.2rem 2.1rem 5.5rem;
+  }
+  .lapp::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(135deg, transparent 1.9rem, var(--papper) 1.95rem) top left / 100% 51% no-repeat,
+      linear-gradient(45deg, transparent 1.9rem, var(--papper) 1.95rem) bottom left / 100% 51% no-repeat;
+    filter: url(#kant) drop-shadow(0 4px 0 #2b1a1466);
+  }
+  .lapp::after {
+    content: "";
+    position: absolute; left: 1.7rem; top: 50%;
+    width: 1.9rem; height: 1.9rem; margin-top: -.95rem;
+    border-radius: 50%;
+    background: #5a3322;
+    border: 6px solid var(--ockra);
+  }
+  .lapp article + article { margin-top: 1.5rem; }
+  .lapp p { margin-top: .5rem; }
+  .lapp.vald { display: grid; align-items: center; }
+  .lapp.vald article { grid-area: 1 / 1; margin: 0; }
+  .lapp.vald article[hidden] { display: block !important; visibility: hidden; }
+
+  /* Kartan över salen */
+  .sal { background: var(--bla); color: var(--papper); }
+  .sal > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "karta text" "karta kort";
+    gap: 1.75rem clamp(2rem, 5vw, 5rem);
+    max-width: 88rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 6vw, 4.75rem) var(--kant) clamp(3.25rem, 7vw, 5.25rem);
+  }
+  .sal .text { grid-area: text; }
+  .sal .text p { margin-top: .7rem; max-width: 30rem; }
+  .karta {
+    grid-area: karta;
+    position: relative;
+    width: 100%;
+    max-width: 38rem;
+    margin: 0 auto;
+    aspect-ratio: 640 / 720;
+  }
+  .karta > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .karta text {
+    font-size: 30px;
+    font-weight: 700;
+    font-style: italic;
+    text-anchor: middle;
+    fill: var(--blek);
+  }
+  .karta .ljus { fill: var(--papper); }
+  .bord {
+    --rad: 0;
+    appearance: none;
+    position: absolute;
+    border: 0; padding: 0; margin: 0;
+    background: none;
+    color: inherit; font: inherit;
+    cursor: pointer;
+    width: 21.875%; height: 11.667%;
+    top: calc(20.833% + var(--rad) * 21.389%);
+  }
+  .bord:nth-of-type(n+5) { --rad: 1; }
+  .bord:nth-of-type(n+9) { --rad: 2; }
+  .bord:nth-of-type(4n+2) { left: 24.375%; }
+  .bord:nth-of-type(4n+3) { left: 53.75%; }
+  .bord:nth-of-type(4n+1), .bord:nth-of-type(4n) {
+    width: 13.125%; height: 19.444%;
+    top: calc(16.944% + var(--rad) * 21.389%);
+  }
+  .bord:nth-of-type(4n+1) { left: 5%; }
+  .bord:nth-of-type(4n) { left: 81.875%; }
+  .bord svg { width: 100%; height: 100%; overflow: visible; }
+  .nummer {
+    display: inline-grid; place-items: center;
+    flex: none;
+    width: 1.7em; height: 1.7em;
+    background: var(--papper);
+    color: var(--blek);
+    border: 2px solid var(--blek);
+    border-radius: 50% 46% 52% 47%;
+    font-weight: 700;
+    font-style: italic;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+  }
+  .bord .nummer {
+    position: absolute; top: -.45rem; left: -.45rem;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    transition: transform .2s ease-out;
+  }
+  .bord:hover .nummer { background: var(--ockra); }
+  .bord[aria-pressed="true"] { z-index: 1; }
+  .bord[aria-pressed="true"]::before {
+    content: "";
+    position: absolute; inset: -6px;
+    border: 5px solid var(--falu);
+    border-radius: 6px;
+    filter: url(#kant);
+  }
+  .bord[aria-pressed="true"] .nummer {
+    background: var(--falu);
+    color: var(--papper);
+    border-color: var(--papper);
+    transform: scale(1.25);
+  }
+  .bord:focus-visible { outline-color: var(--blek); outline-offset: 7px; }
+
+  .kort {
+    grid-area: kort;
+    position: relative;
+    isolation: isolate;
+    align-self: start;
+    color: var(--blek);
+    padding: 1.6rem 1.7rem 1.4rem;
+  }
+  .kort::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background: var(--papper);
+    border-bottom: 9px solid var(--ockra);
+    filter: url(#kant);
+  }
+  .kort article { display: flex; flex-direction: column; }
+  .kort article + article { margin-top: 2rem; }
+  .kort svg { width: 100%; max-width: 25rem; height: auto; margin: 0 auto 1.2rem; overflow: visible; }
+  .kort h3 {
+    display: flex; align-items: center; gap: .7rem;
+    scroll-margin: 1.5rem 0 14rem;
+  }
+  .kort .nummer {
+    background: var(--falu);
+    color: var(--papper);
+    border-color: var(--falu);
+    font-size: 1.3rem;
+  }
+  .kort ul { list-style: none; padding: 0; margin-top: .8rem; }
+  .kort li { padding: .4rem 0; border-top: 2px solid #2b1a1433; line-height: 1.4; }
+  .kort.vald { display: grid; }
+  .kort.vald article { grid-area: 1 / 1; margin: 0; }
+  .kort.vald article[hidden] { display: flex !important; visibility: hidden; }
+
+  /* Våffelpausen */
+  .fika { background: var(--papper); }
+  .fika > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    max-width: 88rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 7vw, 5.5rem) var(--kant);
+  }
+  .fika svg { width: 100%; max-width: 38rem; height: auto; margin: 0 auto; }
+  .fika p { margin-top: .8rem; max-width: 30rem; font-size: 1.2rem; }
+  .fika h2 { color: var(--falu); }
+
+  /* Eget bord */
+  .salj { background: var(--falu); color: var(--papper); }
+  .salj > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    max-width: 88rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 6vw, 4.75rem) var(--kant) 0;
+  }
+  .salj .text { padding-bottom: clamp(2rem, 6vw, 4.75rem); }
+  .salj p { margin-top: .8rem; max-width: 30rem; font-size: 1.2rem; }
+  .salj .pris {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    margin-top: 1.6rem;
+    color: var(--blek);
+    padding: .6rem 1.4rem .7rem;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.2;
+    transform: rotate(-2deg);
+  }
+  .salj .pris::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    background: var(--ockra);
+    filter: url(#kant);
+  }
+  .salj svg { width: 100%; max-width: 37rem; height: auto; margin: 0 auto; }
+
+  /* Packlistan */
+  .packa { background: var(--ockra); }
+  .packa > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
+    max-width: 88rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 7vw, 5.5rem) var(--kant);
+  }
+  .packa p { margin-top: .75rem; max-width: 26rem; }
+  .packa ul { list-style: none; padding: 0; }
+  .packa li + li { border-top: 2px solid #2b1a1440; }
+  .packa label {
+    display: grid;
+    grid-template-columns: 1.8rem 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: .85rem 0;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+  .packa input {
+    appearance: none;
+    display: grid; place-items: center;
+    width: 1.7rem; height: 1.7rem; margin: 0;
+    background: var(--papper);
+    border: 3px solid var(--blek);
+    border-radius: 5px 3px 6px 4px;
+    cursor: pointer;
+  }
+  .packa input::before {
+    content: "";
+    width: 1.15rem; height: 1.1rem;
+    background: var(--falu);
+    clip-path: polygon(0 55%, 18% 42%, 38% 68%, 84% 0, 100% 12%, 42% 100%);
+    transform: scale(0);
+  }
+  .packa input:checked::before { transform: scale(1); }
+  .packa input:checked + span {
+    text-decoration: line-through var(--falu) 3px;
+  }
+  .packa .antal { font-weight: 700; font-style: italic; font-size: 1.3rem; }
+
+  footer {
+    background: var(--mork);
+    color: var(--papper);
+    padding: 2.75rem var(--kant) 3rem;
+    text-align: center;
+    font-size: clamp(1.35rem, 2.7vw, 2rem);
+    font-style: italic;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  footer svg { width: 15rem; height: auto; margin: 0 auto 1rem; color: #9db57f; }
+
+  @media (max-width: 800px) {
+    .topp, .packa > div, .fika > div, .salj > div { grid-template-columns: minmax(0, 1fr); }
+    .saker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sak span { font-size: 1.1rem; }
+    .lapp { padding: 1.7rem 1.3rem 1.8rem 4.2rem; }
+    .lapp::after { left: 1.1rem; }
+    .sal > div {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: "text" "karta" "kort";
+    }
+    .kort { width: 100%; max-width: 38rem; margin: 0 auto; padding: 1.4rem 1.3rem 1.5rem; }
+    .kort svg { order: 1; margin: .9rem auto 0; max-width: 20rem; }
+    .salj .text { padding-bottom: 0; }
+    .anslag { padding-left: 1.6rem; padding-right: 1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sak svg, .bord .nummer { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .packa input { appearance: auto; }
+    .packa input::before { content: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Betalsätt och hur man bokar bord är inte angivet, så sidan nämner det inte. Lägg gärna till det i anslaget. -->
+
+<!-- Penslar och mönster som används i målningarna -->
+<svg class="farger" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="pensel" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="vag"/>
+      <feDisplacementMap in="SourceGraphic" in2="vag" scale="5" xChannelSelector="R" yChannelSelector="G" result="form"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".03 .4" numOctaves="2" seed="9" result="strå"/>
+      <feColorMatrix in="strå" type="matrix" values="0 0 0 0 .17  0 0 0 0 .08  0 0 0 0 .04  1.5 0 0 0 -.68" result="m"/>
+      <feComposite in="m" in2="form" operator="in" result="morka"/>
+      <feColorMatrix in="strå" type="matrix" values="0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .78  0 1.5 0 0 -.68" result="l"/>
+      <feComposite in="l" in2="form" operator="in" result="ljusa"/>
+      <feMerge><feMergeNode in="form"/><feMergeNode in="morka"/><feMergeNode in="ljusa"/></feMerge>
+    </filter>
+    <filter id="stryk" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .11" numOctaves="3" seed="21" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .72  0 0 0 0 .38  0 0 0 0 .08  1.3 0 0 0 -.56" result="m"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .62  0 1.5 0 0 -.62" result="l"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m"/><feMergeNode in="l"/></feMerge>
+    </filter>
+    <filter id="kant" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grov" x="-2%" y="-80%" width="104%" height="260%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="13" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <symbol id="kurbits" viewBox="0 0 260 74">
+      <g id="kurbitshalva">
+        <path d="M134 60C158 62 172 34 198 36C220 38 224 60 206 60C198 60 196 52 202 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M156 54C158 38 172 30 184 14C186 32 176 46 156 54zM176 42C190 48 196 62 190 71C178 66 174 54 176 42z" fill="currentColor"/>
+        <path d="M208 36C212 18 230 12 247 14C244 30 228 40 208 36z" fill="#c8452b"/>
+        <path d="M216 31C222 23 230 19 238 18" fill="none" stroke="#f8ead0" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="236" cy="42" r="4" fill="#4a7691"/><circle cx="226" cy="50" r="3" fill="#4a7691"/>
+      </g>
+      <use href="#kurbitshalva" transform="matrix(-1 0 0 1 260 0)"/>
+      <path d="M130 4C102 8 96 42 130 64C164 42 158 8 130 4z" fill="#c8452b"/>
+      <path d="M130 16C113 20 111 41 130 54C149 41 147 20 130 16z" fill="#3c5f78"/>
+      <path d="M130 25V45M122 28C119 34 121 40 125 44M138 28C141 34 139 40 135 44" fill="none" stroke="#f8ead0" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="bjork">
+      <path d="M0-96C-18-112-28-132-32-156M0-84C18-100 30-122 34-150M-1-120C-10-134-12-150-14-170M1-118C10-132 12-148 14-168M-2-62C-22-78-36-92-46-116M2-56C22-70 38-84 48-106M0-140V-180" fill="none" stroke="#5a3322" stroke-width="2.500" stroke-linecap="round"/>
+      <path d="M-28-136L-42-150M30-134L44-144M-34-94L-52-100M36-84L56-88M-10-142L-22-158M12-140L24-156" stroke="#7a4a30" stroke-width="1.800" stroke-linecap="round"/>
+      <path d="M-7 0C-5-50-3-100 0-152C3-100 6-50 8 0z" fill="#f8ead0"/>
+      <path d="M-6-14H1M0-32H6M-4-50H1M0-68H4M-3-86H1M0-104H3" stroke="#2b1a14" stroke-width="3"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="affisch">
+  <div class="topp">
+    <div>
+      <h1>
+        <span class="dold">Loppis</span>
+        <svg class="bokstaver" viewBox="4 -4 632 176" aria-hidden="true" focusable="false">
+          <defs>
+            <g id="ord" fill-rule="evenodd">
+              <path transform="rotate(-2 50 80)" d="M12 10C22 14 40 13 52 8C48 40 48 80 50 112C66 114 84 110 96 98C100 114 100 132 96 148C70 144 40 146 12 150C17 110 17 50 12 10z"/>
+              <path d="M170 8C208 8 228 40 228 78C228 120 206 150 168 150C130 150 110 118 110 80C110 38 132 8 170 8zM172 36C156 34 147 56 147 82C147 106 154 123 167 123C183 123 191 104 191 78C191 54 185 37 172 36z"/>
+              <path transform="translate(238 2) rotate(-1.500 50 80)" d="M4 12C24 14 44 8 62 8C90 8 106 28 106 54C106 84 84 102 56 100C52 100 48 99 45 98C45 116 46 134 50 150C36 146 20 147 6 151C11 110 11 50 4 12zM45 36C45 48 45 62 45 74C60 78 70 70 70 55C70 40 60 33 45 36z"/>
+              <path transform="translate(350 -3) rotate(1.500 50 80)" d="M4 12C24 14 44 8 62 8C90 8 106 28 106 54C106 84 84 102 56 100C52 100 48 99 45 98C45 116 46 134 50 150C36 146 20 147 6 151C11 110 11 50 4 12zM45 36C45 48 45 62 45 74C60 78 70 70 70 55C70 40 60 33 45 36z"/>
+              <path transform="translate(462 1) rotate(-1 26 80)" d="M4 10C18 14 34 14 48 9C43 50 43 110 49 150C34 146 18 146 4 151C9 110 9 50 4 10z"/>
+              <path transform="translate(518 -1) rotate(2 50 80)" d="M94 16L92 56C82 42 68 35 56 36C47 37 43 42 44 48C46 58 60 62 74 69C94 79 104 90 102 110C100 136 78 152 50 152C32 152 18 148 6 142C9 128 9 114 6 98C18 112 34 122 48 122C58 122 64 118 63 111C62 102 48 98 34 91C16 82 5 70 6 50C8 24 28 7 56 7C72 7 84 10 94 16z"/>
+            </g>
+          </defs>
+          <g filter="url(#pensel)">
+            <g fill="#2b1a14">
+              <use href="#ord" x="3" y="3"/><use href="#ord" x="6" y="6"/><use href="#ord" x="9" y="9"/><use href="#ord" x="12" y="12"/>
+            </g>
+            <use href="#ord" fill="#b5371f"/>
+            <g fill="none" stroke="#f6cf93" stroke-width="5" stroke-linecap="round">
+              <path d="M21 28C25 60 25 100 24 134"/>
+              <path d="M122 94C119 62 130 32 152 20"/>
+              <path d="M253 28C257 60 257 100 256 136M300 20C314 20 324 26 330 36"/>
+              <path d="M368 24C370 60 369 100 366 132M414 17C428 18 437 24 442 34"/>
+              <path d="M477 26C480 60 480 100 478 136"/>
+              <path d="M536 48C538 30 554 17 574 15M544 134C552 138 560 140 568 140"/>
+            </g>
+          </g>
+        </svg>
+        <span class="plats">i bygdegården</span>
+      </h1>
+      <p class="lockrop">Gå ett varv bland borden, ät en våffla och gå ett varv till. Det är på andra varvet man får syn på det där man inte visste att man saknade.</p>
+    </div>
+
+    <div class="anslag">
+      <svg class="kurbits" viewBox="0 0 260 74" aria-hidden="true" focusable="false"><use href="#kurbits"/></svg>
+      <p class="nar"><span>Lördag 13 mars</span> <span>klockan 10–15</span></p>
+      <dl>
+        <div><dt>Entré</dt><dd>Fri</dd></div>
+        <div><dt>Fika</dt><dd>Våfflor och kaffe</dd></div>
+        <div><dt>Eget bord</dt><dd>100 kr</dd></div>
+        <div><dt>Plats</dt><dd>Bygdegården</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Bygdegården, en dalahäst och en moraklocka -->
+  <svg class="bygd" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <g filter="url(#pensel)">
+      <circle cx="600" cy="150" r="126" fill="#f9dc98"/>
+      <path d="M-20 214C140 160 280 176 400 206C520 176 700 168 820 200C940 158 1080 164 1220 206V310H-20z" fill="#b0a65c"/>
+      <g fill="#4c6a48">
+        <path d="M250 216l14-44 14 44zM274 220l17-56 17 56zM940 214l16-54 16 54zM966 216l13-42 13 42zM58 222l15-48 15 48zM1140 220l15-50 15 50z"/>
+      </g>
+      <path d="M-20 250C160 206 330 226 470 244C640 232 900 214 1220 246V310H-20z" fill="#66804f"/>
+      <g fill="none" stroke="#fff3d6" stroke-width="7" stroke-linecap="round" opacity=".8">
+        <path d="M690 96C678 80 704 70 694 52C686 38 706 30 714 16"/>
+      </g>
+      <rect x="680" y="100" width="20" height="30" fill="#8a4a30"/>
+      <path d="M470 264V176H730V264z" fill="#a8341f"/>
+      <path d="M484 180V262M498 180V262M516 180V262M534 180V262M550 180V262M650 180V262M668 180V262M686 180V262M702 180V262M716 180V262" stroke="#7d2415" stroke-width="2"/>
+      <path d="M450 184L486 120H714L750 184z" fill="#4a2a1e"/>
+      <path d="M470 168H730M478 152H722M486 136H714" stroke="#6b4030" stroke-width="3"/>
+      <path d="M556 264V174L600 138L644 174V264z" fill="#bd4529"/>
+      <path d="M546 182L600 137L654 182" fill="none" stroke="#f8ead0" stroke-width="7"/>
+      <path d="M473 184V264M727 184V264M559 180V264M641 180V264" stroke="#f8ead0" stroke-width="6"/>
+      <circle cx="600" cy="180" r="10" fill="#f9dc98" stroke="#f8ead0" stroke-width="4"/>
+      <path d="M582 264V206H618V264z" fill="#3f6b52" stroke="#f8ead0" stroke-width="5"/>
+      <path d="M600 208V262M588 234H612" stroke="#294a38" stroke-width="2"/>
+      <g fill="#f9d274" stroke="#f8ead0" stroke-width="5">
+        <rect x="486" y="202" width="24" height="34"/><rect x="522" y="202" width="24" height="34"/>
+        <rect x="654" y="202" width="24" height="34"/><rect x="690" y="202" width="24" height="34"/>
+      </g>
+      <path d="M498 202V236M486 218H510M534 202V236M522 218H546M666 202V236M654 218H678M702 202V236M690 218H714" stroke="#f8ead0" stroke-width="3"/>
+      <path d="M464 263H736V274H464zM572 262H628V270H572z" fill="#a08e78"/>
+      <use href="#bjork" transform="translate(150 268)"/>
+      <use href="#bjork" transform="translate(212 264) scale(.8)"/>
+      <use href="#bjork" transform="translate(1030 266) scale(.95)"/>
+      <use href="#bjork" transform="translate(1096 268) scale(.75)"/>
+    </g>
+    <path d="M0 274C200 256 420 264 600 268C800 270 1000 256 1200 272V301H0z" fill="#2f4a3a"/>
+
+    <g filter="url(#pensel)">
+      <!-- Dalahäst -->
+      <g transform="translate(316 156) scale(.93)">
+        <path d="M30 128L34 84C26 78 24 66 28 56C20 58 12 58 6 54C4 48 8 42 14 36L26 18C28 12 30 6 36 4L40 14C52 16 62 28 66 42C82 46 100 44 112 40C126 40 132 52 130 66C128 76 126 82 126 90L130 128H106L102 96C90 90 72 90 60 94L56 128z" fill="#d1401f"/>
+        <path d="M44 100L43 128M116 98L118 128" stroke="#8c2511" stroke-width="3"/>
+        <path d="M40 14C50 22 56 34 58 48" fill="none" stroke="#2b1a14" stroke-width="6" stroke-linecap="round"/>
+        <path d="M14 38C20 40 24 46 24 56M26 20C32 26 36 34 34 46L24 52" fill="none" stroke="#f8ead0" stroke-width="3"/>
+        <circle cx="27" cy="30" r="2.500" fill="#2b1a14"/>
+        <path d="M66 46C68 66 74 78 84 80C96 78 102 64 102 46C90 48 78 48 66 46z" fill="#3f6b52"/>
+        <path d="M66 48C68 67 74 79 84 81C96 79 102 65 102 47" fill="none" stroke="#f2c14f" stroke-width="4"/>
+        <path d="M84 52V70M75 54C74 60 77 66 80 69M93 54C94 60 91 66 88 69" fill="none" stroke="#f8ead0" stroke-width="3.500" stroke-linecap="round"/>
+        <path d="M36 62C42 72 50 78 62 80M108 58C114 64 116 72 114 80" fill="none" stroke="#f2c14f" stroke-width="3.500" stroke-linecap="round"/>
+        <path d="M34 116H56M108 116H128" stroke="#f8ead0" stroke-width="4"/>
+      </g>
+      <!-- Moraklocka -->
+      <g transform="translate(786 84)">
+        <path d="M24 10C30 0 50 0 56 10L62 16H18z" fill="#c8452b"/>
+        <path d="M24 60C8 92 4 122 12 150C14 158 18 164 20 170H60C62 164 66 158 68 150C76 122 72 92 56 60z" fill="#7fa9a5"/>
+        <path d="M12 168H68L72 192H8z" fill="#6a9490"/>
+        <circle cx="40" cy="42" r="30" fill="#7fa9a5"/>
+        <circle cx="40" cy="42" r="22" fill="#f8ead0" stroke="#d99a35" stroke-width="4"/>
+        <path d="M40 42V27M40 42L51 47" stroke="#2b1a14" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 24V26M58 42H56M40 60V58M22 42H24" stroke="#2b1a14" stroke-width="2.500"/>
+        <circle cx="40" cy="116" r="13" fill="#2b1a14" stroke="#d99a35" stroke-width="3"/>
+        <circle cx="40" cy="118" r="6" fill="#f2c14f"/>
+        <path d="M40 98C32 92 32 82 40 76C48 82 48 92 40 98zM40 136C32 142 32 152 40 158C48 152 48 142 40 136z" fill="#c8452b"/>
+        <path d="M18 134C22 142 26 148 30 150M62 134C58 142 54 148 50 150M20 180H60" fill="none" stroke="#f8ead0" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g fill="none" stroke="#7f9a5c" stroke-width="3" stroke-linecap="round">
+        <path d="M300 280l-4-12M306 280l2-14M312 281l7-10M452 282l-5-11M458 282l2-13M464 282l6-9M768 283l-5-12M774 283l2-14M780 283l6-10M880 280l-4-11M886 280l3-13M80 282l-4-12M86 282l3-13M1000 280l-4-11M1006 280l4-12"/>
+      </g>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <section class="fynd">
+    <div class="introduktion">
+      <h2>Kolla fyndet innan du köper</h2>
+      <p>Tryck på en sak på bordet, så står det på lappen vad du ska titta efter.</p>
+    </div>
+
+    <div class="saker">
+      <button class="sak" type="button" data-tips="kopp">
+        <svg viewBox="0 0 160 180" aria-hidden="true" focusable="false">
+          <g filter="url(#pensel)">
+            <ellipse cx="78" cy="168" rx="72" ry="10" fill="#dcc197"/>
+            <ellipse cx="78" cy="165" rx="70" ry="8" fill="#f8ead0"/>
+            <path d="M122 100C158 90 156 138 110 142" fill="none" stroke="#f8ead0" stroke-width="10" stroke-linecap="round"/>
+            <path d="M26 88H126C126 134 110 162 92 165H60C42 162 26 134 26 88z" fill="#f8ead0"/>
+            <path d="M110 94C110 130 98 154 82 165H92C110 162 126 134 126 90z" fill="#dcc197"/>
+            <ellipse cx="76" cy="88" rx="50" ry="11" fill="#c39f6d"/>
+            <ellipse cx="76" cy="88" rx="50" ry="11" fill="none" stroke="#d99a35" stroke-width="4"/>
+            <path d="M46 132C38 124 38 114 44 110C52 114 54 124 46 132zM92 134C102 128 104 118 100 112C90 116 86 124 92 134z" fill="#4f7d5c"/>
+            <path d="M34 112C42 106 48 108 54 116M108 110C102 106 96 110 90 116" fill="none" stroke="#4a7691" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="70" cy="124" r="17" fill="#c8452b"/>
+            <path d="M60 122C62 112 78 112 79 122C79 132 66 132 66 124C67 119 74 120 73 125" fill="none" stroke="#f6b79a" stroke-width="3.500" stroke-linecap="round"/>
+            <path d="M52 154C64 158 84 158 98 154" fill="none" stroke="#d99a35" stroke-width="3"/>
+          </g>
+        </svg>
+        <span>Koppen</span>
+      </button>
+
+      <button class="sak" type="button" data-tips="lampa">
+        <svg viewBox="0 0 160 180" aria-hidden="true" focusable="false">
+          <g filter="url(#pensel)">
+            <path d="M104 172C132 178 132 156 158 164" fill="none" stroke="#e8cf9c" stroke-width="4" stroke-linecap="round"/>
+            <path d="M72 100H88C86 120 106 128 101 146C98 158 90 160 91 168H69C70 160 62 158 59 146C54 128 74 120 72 100z" fill="#d99a35"/>
+            <path d="M68 130C64 138 66 148 72 154" fill="none" stroke="#fbe3a4" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="80" cy="170" rx="36" ry="7" fill="#b87722"/>
+            <path d="M18 96C50 110 110 110 142 96" fill="none" stroke="#f2c14f" stroke-width="13" stroke-dasharray="4 3"/>
+            <path d="M52 22C66 15 94 15 108 22C112 56 126 78 143 92C110 105 50 105 17 92C34 78 48 56 52 22z" fill="#c8452b"/>
+            <path d="M94 18C98 56 112 84 124 98L143 92C126 78 112 56 108 22z" fill="#96301b"/>
+            <path d="M66 19C62 54 50 82 40 98M80 17V102" fill="none" stroke="#96301b" stroke-width="2.500"/>
+            <path d="M58 32C55 54 45 74 34 86" fill="none" stroke="#f3a27c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M52 22C66 28 94 28 108 22" fill="none" stroke="#f2c14f" stroke-width="5"/>
+            <path d="M80 18V8" stroke="#d99a35" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span>Lampan</span>
+      </button>
+
+      <button class="sak" type="button" data-tips="bok">
+        <svg viewBox="0 0 160 180" aria-hidden="true" focusable="false">
+          <g filter="url(#pensel)">
+            <path d="M12 150H146V177H12z" fill="#4a7691"/>
+            <path d="M138 154H148V173H138z" fill="#f8ead0"/>
+            <path d="M24 126H140V150H24z" fill="#dc9f35"/>
+            <path d="M16 104H130V126H16z" fill="#c8452b"/>
+            <path d="M124 108H132V123H124z" fill="#f8ead0"/>
+            <path d="M122 40L132 45L119 104H109z" fill="#f8ead0"/>
+            <path d="M42 104L57 28L123 40L110 104z" fill="#8fae83"/>
+            <path d="M42 104L57 28L67 30L53 104z" fill="#5f8260"/>
+            <path d="M88 46C74 52 72 70 84 84C98 74 102 58 88 46z" fill="#c8452b"/>
+            <path d="M87 56L85 74" stroke="#f8ead0" stroke-width="4" stroke-linecap="round"/>
+            <path d="M84 88C76 92 70 88 68 82M85 88C92 94 100 90 102 84" fill="none" stroke="#f8ead0" stroke-width="4" stroke-linecap="round"/>
+            <path d="M28 151V176M36 151V176M118 151V176M40 127V149M122 127V149M32 105V125M38 105V125M112 105V125" stroke="#f8ead0" stroke-width="3.500"/>
+            <path d="M56 164H98M62 138H102M56 115H92" stroke="#2b1a14" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          </g>
+        </svg>
+        <span>Boken</span>
+      </button>
+
+      <button class="sak" type="button" data-tips="radio">
+        <svg viewBox="0 0 160 180" aria-hidden="true" focusable="false">
+          <g filter="url(#pensel)">
+            <path d="M126 86L150 18" stroke="#e8cf9c" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="150" cy="16" r="5" fill="#f2c14f"/>
+            <path d="M34 88C34 58 42 56 74 56C106 56 114 58 114 88" fill="none" stroke="#8d5230" stroke-width="9"/>
+            <path d="M24 82H136C146 82 151 88 151 98V158C151 168 146 173 136 173H24C14 173 9 168 9 158V98C9 88 14 82 24 82z" fill="#8dbab0"/>
+            <path d="M10 150H150V160C150 169 145 173 136 173H24C14 173 10 169 10 160z" fill="#66938b"/>
+            <circle cx="52" cy="124" r="33" fill="#f8ead0"/>
+            <circle cx="52" cy="124" r="27" fill="#8d5230"/>
+            <path d="M34 110H70M28 119H76M28 129H76M34 138H70" stroke="#e6c27c" stroke-width="4"/>
+            <path d="M94 96H142V118H94z" fill="#f9dc98"/>
+            <path d="M100 112H136M104 104V109M112 104V109M130 104V109" stroke="#2b1a14" stroke-width="2"/>
+            <path d="M121 96V118" stroke="#c8452b" stroke-width="4"/>
+            <circle cx="105" cy="138" r="10" fill="#c8452b"/><circle cx="131" cy="138" r="10" fill="#c8452b"/>
+            <path d="M105 138L100 132M131 138L136 132" stroke="#f8ead0" stroke-width="3.500" stroke-linecap="round"/>
+            <path d="M22 90H132" stroke="#cfe4da" stroke-width="4" stroke-linecap="round"/>
+            <path d="M22 173H38V178H22zM122 173H138V178H122z" fill="#5a3322"/>
+          </g>
+        </svg>
+        <span>Radion</span>
+      </button>
+
+      <button class="sak" type="button" data-tips="pussel">
+        <svg viewBox="0 0 160 180" aria-hidden="true" focusable="false">
+          <g filter="url(#pensel)">
+            <path d="M132 50L142 58L146 170L138 176z" fill="#8a2c19"/>
+            <path d="M12 56L132 50L138 176H18z" fill="#c8452b"/>
+            <path d="M24 68L121 63L125 142L28 145z" fill="#b9d6cf"/>
+            <circle cx="102" cy="80" r="9" fill="#f2c14f"/>
+            <path d="M25 112C42 92 58 96 72 108C88 94 106 98 124 112L125 142L28 145z" fill="#5f8260"/>
+            <path d="M27 130C56 120 96 124 125 130V142L28 145z" fill="#dc9f35"/>
+            <path d="M52 128V108L67 96L82 108V128z" fill="#a8341f"/>
+            <path d="M47 111L67 95L87 111" fill="none" stroke="#f8ead0" stroke-width="4"/>
+            <path d="M62 128V115H72V128z" fill="#f8ead0"/>
+            <path d="M48 67C50 78 42 82 49 92C54 104 46 124 51 144M84 65C82 78 91 84 86 98C82 116 90 126 87 143M25 93C40 90 44 98 58 93C80 88 96 98 123 90M27 120C46 116 60 124 78 119C98 115 108 122 124 118" fill="none" stroke="#2b1a14" stroke-width="1.700" opacity=".6"/>
+            <path d="M32 160H82" stroke="#f8ead0" stroke-width="7" stroke-linecap="round"/>
+            <path d="M96 146h14c-6-15 20-15 14 0h16v10c14-6 14 18 0 12v10H96z" fill="#f2c14f"/>
+            <path d="M102 153H112" stroke="#fff3d6" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span>Pusslet</span>
+      </button>
+
+      <button class="sak" type="button" data-tips="troja">
+        <svg viewBox="0 0 160 180" aria-hidden="true" focusable="false">
+          <g filter="url(#pensel)">
+            <path d="M54 42C68 52 92 52 106 42C124 48 135 62 140 84L154 152L131 158L119 108V176H41V108L29 158L6 152L20 84C25 62 36 48 54 42z" fill="#6394ae"/>
+            <path d="M119 108V176H102C108 150 110 124 108 100L122 84z" fill="#46738d"/>
+            <path d="M54 42C66 58 94 58 106 42L100 34C90 42 70 42 60 34z" fill="#c8452b"/>
+            <path d="M42 60C62 80 98 80 118 60" fill="none" stroke="#f8ead0" stroke-width="6" stroke-dasharray="6 5"/>
+            <path d="M31 76L41 86L51 80L61 92L71 84L80 95L89 84L99 92L109 80L119 86L129 76" fill="none" stroke="#f8ead0" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M42 100C64 110 96 110 118 100" fill="none" stroke="#f2c14f" stroke-width="5" stroke-dasharray="5 5"/>
+            <path d="M54 124h.1M67 130h.1M80 124h.1M93 130h.1M106 124h.1M54 142h.1M67 148h.1M80 142h.1M93 148h.1M106 142h.1" stroke="#f8ead0" stroke-width="5" stroke-linecap="round"/>
+            <path d="M41 162H119V177H41zM8 143L31 149L29 160L5 154zM152 143L129 149L131 160L155 154z" fill="#c8452b"/>
+            <path d="M48 163V176M56 163V176M64 163V176M72 163V176M80 163V176M88 163V176M96 163V176M104 163V176M112 163V176" stroke="#8a2c19" stroke-width="2"/>
+          </g>
+        </svg>
+        <span>Tröjan</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="duk" aria-label="Köptips">
+    <div class="lapp" id="lapp" aria-live="polite">
+      <article data-lapp="kopp">
+        <h3>Känn längs kanten</h3>
+        <p>Dra försiktigt ett finger runt kanten, så hittar du nagg. Håll sedan koppen mot ljuset och leta efter sprickor. Vänd på den också. En stämpel i botten kan berätta var den är gjord.</p>
+      </article>
+      <article data-lapp="lampa">
+        <h3>Börja med sladden</h3>
+        <p>Är sladden torr, sprucken eller lagad med tejp ska lampan inte kopplas in förrän en elektriker har sett på den. Titta också på sockeln, så att du vet vilken ljuskälla som passar.</p>
+      </article>
+      <article data-lapp="bok">
+        <h3>Bläddra och lukta</h3>
+        <p>Bläddra igenom hela boken och se efter att inga sidor är lösa eller saknas. Lukta på den. Källarlukt är svår att bli av med och kan smitta av sig i bokhyllan.</p>
+      </article>
+      <article data-lapp="radio">
+        <h3>Öppna batterifacket</h3>
+        <p>Vit eller grön beläggning tyder på att batterierna har läckt. Peta inte på den med bara fingrar. Fråga om radion går att prova, och vrid på alla rattar.</p>
+      </article>
+      <article data-lapp="pussel">
+        <h3>Fråga om bitarna</h3>
+        <p>Fråga om någon har lagt pusslet nyligen och om alla bitar var med. Se efter att bilden på locket är hel. Den behöver du mer än själva kartongen.</p>
+      </article>
+      <article data-lapp="troja">
+        <h3>Håll upp den mot ljuset</h3>
+        <p>Då syns små malhål som är lätta att missa. Titta extra på armbågar och sömmar. En ylletröja kan få ligga i en tät påse i frysen i minst en vecka innan den får plats i garderoben.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Salens planlösning och varorna på borden är påhittade exempel. Byt ut dem när ni vet vilka som säljer vad. -->
+  <section class="sal penselkant">
+    <!-- De tolv borden sedda uppifrån. Samma målning används på kartan och på kortet bredvid. -->
+    <svg class="farger" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="golv" width="160" height="56" patternUnits="userSpaceOnUse">
+          <rect width="160" height="56" fill="#e2c28a"/>
+          <path d="M0 1H160M0 29H160M40 1V29M120 29V56" stroke="#c49a5c" stroke-width="2"/>
+        </pattern>
+        <pattern id="trasmatta" width="36" height="70" patternUnits="userSpaceOnUse" x="302" y="130">
+          <rect width="36" height="70" fill="#f3e0b8"/>
+          <path d="M0 0H36V14H0z" fill="#b23c25"/>
+          <path d="M0 20H36V26H0z" fill="#3c5f78"/>
+          <path d="M0 32H36V46H0z" fill="#dc9f35"/>
+          <path d="M0 52H36V58H0z" fill="#3f6b52"/>
+        </pattern>
+
+        <g id="skiva">
+          <rect x="3" y="3" width="134" height="78" rx="4" fill="#7a4527"/>
+          <path d="M5 22H135M5 42H135M5 62H135" stroke="#63351b" stroke-width="2"/>
+          <rect x="3" y="3" width="134" height="78" rx="4" fill="none" stroke="#4f2a16" stroke-width="3"/>
+        </g>
+        <g id="planta">
+          <circle r="18" fill="#c06a35"/>
+          <circle r="13" fill="#4a2a1e"/>
+          <path id="blad" d="M0 0C-9-8-8-20 0-26C8-20 9-8 0 0z"/>
+          <use href="#blad" transform="rotate(60)"/><use href="#blad" transform="rotate(120)"/>
+          <use href="#blad" transform="rotate(180)"/><use href="#blad" transform="rotate(240)"/>
+          <use href="#blad" transform="rotate(300)"/>
+          <path d="M0-6V-19M5-3L16-9M5 3L16 9M0 6V19M-5 3L-16 9M-5-3L-16-9" stroke="#dbe3b4" stroke-width="1.500" stroke-linecap="round"/>
+        </g>
+
+        <!-- 1. Koppar och fat -->
+        <g id="vara-1">
+          <use href="#skiva"/>
+          <rect x="9" y="9" width="122" height="66" fill="#3c5f78"/>
+          <circle cx="36" cy="44" r="23" fill="#f8ead0"/>
+          <circle cx="36" cy="44" r="16" fill="none" stroke="#c8452b" stroke-width="3"/>
+          <circle cx="36" cy="44" r="5" fill="#5f8260"/>
+          <circle cx="78" cy="27" r="15" fill="#f8ead0"/>
+          <path d="M86 24L95 19" stroke="#d99a35" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="78" cy="27" r="9" fill="#dcc197" stroke="#d99a35" stroke-width="3"/>
+          <circle cx="78" cy="59" r="14" fill="#ecb54a"/>
+          <path d="M70 62L62 67" stroke="#f8ead0" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="78" cy="59" r="8" fill="#a8341f" stroke="#f8ead0" stroke-width="3"/>
+          <path d="M112 19V67" stroke="#dcc197" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="112" cy="43" r="18" fill="#f8ead0"/>
+          <circle cx="112" cy="43" r="12" fill="none" stroke="#3c5f78" stroke-width="2.500"/>
+          <circle cx="112" cy="43" r="5" fill="#c8452b"/>
+        </g>
+
+        <!-- 2. Barnkläder -->
+        <g id="vara-2">
+          <use href="#skiva"/>
+          <path d="M24 16L33 12Q39 19 45 12L54 16L64 38L53 43L51 36V70H27V36L25 43L14 38z" fill="#6394ae"/>
+          <path d="M28 44H50M28 54H50" stroke="#f8ead0" stroke-width="4" stroke-dasharray="4 3"/>
+          <path d="M33 12Q39 19 45 12" fill="none" stroke="#c8452b" stroke-width="4"/>
+          <path d="M74 13H98L103 71H90L86 36L82 71H69z" fill="#dc9f35"/>
+          <path d="M74 17H98" stroke="#8d5230" stroke-width="4"/>
+          <path d="M107 41C107 18 133 18 133 41z" fill="#c8452b"/>
+          <circle cx="120" cy="19" r="6" fill="#f8ead0"/>
+          <path d="M106 42H134" stroke="#f8ead0" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="113" cy="63" rx="5" ry="10" fill="#8dbab0"/><ellipse cx="127" cy="63" rx="5" ry="10" fill="#8dbab0"/>
+          <path d="M110 60H116M124 60H130" stroke="#f8ead0" stroke-width="2.500"/>
+        </g>
+
+        <!-- 3. Leksaker -->
+        <g id="vara-3">
+          <use href="#skiva"/>
+          <rect x="9" y="9" width="122" height="66" fill="#5f8260"/>
+          <path d="M20 14H30M44 14H54M20 38H30M44 38H54" stroke="#2b1a14" stroke-width="5"/>
+          <rect x="14" y="15" width="46" height="22" rx="7" fill="#c8452b"/>
+          <rect x="26" y="18" width="20" height="16" rx="3" fill="#b9d6cf"/>
+          <circle cx="35" cy="59" r="14" fill="#f2c14f"/>
+          <path d="M23 53C31 58 41 58 48 53M23 65C31 60 41 60 48 65" fill="none" stroke="#3c5f78" stroke-width="4"/>
+          <path d="M68 16H84V32H68z" fill="#3c5f78"/>
+          <path d="M80 40H96V56H80z" fill="#f8ead0"/>
+          <path d="M62 50L77 46L81 61L66 65z" fill="#dc9f35"/>
+          <path d="M73 24H79M84 48H92" stroke="#c8452b" stroke-width="4"/>
+          <g fill="#a8652a">
+            <circle cx="103" cy="22" r="6"/><circle cx="123" cy="22" r="6"/>
+            <ellipse cx="113" cy="58" rx="13" ry="14"/><circle cx="101" cy="51" r="5"/><circle cx="125" cy="51" r="5"/>
+            <circle cx="104" cy="70" r="6"/><circle cx="122" cy="70" r="6"/><circle cx="113" cy="33" r="13"/>
+          </g>
+          <circle cx="113" cy="37" r="5.500" fill="#e6c27c"/>
+          <path d="M108 30h.1M118 30h.1M113 35h.1" stroke="#2b1a14" stroke-width="3.500" stroke-linecap="round"/>
+          <ellipse cx="113" cy="59" rx="7" ry="8" fill="#e6c27c"/>
+        </g>
+
+        <!-- 4. Böcker -->
+        <g id="vara-4">
+          <use href="#skiva"/>
+          <path d="M11 14H23V70H11z" fill="#c8452b"/><path d="M24 18H33V70H24z" fill="#f3e0b8"/>
+          <path d="M34 12H47V70H34z" fill="#4a7691"/><path d="M48 20H56V70H48z" fill="#dc9f35"/>
+          <path d="M57 14H69V70H57z" fill="#5f8260"/><path d="M70 17L79 15L86 69L76 70z" fill="#a8341f"/>
+          <path d="M12 24H22M12 60H22M35 22H46M35 27H46M58 58H68M58 63H68M49 30H55" stroke="#f8ead0" stroke-width="3"/>
+          <path d="M28 28V56M40 36V58M63 24V48" stroke="#2b1a14" stroke-width="2.500" opacity=".6"/>
+          <path d="M91 24C99 20 106 21 111 25C116 21 124 20 132 24V62C124 58 116 59 111 63C106 59 99 58 91 62z" fill="#f8ead0"/>
+          <path d="M111 25V63" stroke="#c39f6d" stroke-width="3"/>
+          <path d="M96 31H106M96 38H106M96 45H106M96 52H104M117 45H127M117 52H125" stroke="#2b1a14" stroke-width="1.800" opacity=".6"/>
+          <path d="M117 28H127V39H117z" fill="#c8452b"/>
+        </g>
+
+        <!-- 5. Verktyg -->
+        <g id="vara-5">
+          <use href="#skiva"/>
+          <g transform="rotate(-32 30 42)">
+            <path d="M27 24H34V76H27z" fill="#dc9f35"/>
+            <path d="M15 13H40L46 18V22L40 27H15z" fill="#b9c4c4"/>
+            <path d="M15 13H22V27H15z" fill="#8d9b9c"/>
+          </g>
+          <path d="M53 18H110V43L53 27z" fill="#cbd4d2"/>
+          <path d="M53 28L110 44" stroke="#8d9b9c" stroke-width="4" stroke-dasharray="3 3"/>
+          <path d="M107 13H132V47H107zM115 21V39H125V21z" fill="#c8452b" fill-rule="evenodd"/>
+          <path d="M54 63H90" stroke="#b9c4c4" stroke-width="4" stroke-linecap="round"/>
+          <rect x="84" y="56" width="27" height="14" rx="6" fill="#4a7691"/>
+          <path d="M90 63H105" stroke="#b9d6df" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="124" cy="64" r="11" fill="#8dbab0"/><circle cx="124" cy="64" r="7" fill="#2f4a3a"/>
+          <path d="M120 61L127 66M126 60L122 68" stroke="#e8e4d6" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- 6. Skivor -->
+        <g id="vara-6">
+          <use href="#skiva"/>
+          <circle cx="62" cy="42" r="23" fill="#2b1a14"/>
+          <circle cx="62" cy="42" r="17" fill="none" stroke="#6a564c" stroke-width="1.500"/>
+          <circle cx="62" cy="42" r="12" fill="none" stroke="#6a564c" stroke-width="1.500"/>
+          <circle cx="62" cy="42" r="8" fill="#f2c14f"/><circle cx="62" cy="42" r="2" fill="#2b1a14"/>
+          <path d="M10 18H57V66H10z" fill="#c8452b"/>
+          <circle cx="34" cy="40" r="14" fill="#f2c14f"/>
+          <path d="M10 48C22 42 40 54 57 46V66H10z" fill="#3c5f78"/>
+          <path d="M91 11H132V73H91z" fill="#dc9f35"/>
+          <path d="M96 16H127V68H96z" fill="#4a2a1e"/>
+          <path d="M98 21H125" stroke="#c8452b" stroke-width="5"/><path d="M98 28H125" stroke="#f8ead0" stroke-width="5"/>
+          <path d="M98 35H125" stroke="#8dbab0" stroke-width="5"/><path d="M98 42H125" stroke="#f2c14f" stroke-width="5"/>
+          <path d="M98 49H125" stroke="#4a7691" stroke-width="5"/><path d="M98 56H125" stroke="#f3a27c" stroke-width="5"/>
+          <path d="M98 63H125" stroke="#f8ead0" stroke-width="5"/>
+        </g>
+
+        <!-- 7. Lampor -->
+        <g id="vara-7">
+          <use href="#skiva"/>
+          <rect x="9" y="9" width="122" height="66" fill="#2f4a3a"/>
+          <path d="M31 40H41V64H31z" fill="#d99a35"/>
+          <ellipse cx="36" cy="67" rx="17" ry="6" fill="#d99a35"/>
+          <path d="M24 12H48L60 42H12z" fill="#f2c14f"/>
+          <path d="M31 13L25 41M41 13L47 41" stroke="#cc8a2a" stroke-width="2.500"/>
+          <path d="M12 41H60" stroke="#c8452b" stroke-width="4"/>
+          <circle cx="82" cy="42" r="21" fill="#c8452b"/>
+          <path d="M82 22V62M62 42H102M68 28L96 56M96 28L68 56" stroke="#96301b" stroke-width="2.500"/>
+          <circle cx="82" cy="42" r="7" fill="#f8ead0"/>
+          <path d="M115 40H123V46C133 50 133 62 126 68H112C105 62 105 50 115 46z" fill="#8dbab0"/>
+          <path d="M112 14H126L133 40H105z" fill="#f8ead0"/>
+          <path d="M112 24h.1M121 22h.1M116 33h.1M126 33h.1" stroke="#c8452b" stroke-width="4.500" stroke-linecap="round"/>
+        </g>
+
+        <!-- 8. Garn och tyg -->
+        <g id="vara-8">
+          <use href="#skiva"/>
+          <rect x="9" y="9" width="122" height="66" fill="#f3e0b8"/>
+          <path d="M44 38C54 46 36 52 50 58S70 74 86 68" fill="none" stroke="#c8452b" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="31" cy="30" r="18" fill="#c8452b"/>
+          <path d="M16 24C26 18 38 22 46 32M15 33C24 26 36 32 41 44M24 14C36 14 46 20 48 28" fill="none" stroke="#f3a27c" stroke-width="2.500" stroke-linecap="round"/>
+          <circle cx="29" cy="60" r="12" fill="#4a7691"/>
+          <path d="M19 57C27 52 35 56 39 63M22 67C24 58 30 52 38 53" fill="none" stroke="#b9d6df" stroke-width="2.500" stroke-linecap="round"/>
+          <path d="M50 14L84 54M84 14L56 58" stroke="#8d5230" stroke-width="3.500" stroke-linecap="round"/>
+          <circle cx="68" cy="42" r="16" fill="#dc9f35"/>
+          <path d="M55 37C64 32 76 36 82 45M54 46C62 40 72 46 76 55" fill="none" stroke="#fbe3a4" stroke-width="2.500" stroke-linecap="round"/>
+          <path d="M92 13H129V31H92z" fill="#3f6b52"/><path d="M92 33H129V51H92z" fill="#c8452b"/><path d="M92 53H129V71H92z" fill="#3c5f78"/>
+          <path d="M98 22h.1M107 22h.1M116 22h.1M124 22h.1M98 62h.1M107 62h.1M116 62h.1M124 62h.1" stroke="#f8ead0" stroke-width="5" stroke-linecap="round"/>
+          <path d="M93 39H128M93 45H128" stroke="#f2c14f" stroke-width="2.500"/>
+        </g>
+
+        <!-- 9. Krukväxter -->
+        <g id="vara-9">
+          <use href="#skiva"/>
+          <use href="#planta" transform="translate(33 44)" fill="#5f8f56"/>
+          <use href="#planta" transform="translate(75 28) rotate(20) scale(.72)" fill="#7fa65a"/>
+          <use href="#planta" transform="translate(110 46) rotate(30) scale(.95)" fill="#3f6b52"/>
+          <circle cx="71" cy="63" r="11" fill="#c06a35"/><circle cx="71" cy="63" r="7" fill="#7a3d1c"/>
+          <path d="M102 38h.1M118 40h.1M110 34h.1M106 54h.1M117 53h.1M110 45h.1" stroke="#ee6a4e" stroke-width="8" stroke-linecap="round"/>
+          <path d="M110 45h.1" stroke="#f2c14f" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- 10. Spel och pussel -->
+        <g id="vara-10">
+          <use href="#skiva"/>
+          <rect x="9" y="9" width="122" height="66" fill="#3c5f78"/>
+          <path d="M13 13H71V71H13z" fill="#4a2a1e"/>
+          <path d="M16 16H68V68H16z" fill="#f8ead0"/>
+          <path d="M16 16h13v13h-13zM42 16h13v13h-13zM29 29h13v13h-13zM55 29h13v13h-13zM16 42h13v13h-13zM42 42h13v13h-13zM29 55h13v13h-13zM55 55h13v13h-13z" fill="#8d5230"/>
+          <circle cx="35" cy="22" r="4.500" fill="#2b1a14"/><circle cx="61" cy="22" r="4.500" fill="#2b1a14"/><circle cx="48" cy="35" r="4.500" fill="#2b1a14"/>
+          <circle cx="22" cy="62" r="4.500" fill="#ecb54a"/><circle cx="48" cy="62" r="4.500" fill="#ecb54a"/><circle cx="35" cy="49" r="4.500" fill="#ecb54a"/>
+          <rect x="79" y="15" width="17" height="17" rx="3" fill="#f8ead0"/>
+          <path d="M84 20h.1M91 20h.1M87.500 23.500h.1M84 27h.1M91 27h.1" stroke="#2b1a14" stroke-width="3" stroke-linecap="round"/>
+          <path transform="translate(46 -72) scale(.6)" d="M96 146h14c-6-15 20-15 14 0h16v10c14-6 14 18 0 12v10H96z" fill="#f2c14f"/>
+          <path d="M79 41H127V72H79z" fill="#c8452b"/>
+          <path d="M84 45H122V63H84z" fill="#b9d6cf"/>
+          <path d="M84 57C94 49 104 60 122 53V63H84z" fill="#5f8260"/>
+          <path d="M86 68H108" stroke="#f8ead0" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- 11. Kökssaker -->
+        <g id="vara-11">
+          <use href="#skiva"/>
+          <path d="M54 34L86 21" stroke="#2b1a14" stroke-width="9" stroke-linecap="round"/>
+          <path d="M82 22.500h.1" stroke="#b9c4c4" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="36" cy="43" r="25" fill="#2b1a14"/>
+          <circle cx="36" cy="43" r="19" fill="#54443e"/>
+          <path d="M24 37C28 29 36 27 43 30" fill="none" stroke="#a08f86" stroke-width="3" stroke-linecap="round"/>
+          <path d="M66 62H126" stroke="#c8452b" stroke-width="7" stroke-linecap="round"/>
+          <rect x="74" y="54" width="44" height="16" rx="6" fill="#e6c27c"/>
+          <path d="M80 59H110" stroke="#fbe9c0" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="114" cy="29" r="16" fill="#d07a42"/>
+          <circle cx="114" cy="29" r="16" fill="none" stroke="#f3bd8c" stroke-width="5" stroke-dasharray="5 5"/>
+          <circle cx="114" cy="29" r="9" fill="#a65226"/><circle cx="114" cy="29" r="4" fill="#f3bd8c"/>
+        </g>
+
+        <!-- 12. Hattar och väskor -->
+        <g id="vara-12">
+          <use href="#skiva"/>
+          <rect x="9" y="9" width="122" height="66" fill="#f3e0b8"/>
+          <circle cx="36" cy="42" r="25" fill="#dcae58"/>
+          <circle cx="36" cy="42" r="20" fill="none" stroke="#b98a36" stroke-width="1.800" stroke-dasharray="4 2"/>
+          <circle cx="36" cy="42" r="14" fill="#ecc878" stroke="#9c2f1f" stroke-width="4"/>
+          <path d="M36 35V49M29 42H43" stroke="#b98a36" stroke-width="1.800"/>
+          <circle cx="77" cy="57" r="15" fill="#3c5f78"/>
+          <circle cx="77" cy="57" r="8" fill="#5a83a0" stroke="#f2c14f" stroke-width="3"/>
+          <g fill="#2b1a14" stroke="#c8452b" stroke-width="3">
+            <circle cx="69" cy="23" r="7"/><circle cx="87" cy="23" r="7"/>
+          </g>
+          <path d="M76 22C78 20 79 20 80 22" fill="none" stroke="#c8452b" stroke-width="3"/>
+          <path d="M103 38C103 12 125 12 125 38" fill="none" stroke="#7a3d1c" stroke-width="5"/>
+          <path d="M97 36H130L128 71H99z" fill="#a8341f"/>
+          <path d="M97 36H130L128 49C118 57 109 57 98 49z" fill="#8a2c19"/>
+          <circle cx="113.500" cy="54" r="4" fill="#f2c14f"/>
+        </g>
+      </defs>
+    </svg>
+
+    <div>
+      <div class="text">
+        <h2>Hitta bland borden</h2>
+        <p>Tryck på ett av de tolv borden i salen, så ser du vad som säljs där. Allt på kartan är exempel, så räkna med överraskningar på plats.</p>
+      </div>
+
+      <div class="karta" id="karta" role="group" aria-label="Karta över salen med tolv bord. Scenen är längst upp och ingången längst ner. Fikat finns till vänster om ingången.">
+        <svg viewBox="0 0 640 720" aria-hidden="true" focusable="false">
+          <g filter="url(#pensel)">
+            <path d="M0 0H640V720H0z" fill="#9c2f1f"/>
+            <path d="M22 22H618V698H22z" fill="url(#golv)"/>
+            <path d="M7 8H633V712H7z" fill="none" stroke="#7d2415" stroke-width="3"/>
+            <!-- Fönster -->
+            <g fill="#f9dc98" stroke="#f8ead0" stroke-width="4">
+              <path d="M4 156H19V228H4zM4 310H19V382H4zM4 464H19V536H4zM621 156H636V228H621zM621 310H636V382H621zM621 464H636V536H621z"/>
+            </g>
+            <!-- Dörr -->
+            <path d="M262 694H378V722H262z" fill="#e2c28a"/>
+            <path d="M254 692H266V722H254zM374 692H386V722H374z" fill="#f8ead0"/>
+            <!-- Scen -->
+            <path d="M150 22H490V96Q320 124 150 96z" fill="#5a3322"/>
+            <path d="M150 96Q320 124 490 96" fill="none" stroke="#d99a35" stroke-width="6"/>
+            <path d="M150 20H490V36q-17 20-34 0q-17 20-34 0q-17 20-34 0q-17 20-34 0q-17 20-34 0q-17 20-34 0q-17 20-34 0q-17 20-34 0q-17 20-34 0q-17 20-34 0z" fill="#c8452b" stroke="#f2c14f" stroke-width="3"/>
+            <!-- Trasmatta -->
+            <path d="M302 130H338V626H302z" fill="url(#trasmatta)"/>
+            <path d="M305 122V130M312 122V130M320 122V130M328 122V130M335 122V130M305 626V634M312 626V634M320 626V634M328 626V634M335 626V634" stroke="#f3e0b8" stroke-width="3"/>
+            <!-- Skuggor under borden -->
+            <path d="M38 130h84v140h-84zM38 284h84v140h-84zM38 438h84v140h-84zM530 130h84v140h-84zM530 284h84v140h-84zM530 438h84v140h-84zM162 158h140v84h-140zM162 312h140v84h-140zM162 466h140v84h-140zM350 158h140v84h-140zM350 312h140v84h-140zM350 466h140v84h-140z" fill="#2b1a14" opacity=".28"/>
+            <!-- Fikadisk -->
+            <path d="M36 640H232V694H36z" fill="#3f6b52"/>
+            <path d="M36 644H232" stroke="#f8ead0" stroke-width="6"/>
+            <circle cx="66" cy="670" r="18" fill="#f8ead0"/><circle cx="66" cy="670" r="12" fill="#d99a35"/>
+            <path d="M58 662V678M66 659V681M74 662V678M57 666H75M55 674H77" stroke="#9c5a16" stroke-width="2"/>
+            <circle cx="108" cy="670" r="18" fill="#f8ead0"/><circle cx="108" cy="670" r="12" fill="#d99a35"/>
+            <path d="M100 662V678M108 659V681M116 662V678M99 666H117M97 674H119" stroke="#9c5a16" stroke-width="2"/>
+            <circle cx="108" cy="669" r="5" fill="#a8241c"/>
+            <path d="M158 670L178 660" stroke="#4a2a1e" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="152" cy="671" r="15" fill="#c06a35"/><circle cx="152" cy="671" r="5" fill="#4a2a1e"/>
+            <g fill="#4a2a1e" stroke="#f8ead0" stroke-width="4">
+              <circle cx="192" cy="663" r="7"/><circle cx="214" cy="663" r="7"/><circle cx="203" cy="681" r="7"/>
+            </g>
+            <!-- Fikabord -->
+            <g id="fikabord">
+              <g fill="#3c5f78">
+                <circle cx="470" cy="604" r="10"/><circle cx="470" cy="676" r="10"/><circle cx="434" cy="640" r="10"/><circle cx="506" cy="640" r="10"/>
+              </g>
+              <circle cx="470" cy="640" r="27" fill="#f8ead0"/>
+              <circle cx="470" cy="640" r="21" fill="none" stroke="#c8452b" stroke-width="3" stroke-dasharray="4 4"/>
+              <circle cx="463" cy="634" r="6" fill="#4a2a1e" stroke="#ecb54a" stroke-width="3"/>
+              <circle cx="478" cy="646" r="7" fill="#d99a35"/>
+            </g>
+            <use href="#fikabord" x="96"/>
+          </g>
+          <text class="ljus" x="320" y="88">Scen</text>
+          <text x="134" y="622">Fika</text>
+          <text x="320" y="676">Ingång</text>
+        </svg>
+
+        <button class="bord" type="button" data-bord="1" aria-label="Bord 1, koppar och fat">
+          <svg viewBox="0 0 84 140" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-1" transform="matrix(0 1 -1 0 84 0)"/></g></svg>
+          <span class="nummer">1</span>
+        </button>
+        <button class="bord" type="button" data-bord="2" aria-label="Bord 2, barnkläder">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-2"/></g></svg>
+          <span class="nummer">2</span>
+        </button>
+        <button class="bord" type="button" data-bord="3" aria-label="Bord 3, leksaker">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-3"/></g></svg>
+          <span class="nummer">3</span>
+        </button>
+        <button class="bord" type="button" data-bord="4" aria-label="Bord 4, böcker">
+          <svg viewBox="0 0 84 140" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-4" transform="matrix(0 -1 1 0 0 140)"/></g></svg>
+          <span class="nummer">4</span>
+        </button>
+        <button class="bord" type="button" data-bord="5" aria-label="Bord 5, verktyg">
+          <svg viewBox="0 0 84 140" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-5" transform="matrix(0 1 -1 0 84 0)"/></g></svg>
+          <span class="nummer">5</span>
+        </button>
+        <button class="bord" type="button" data-bord="6" aria-label="Bord 6, skivor">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-6"/></g></svg>
+          <span class="nummer">6</span>
+        </button>
+        <button class="bord" type="button" data-bord="7" aria-label="Bord 7, lampor">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-7"/></g></svg>
+          <span class="nummer">7</span>
+        </button>
+        <button class="bord" type="button" data-bord="8" aria-label="Bord 8, garn och tyg">
+          <svg viewBox="0 0 84 140" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-8" transform="matrix(0 -1 1 0 0 140)"/></g></svg>
+          <span class="nummer">8</span>
+        </button>
+        <button class="bord" type="button" data-bord="9" aria-label="Bord 9, krukväxter">
+          <svg viewBox="0 0 84 140" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-9" transform="matrix(0 1 -1 0 84 0)"/></g></svg>
+          <span class="nummer">9</span>
+        </button>
+        <button class="bord" type="button" data-bord="10" aria-label="Bord 10, spel och pussel">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-10"/></g></svg>
+          <span class="nummer">10</span>
+        </button>
+        <button class="bord" type="button" data-bord="11" aria-label="Bord 11, kökssaker">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-11"/></g></svg>
+          <span class="nummer">11</span>
+        </button>
+        <button class="bord" type="button" data-bord="12" aria-label="Bord 12, hattar och väskor">
+          <svg viewBox="0 0 84 140" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-12" transform="matrix(0 -1 1 0 0 140)"/></g></svg>
+          <span class="nummer">12</span>
+        </button>
+      </div>
+
+      <div class="kort" id="kort" aria-live="polite">
+        <article data-kort="1">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-1"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>1</span> Koppar och fat</h3>
+          <ul>
+            <li>Kaffekoppar med guldkant</li>
+            <li>Sex tallrikar med röd rand</li>
+            <li>En soppskål med lock</li>
+            <li>Udda fat som blev över</li>
+          </ul>
+        </article>
+        <article data-kort="2">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-2"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>2</span> Barnkläder</h3>
+          <ul>
+            <li>Stickade tröjor i storlek 98 till 116</li>
+            <li>Byxor med lagade knän</li>
+            <li>Mössor och vantar</li>
+            <li>Små skor som knappt är använda</li>
+          </ul>
+        </article>
+        <article data-kort="3">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-3"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>3</span> Leksaker</h3>
+          <ul>
+            <li>Bilar i plåt</li>
+            <li>Träklossar i en hink</li>
+            <li>En nalle med lagat öra</li>
+            <li>Bollar och hopprep</li>
+          </ul>
+        </article>
+        <article data-kort="4">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-4"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>4</span> Böcker</h3>
+          <ul>
+            <li>Deckare i pocket</li>
+            <li>Bilderböcker</li>
+            <li>Kokböcker med fläckar på de bästa sidorna</li>
+            <li>En gammal kartbok</li>
+          </ul>
+        </article>
+        <article data-kort="5">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-5"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>5</span> Verktyg</h3>
+          <ul>
+            <li>Hammare i tre storlekar</li>
+            <li>En fogsvans med rött handtag</li>
+            <li>Skruvmejslar</li>
+            <li>Burkar med spik och skruv</li>
+          </ul>
+        </article>
+        <article data-kort="6">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-6"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>6</span> Skivor</h3>
+          <ul>
+            <li>Dansband på LP</li>
+            <li>Svensk pop på singel</li>
+            <li>Barnskivor med sagor</li>
+            <li>En osorterad låda att bläddra i</li>
+          </ul>
+        </article>
+        <article data-kort="7">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-7"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>7</span> Lampor</h3>
+          <ul>
+            <li>En bordslampa med gul skärm</li>
+            <li>En taklampa i röd plåt</li>
+            <li>Fönsterlampor</li>
+            <li>Lösa skärmar i tyg</li>
+          </ul>
+        </article>
+        <article data-kort="8">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-8"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>8</span> Garn och tyg</h3>
+          <ul>
+            <li>Ullgarn i nystan</li>
+            <li>Stickor i olika grovlek</li>
+            <li>Stuvbitar till lapptäcken</li>
+            <li>Broderade dukar</li>
+          </ul>
+        </article>
+        <article data-kort="9">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-9"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>9</span> Krukväxter</h3>
+          <ul>
+            <li>Pelargoner, både stora och små</li>
+            <li>Sticklingar av elefantöra</li>
+            <li>Påsar med egna blomfrön</li>
+            <li>Tomma lerkrukor</li>
+          </ul>
+        </article>
+        <article data-kort="10">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-10"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>10</span> Spel och pussel</h3>
+          <ul>
+            <li>Ett damspel i trä</li>
+            <li>Pussel med 500 och 1 000 bitar</li>
+            <li>Kortlekar och tärningar</li>
+            <li>Familjespel i kartong</li>
+          </ul>
+        </article>
+        <article data-kort="11">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-11"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>11</span> Kökssaker</h3>
+          <ul>
+            <li>En stekpanna i gjutjärn</li>
+            <li>Kakformar i koppar</li>
+            <li>En kavel med röda handtag</li>
+            <li>Burkar till mjöl och socker</li>
+          </ul>
+        </article>
+        <article data-kort="12">
+          <svg viewBox="0 0 140 84" aria-hidden="true" focusable="false"><g filter="url(#pensel)"><use href="#vara-12"/></g></svg>
+          <h3><span class="nummer"><span class="dold">Bord </span>12</span> Hattar och väskor</h3>
+          <ul>
+            <li>En stråhatt med rött band</li>
+            <li>Handväskor i skinn</li>
+            <li>Solglasögon</li>
+            <li>Sjalar och skärp</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fika penselkant">
+    <div>
+      <svg viewBox="0 0 430 290" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="vaffelrutor" width="16" height="16" patternUnits="userSpaceOnUse" x="-8" y="-8">
+            <rect width="16" height="16" fill="#eeb04c"/>
+            <rect x="3" y="3" width="10" height="10" fill="#c47c24"/>
+            <path d="M3 12V3H12" fill="none" stroke="#9c5a16" stroke-width="2"/>
+          </pattern>
+          <path id="hjarta" d="M0 0C-10-22-46-40-40-68C-36-90-10-92 0-72C10-92 36-90 40-68C46-40 10-22 0 0z"/>
+        </defs>
+        <g filter="url(#pensel)">
+          <path d="M14 172C40 120 150 150 230 128C310 108 410 130 420 190C426 250 340 276 220 278C100 282-4 256 14 172z" fill="#ecb54a"/>
+          <!-- Kaffepanna -->
+          <g transform="translate(44 6)">
+            <path d="M334 148C378 140 382 204 340 214" fill="none" stroke="#4a2a1e" stroke-width="13" stroke-linecap="round"/>
+            <path d="M254 180C232 166 228 138 208 128L224 114C244 124 248 144 262 150z" fill="#a65226"/>
+            <path d="M254 126C250 176 236 206 240 236H348C352 206 336 176 330 126z" fill="#c06a35"/>
+            <path d="M310 126C318 176 324 206 318 236H348C352 206 336 176 330 126z" fill="#8a431d"/>
+            <path d="M266 140C264 176 256 200 256 222" fill="none" stroke="#f3bd8c" stroke-width="8" stroke-linecap="round"/>
+            <path d="M250 128C258 98 326 98 334 128z" fill="#a65226"/>
+            <path d="M248 128H336" stroke="#6e3315" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="292" cy="98" r="9" fill="#4a2a1e"/>
+            <path d="M240 232H348" stroke="#6e3315" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <!-- Våffla på fat -->
+          <circle cx="128" cy="150" r="117" fill="#c9a672"/>
+          <circle cx="126" cy="146" r="116" fill="#fff6e2"/>
+          <circle cx="126" cy="146" r="105" fill="none" stroke="#3c5f78" stroke-width="6"/>
+          <circle cx="126" cy="146" r="96" fill="none" stroke="#c8452b" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <g transform="translate(126 148) rotate(8) scale(.98)" fill="url(#vaffelrutor)" stroke="#9c5a16" stroke-width="4" stroke-linejoin="round">
+            <use href="#hjarta"/>
+            <use href="#hjarta" transform="rotate(72)"/>
+            <use href="#hjarta" transform="rotate(144)"/>
+            <use href="#hjarta" transform="rotate(216)"/>
+            <use href="#hjarta" transform="rotate(288)"/>
+          </g>
+          <path d="M100 150C94 128 116 116 132 122C152 116 166 136 156 152C160 172 138 182 124 174C108 180 96 166 100 150z" fill="#a8241c"/>
+          <path d="M108 142C112 134 118 130 126 130" fill="none" stroke="#ef8f78" stroke-width="4" stroke-linecap="round"/>
+          <path d="M120 156C116 144 128 138 136 142C146 138 154 148 148 158C142 168 124 168 120 156z" fill="#fff6e2"/>
+          <path d="M128 154C132 148 140 150 140 156" fill="none" stroke="#d9c39b" stroke-width="3" stroke-linecap="round"/>
+          <!-- Kaffekopp -->
+          <ellipse cx="262" cy="262" rx="56" ry="11" fill="#c8452b"/>
+          <path d="M296 218C324 212 322 246 288 246" fill="none" stroke="#3c5f78" stroke-width="9" stroke-linecap="round"/>
+          <path d="M222 206H302C302 238 290 258 276 260H248C234 258 222 238 222 206z" fill="#3c5f78"/>
+          <ellipse cx="262" cy="206" rx="40" ry="10" fill="#fff6e2"/>
+          <ellipse cx="262" cy="207" rx="33" ry="7" fill="#4a2a1e"/>
+          <path d="M234 224C236 236 240 246 246 251" fill="none" stroke="#9dbccb" stroke-width="5" stroke-linecap="round"/>
+          <path d="M256 236h.1M270 236h.1M263 228h.1M263 244h.1" stroke="#f2c14f" stroke-width="8" stroke-linecap="round"/>
+          <path d="M252 190C242 176 262 168 254 152M272 190C264 178 280 170 274 158" fill="none" stroke="#fff6e2" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div>
+        <h2>Ta en våffelpaus</h2>
+        <p>När kassen börjar bli tung är det dags att sätta sig. Det finns våfflor och kaffe, och någon att visa fynden för brukar dyka upp.</p>
+        <p>Entrén är fri, så det går lika bra att komma bara för fikat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="salj penselkant">
+    <div>
+      <div class="text">
+        <h2>Sälj på ett eget bord</h2>
+        <p>Barnskorna som blev för små, servisen från flytten och lampan som aldrig fick någon plats. Duka upp det du är klar med och låt någon annan bli glad för det.</p>
+        <p class="pris">Eget bord 100 kr</p>
+      </div>
+      <svg viewBox="0 0 370 250" aria-hidden="true" focusable="false">
+        <g filter="url(#pensel)">
+          <path d="M44 180H60L56 256H42zM310 180H326L328 256H314z" fill="#4a2a1e"/>
+          <!-- Servisen -->
+          <g fill="#f8ead0" stroke="#3c5f78" stroke-width="3">
+            <ellipse cx="82" cy="164" rx="56" ry="9"/><ellipse cx="82" cy="156" rx="56" ry="9"/><ellipse cx="82" cy="148" rx="56" ry="9"/><ellipse cx="82" cy="140" rx="56" ry="9"/>
+          </g>
+          <path d="M114 100C140 92 138 126 108 126" fill="none" stroke="#f8ead0" stroke-width="7"/>
+          <path d="M52 108C38 104 38 88 24 84L32 76C48 80 50 94 60 96z" fill="#f8ead0"/>
+          <path d="M50 108C50 80 116 80 116 108C116 130 104 138 96 140H70C60 138 50 130 50 108z" fill="#f8ead0"/>
+          <path d="M60 88C66 74 100 74 106 88z" fill="#3c5f78"/><circle cx="83" cy="73" r="6" fill="#ecb54a"/>
+          <path d="M83 98C73 104 73 116 83 124C93 116 93 104 83 98z" fill="#c8452b"/>
+          <path d="M66 104C62 112 66 120 72 122M100 104C104 112 100 120 94 122" fill="none" stroke="#3c5f78" stroke-width="4" stroke-linecap="round"/>
+          <!-- Barnskorna -->
+          <g id="barnsko" transform="translate(158 122)">
+            <path d="M6 2H30C30 14 34 19 46 23C57 27 61 34 59 43H4C2 28 6 16 6 2z" fill="#6394ae"/>
+            <path d="M2 41H61V48H2z" fill="#f8ead0"/>
+            <path d="M26 9L36 6M28 16L39 12M34 21L43 15" stroke="#f8ead0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M5 4H31" stroke="#f2c14f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M46 28C52 30 55 34 55 38" fill="none" stroke="#b9d6df" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <use href="#barnsko" x="24" y="6"/>
+          <!-- Lampan -->
+          <path d="M284 88H296V120C314 128 314 154 298 166H282C266 154 266 128 284 120z" fill="#5f8f76"/>
+          <path d="M276 134C274 142 276 150 281 156" fill="none" stroke="#c4dcc4" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="290" cy="168" rx="28" ry="6" fill="#d99a35"/>
+          <path d="M264 20H316L344 92C316 102 264 102 236 92z" fill="#f2c14f"/>
+          <path d="M302 20H316L344 92L322 97z" fill="#cc8a2a"/>
+          <path d="M260 38L246 82" stroke="#fdeab8" stroke-width="6" stroke-linecap="round"/>
+          <path d="M239 86C266 96 314 96 341 86" fill="none" stroke="#c8452b" stroke-width="5"/>
+          <path d="M278 46h.1M298 46h.1M270 66h.1M290 66h.1M310 66h.1" stroke="#c8452b" stroke-width="8" stroke-linecap="round"/>
+          <!-- Duken -->
+          <path d="M14 172H356L360 208q-22 24-43 2q-22 24-44 2q-22 24-44 2q-22 22-44 0q-22 22-44 0q-22 22-44-2q-22 22-44-2q-22 20-43-4z" fill="#f8ead0"/>
+          <path d="M14 172H356" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/>
+          <path d="M14 186H357" stroke="#3c5f78" stroke-width="5"/>
+          <path d="M34 202h.1M78 204h.1M122 204h.1M164 205h.1M207 205h.1M250 204h.1M294 204h.1M338 202h.1" stroke="#c8452b" stroke-width="13" stroke-linecap="round"/>
+          <path d="M50 200l12 0M94 201l12 0M137 202l12 0M180 202l12 0M223 202l12 0M266 201l12 0M310 200l12 0" stroke="#5f8260" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="packa penselkant">
+    <div>
+      <div>
+        <h2>Bra att ha med sig</h2>
+        <p>Bocka av medan du packar. Listan börjar om när du laddar om sidan.</p>
+        <p class="antal" id="antal" role="status"></p>
+      </div>
+      <ul id="lista">
+        <li><label><input type="checkbox"><span>Ett par rejäla kassar</span></label></li>
+        <li><label><input type="checkbox"><span>Tidningspapper att linda in porslin och glas i</span></label></li>
+        <li><label><input type="checkbox"><span>Måttband</span></label></li>
+        <li><label><input type="checkbox"><span>Måtten på platsen där möbeln ska stå</span></label></li>
+        <li><label><input type="checkbox"><span>En lista på det du faktiskt letar efter</span></label></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="penselkant">
+  <svg viewBox="0 0 260 74" aria-hidden="true" focusable="false"><use href="#kurbits"/></svg>
+  <p>Vi ses i bygdegården lördag 13 mars klockan 10–15. Välkommen!</p>
+</footer>
+
+<script src="prova/loppis-4.js?v=d8185ed69a"></script>
+</body>
+</html>

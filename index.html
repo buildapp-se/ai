@@ -339,7 +339,7 @@ html { scroll-padding-top: 3.25rem; } /* nothing you jump or tab to ends up unde
 <body>
 <header class="intro">
   <h1 data-i18n="title">Från idé till publicerad sida</h1>
-  <p class="lede"><span data-i18n="lede">Kartan visar AI-bolagen och deras verktyg. Klicka eller tryck på en planet för att flyga dit.</span> <a href="#prova" data-i18n="provaLink">Jämför fyra AI:er själv</a>. <a href="#valj" data-i18n="ledeLink">Se vilken AI som passar din uppgift</a>.</p>
+  <p class="lede"><span data-i18n="lede">Kartan visar AI-bolagen. Tryck på en planet för att flyga dit.</span> <a href="#vaxer" data-i18n="vaxerLink">Se en sida bli till</a>. <a href="#prova" data-i18n="provaLink">Jämför fyra AI:er</a>. <a href="#valj" data-i18n="ledeLink">Hitta rätt AI för din uppgift</a>.</p>
   <div class="controls">
     <button class="btn" id="lang" type="button" lang="en">English</button>
     <button class="btn" id="toggle-list" type="button" aria-controls="list">Visa som lista</button>
@@ -729,7 +729,7 @@ Tekniska regler:
     <p class="pv-load" role="status"></p>
   </dialog>
 </section>
-<script src="sections/prova.js?v=96d264c8a0" defer></script>
+<script src="sections/prova.js?v=a20c9bdfa5" defer></script>
 
 <link rel="stylesheet" href="sections/valj.css?v=9de59ffa6e">
 <section id="valj" class="sec" aria-labelledby="valj-h">
@@ -989,7 +989,7 @@ Tekniska regler:
   </div>
 </section>
 
-<link rel="stylesheet" href="sections/start.css?v=e2033071fc">
+<link rel="stylesheet" href="sections/start.css?v=a628598ce3">
 <section id="start" class="sec" aria-labelledby="start-h">
   <header class="sec-head">
     <div><h2 id="start-h">Kom igång i fyra steg</h2></div>
@@ -1006,6 +1006,97 @@ Tekniska regler:
       <li><span class="n">4</span><b>Publicerad sida</b><span><a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> eller verktygets egen hosting ger en länk du kan dela.</span></li>
     </ol>
   </figure>
+
+  <!-- One page over five messages. build.mjs fills it from prova/vaxer.json (vaxerHTML() in prova.mjs). The steps are native radios and :has() in start.css. -->
+  <div class="vx" id="vaxer">
+    <h3>Se en sida bli till</h3>
+    <p class="vx-intro">Fem meddelanden till en AI, och sidan efter varje. Texterna och sidorna är på riktigt.</p>
+    <div class="vx-grid">
+      <fieldset class="vx-steps">
+        <legend class="vx-sr">Välj meddelande</legend>
+        <label><input type="radio" name="vx" id="vx-1" checked><span><span class="vx-sr">Meddelande </span>1</span></label>
+        <label><input type="radio" name="vx" id="vx-2"><span><span class="vx-sr">Meddelande </span>2</span></label>
+        <label><input type="radio" name="vx" id="vx-3"><span><span class="vx-sr">Meddelande </span>3</span></label>
+        <label><input type="radio" name="vx" id="vx-4"><span><span class="vx-sr">Meddelande </span>4</span></label>
+        <label><input type="radio" name="vx" id="vx-5"><span><span class="vx-sr">Meddelande </span>5</span></label>
+      </fieldset>
+      <div class="vx-step vx-1">
+        <div class="vx-say">
+          <p class="vx-me"><span class="vx-who">Du</span><span class="vx-text">Gör en sida om vår loppis i bygdegården.</span></p>
+          <p class="vx-learn">En mening räcker för att få en sida. Men AI:n vet inte när loppisen är, så dag, tid och betalning blev luckor att fylla i.</p>
+        </div>
+        <picture class="vx-pic">
+          <source media="(max-width: 699px)" srcset="prova/loppis-1-liten.webp?v=15c71e152f" width="780" height="1120">
+          <img src="prova/loppis-1.webp?v=ea32dac146" width="1280" height="800" loading="lazy" alt="Ljusgrön sida med rubriken Loppis i bygdegården. På en lapp står det fyll i dag och datum, och fyll i klockslag.">
+        </picture>
+      </div>
+      <div class="vx-step vx-2">
+        <div class="vx-say">
+          <p class="vx-me"><span class="vx-who">Du</span><span class="vx-text">Det är lördag 13 mars klockan 10 till 15. Fri entré, våfflor och kaffe finns, och ett eget bord kostar 100 kr. Skriv så att folk vill komma.</span></p>
+          <p class="vx-learn">Fakta är ditt jobb. Luckorna är borta, och AI:n har skrivit en inbjudan runt det du berättade.</p>
+        </div>
+        <picture class="vx-pic">
+          <source media="(max-width: 699px)" srcset="prova/loppis-2-liten.webp?v=914568d326" width="780" height="1120">
+          <img src="prova/loppis-2.webp?v=a7ea945f2e" width="1280" height="800" loading="lazy" alt="Samma sida med en inbjudande text under rubriken. På lappen står nu lördag 13 mars klockan 10–15, fri entré, våfflor och kaffe och eget bord för 100 kr.">
+        </picture>
+      </div>
+      <div class="vx-step vx-3">
+        <div class="vx-say">
+          <p class="vx-me"><span class="vx-who">Du</span><span class="vx-text">Gör den varm och lite gammaldags, som en handmålad affisch. Rita några loppisfynd. Behåll all text.</span></p>
+          <p class="vx-learn">Beskriv känslan med vanliga ord och säg vad som ska vara kvar. Allt ser nytt ut, men texten är densamma.</p>
+        </div>
+        <picture class="vx-pic">
+          <source media="(max-width: 699px)" srcset="prova/loppis-3-liten.webp?v=f41150f1a6" width="780" height="1120">
+          <img src="prova/loppis-3.webp?v=86d2f70570" width="1280" height="800" loading="lazy" alt="Sidan ser nu ut som en målad affisch i gult och rött, med snirklig ram runt dag och tid.">
+        </picture>
+      </div>
+      <div class="vx-step vx-4">
+        <div class="vx-say">
+          <p class="vx-me"><span class="vx-who">Du</span><span class="vx-text">Lägg till en karta över salen med tolv bord. När man trycker på ett bord ska man se vad som säljs där. Hitta på exempel.</span></p>
+          <p class="vx-learn">Be om en ny sak i taget. Kartan hamnade längre ner på sidan. Öppna den och tryck på ett bord.</p>
+        </div>
+        <picture class="vx-pic">
+          <source media="(max-width: 699px)" srcset="prova/loppis-4-liten.webp?v=b89319bede" width="780" height="1120">
+          <img src="prova/loppis-4.webp?v=c263ba30e7" width="1280" height="800" loading="lazy" alt="Längre ner på sidan finns nu en målad karta över salen, med scen och tolv numrerade bord.">
+        </picture>
+      </div>
+      <div class="vx-step vx-5">
+        <div class="vx-say">
+          <p class="vx-me"><span class="vx-who">Du</span><span class="vx-text">På telefonen ligger kartan långt ner, man får rulla förbi alla köptips först. Flytta upp den, direkt under bilden av bygdegården. Behåll resten.</span></p>
+          <p class="vx-learn">Säg vad du såg, inte bara ”fixa”. Nu kommer kartan direkt efter bygdegården, och köptipsen ligger under den.</p>
+        </div>
+        <picture class="vx-pic">
+          <source media="(max-width: 699px)" srcset="prova/loppis-5-liten.webp?v=8b97390526" width="780" height="1120">
+          <img src="prova/loppis-5.webp?v=a043efb7c7" width="1280" height="800" loading="lazy" alt="Kartan över salen börjar nu direkt under den målade bygdegården.">
+        </picture>
+      </div>
+      <div class="vx-do">
+        <button class="btn vx-next" type="button"><span class="vx-more">Skicka nästa meddelande</span><span class="vx-again">Börja om</span></button>
+        <button class="btn vx-open vx-1" type="button" data-page="prova/loppis-1.txt?v=e6ebadaf96" data-title="Sidan efter meddelande 1">Prova sidan<span class="vx-sr"> efter meddelande 1</span></button>
+        <button class="btn vx-open vx-2" type="button" data-page="prova/loppis-2.txt?v=aa675fbdd2" data-title="Sidan efter meddelande 2">Prova sidan<span class="vx-sr"> efter meddelande 2</span></button>
+        <button class="btn vx-open vx-3" type="button" data-page="prova/loppis-3.txt?v=af732c388d" data-title="Sidan efter meddelande 3">Prova sidan<span class="vx-sr"> efter meddelande 3</span></button>
+        <button class="btn vx-open vx-4" type="button" data-page="prova/loppis-4.txt?v=4313fb4444" data-title="Sidan efter meddelande 4">Prova sidan<span class="vx-sr"> efter meddelande 4</span></button>
+        <button class="btn vx-open vx-5" type="button" data-page="prova/loppis-5.txt?v=8c7445fa43" data-title="Sidan efter meddelande 5">Prova sidan<span class="vx-sr"> efter meddelande 5</span></button>
+      </div>
+      <p class="vx-sr" id="vx-now" role="status"></p>
+      <p class="vx-turn">Nu är det din tur: <a href="#start-ideer">börja med en av de fyra idéerna</a>.</p>
+    </div>
+    <details class="fold vx-how">
+      <summary>Så gjordes sidorna</summary>
+      <p>Loppisen är påhittad. Sidorna gjordes 30 december 2026 av Claude Opus 5.6 i Claude Code, med tänkenivån hög. AI:n fick varje gång hela den förra sidan, det nya meddelandet och reglerna nedan. Det första svaret gällde varje gång, och koden är AI:ns egen. Vi har bara lagt till en spärr mot anrop utåt och hjälp så att länkar inom sidan och tangenten Esc fungerar här.</p>
+      <p>Det femte meddelandet skrevs efter att vi provat sida fyra på telefonbredd.</p>
+      <div class="prompt">
+        <div class="prompt-bar"><p class="prompt-k" id="vx-rules-k">Regler som skickades med varje gång</p></div>
+        <pre role="region" aria-labelledby="vx-rules-k" tabindex="0">Tekniska regler:
+- Svara med en enda komplett HTML-fil och ingenting annat.
+- All CSS ska ligga i filen. Behövs JavaScript ska det ligga i ett enda script-element sist i body, utan onclick och liknande attribut i HTML-koden.
+- Inga filer, typsnitt, bilder eller anrop utifrån. Rita det du behöver med CSS eller SVG.
+- Inget ljud, inget som sparas i webbläsaren och inga länkar till andra webbplatser.
+- Allt på sidan ska vara på svenska.
+- Hitta inte på adress, telefonnummer, mejl eller namn på personer.</pre>
+      </div>
+    </details>
+  </div>
 
   <!-- Four ideas, each a first prompt that ends with the Grilla interview. Copy buttons: grilla.js. .fold and .prompt: start.css, shared with strul. -->
   <div class="ideas side" id="start-ideer">
@@ -1120,7 +1211,7 @@ När inga frågor återstår: sammanfatta planen i punktform och vänta på mitt
   </div>
   </div>
 </section>
-<script src="sections/start.js?v=a458d06325" defer></script>
+<script src="sections/start.js?v=1b1c518a8d" defer></script>
 
 <link rel="stylesheet" href="sections/github.css?v=a15531fbed">
 <section id="github" class="sec" aria-labelledby="github-h">
@@ -2219,6 +2310,6 @@ Mät på den riktiga sidan i stället för att bara läsa koden. Ge varje punkt 
 addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('has-3d')&&!c.contains('no-webgl'))c.add('no-app');});
 </script>
 
-<script src="app.js?v=4eac4d7bd5" defer></script>
+<script src="app.js?v=67fd231d88" defer></script>
 </body>
 </html>

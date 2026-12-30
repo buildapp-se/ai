@@ -6,13 +6,15 @@
   sec.classList.add('has-prova');
 
   // The page runs without this site's origin: no storage, no cookies, no way out. Why srcdoc and not src: prova.mjs.
-  let turn = 0;
+  let turn = 0, opener;
   async function open(btn) {
     const mine = ++turn;
+    opener = btn;
     box.querySelector('h3').textContent = btn.dataset.title;
     load.textContent = 'Hämtar sidan …';
     btn.focus({ preventScroll: true }); // a dialog gives focus back to where it was, and Safari does not focus a clicked button
     box.showModal();
+    if (!history.state?.prova) history.pushState({ prova: true }, ''); // the browser's Back closes the page, see below
     box.querySelector('[data-close]').focus();
     try {
       const res = await fetch(btn.dataset.page);
@@ -23,14 +25,24 @@
       frame.setAttribute('sandbox', 'allow-scripts');
       frame.title = btn.dataset.title;
       frame.srcdoc = html;
+      frame.onload = () => frame.focus(); // the keys belong to the page: on Stäng, the space bar that starts a game closed it. Not before it can pass on Escape
       load.textContent = '';
       box.append(frame);
-      frame.focus(); // the keys belong to the page: on Stäng, the space bar that starts a game closed it
     } catch {
       if (mine === turn) load.textContent = 'Sidan gick inte att hämta. Kontrollera nätet, stäng och försök igen.';
     }
   }
-  box.addEventListener('close', () => { turn++; box.querySelector('iframe')?.remove(); }); // a game must not keep running
+  // Closed with Stäng or Escape, the extra history step goes too; `leaving` keeps that from closing a page opened right after.
+  let leaving = false;
+  box.addEventListener('close', () => {
+    turn++;
+    box.querySelector('iframe')?.remove(); // a game must not keep running
+    if (history.state?.prova) { leaving = true; history.back(); }
+  });
+  addEventListener('popstate', () => {
+    if (leaving) leaving = false; else if (box.open) box.close(); else return;
+    if (!box.open) setTimeout(() => opener.focus({ preventScroll: true })); // with a #section in the address, the step back drops the focus
+  });
   box.querySelector('[data-close]').addEventListener('click', () => box.close());
   // Escape pressed inside the frame never reaches this page: lank.js passes it on.
   addEventListener('message', (e) => { if (e.data === 'prova-close' && e.source === box.querySelector('iframe')?.contentWindow) box.close(); });

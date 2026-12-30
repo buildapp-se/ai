@@ -38,8 +38,11 @@
   const box = document.getElementById('vaxer');
   const steps = [...box.querySelectorAll('[name="vx"]')];
   const now = document.getElementById('vx-now');
-  // Pictures wait until the reader starts, then all are fetched, so a step never opens on an empty frame.
-  const fetchAll = () => { for (const img of box.querySelectorAll('.vx-pic img')) img.loading = 'eager'; };
+  // The second picture comes with the first, the rest when the reader starts, so the button never opens a step on an empty frame.
+  const pics = [...box.querySelectorAll('.vx-pic img')];
+  const fetchSecond = () => { pics[1].loading = 'eager'; };
+  if (pics[0].naturalWidth) fetchSecond(); else pics[0].addEventListener('load', fetchSecond, { once: true });
+  const fetchAll = () => { for (const img of pics) img.loading = 'eager'; };
   box.querySelector('.vx-steps').addEventListener('change', fetchAll);
   box.querySelector('.vx-next').addEventListener('click', () => {
     fetchAll();
